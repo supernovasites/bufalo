@@ -52,3 +52,9 @@
 
 /black26 /campanhas/black26/ 302
 /black26/ /campanhas/black26/ 302
+
+/produtos/nagpro /cooler/ 301
+/produtos/nagpro/ /cooler/ 301
+/produtos/nagpro/index /cooler/ 301
+/produtos/nagpro/index.html /cooler/ 301
+/produtos/nagpro/* /cooler/:splat 301

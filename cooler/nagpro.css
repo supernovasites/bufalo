@@ -1,30 +1,19 @@
-.nagpro .editorial-hero {
-  background: #132b25;
+.nagpro .editorial-film video {
+  object-fit: contain;
+  object-position: center;
 }
-.nagpro .editorial-hero .hero-inner h1 {
-  color: #fff;
-}
-.nagpro .editorial-hero .hero-inner .eyebrow,
-.nagpro .editorial-hero .hero-inner .editorial-description {
-  color: #e1eae0;
-}
-.nagpro .editorial-hero .hero-inner .button {
-  background: #e6c88c;
-  color: #132b25;
-}
-.nagpro .editorial-hero .hero-inner .button:hover {
-  background: #f0d9a9;
-}
-.nagpro .editorial-hero .hero-inner h1 span {
-  color: #e6c88c;
-}
-.nagpro .editorial-film {
-  position: relative;
+.nagpro .cooler-hero-link {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: .65rem;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
 }
 #hero-toggle {
   position: absolute;
   z-index: 2;
-  top: 1rem;
+  bottom: 1rem;
   right: 1rem;
   padding: .65rem .85rem;
   background: #132b25;
@@ -136,13 +125,5 @@
 @media (max-width: 540px) {
   .nagpro .shortcut-grid {
     grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 760px) {
-  .nagpro .editorial-film::after {
-    background: linear-gradient(180deg, #0003, transparent 18%, transparent 82%, #132b25);
-  }
-  .nagpro .editorial-hero .hero-inner .editorial-description {
-    font-size: 1rem;
   }
 }
