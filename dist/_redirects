@@ -23,8 +23,6 @@
 /garrafas https://loja.bufalogrowler.com.br/garrafas 301
 /garrafas/ https://loja.bufalogrowler.com.br/garrafas 301
 /garrafas-e-growlers https://loja.bufalogrowler.com.br/garrafas 301
-/chopeira /produtos/chopeira/ 301
-/chopeira/ /produtos/chopeira/ 301
 /tampas https://loja.bufalogrowler.com.br/acessorios 301
 /tampas/ https://loja.bufalogrowler.com.br/acessorios 301
 /acessorios https://loja.bufalogrowler.com.br/acessorios 301
@@ -60,9 +58,3 @@
 /produtos/nagpro/index /produtos/cooler/ 301
 /produtos/nagpro/index.html /produtos/cooler/ 301
 /produtos/nagpro/* /produtos/cooler/:splat 301
-
-/cooler /produtos/cooler/ 301
-/cooler/ /produtos/cooler/ 301
-/cooler/index /produtos/cooler/ 301
-/cooler/index.html /produtos/cooler/ 301
-/cooler/* /produtos/cooler/:splat 301
