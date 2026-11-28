@@ -63,13 +63,16 @@
 .nag-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  align-items: start;
-  gap: 1rem;
+  gap: clamp(1rem, 2.4vw, 1.75rem);
 }
 .nag-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
   background: #fff;
-  border: 1px solid var(--line);
-  border-radius: .5rem;
+  border: 1px solid #d5dfd7;
+  border-radius: 1rem;
+  box-shadow: 0 .5rem 1.5rem #142e3210;
   overflow: hidden;
 }
 .nag-photo {
@@ -78,27 +81,70 @@
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: contain;
-  padding: 1rem;
-  background: #eff2e9;
+  padding: clamp(1rem, 4vw, 2.25rem);
+  background: radial-gradient(ellipse at center, #f7f9ef 10%, #dfe8dc 100%);
   mix-blend-mode: multiply;
 }
+#pandhar .nag-photo {
+  background: radial-gradient(ellipse at center, #f9f5e9 10%, #ebe1c9 100%);
+}
 .nag-copy {
-  padding: 1.25rem;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  align-content: start;
+  gap: .75rem;
+  padding: clamp(1rem, 2.6vw, 1.6rem);
 }
 .nag-copy h3 {
-  font-size: 1.3rem;
-  margin: 0 0 .65rem;
+  color: #132b25;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  margin: 0;
 }
 .nag-copy p {
+  color: #415650;
   line-height: 1.55;
-  margin: 0 0 1rem;
+  margin: 0 0 .4rem;
+}
+.nag-copy .button {
+  justify-self: start;
+  min-height: 44px;
+  padding: .7rem 1.2rem;
+  border-radius: .5rem;
+  background: #184537;
+  color: #fff;
+  font-size: .9rem;
+}
+.nag-copy .button:hover {
+  background: #245b49;
+}
+.nag-card :focus-visible {
+  outline: 3px solid #98612a;
+  outline-offset: 3px;
 }
 .nag-video {
-  margin-top: 1rem;
+  margin: .15rem 0 0;
+  border-top: 1px solid #d5dfd7;
 }
 .nag-video summary {
+  color: #184537;
   cursor: pointer;
-  padding-block: .6rem;
+  min-height: 44px;
+  padding-block: .7rem;
+  font-weight: 600;
+}
+@supports (grid-template-rows: subgrid) {
+  .nag-card {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .nag-copy {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: .75rem;
+  }
 }
 .nag-video video {
   display: block;

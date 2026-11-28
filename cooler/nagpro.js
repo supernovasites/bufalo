@@ -1,21 +1,29 @@
 const hero = document.querySelector('#hero-video');
 const heroToggle = document.querySelector('#hero-toggle');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let pausedByUser = false;
 
 async function playHero() {
-  hero.src ||= hero.dataset.src;
+  if (pausedByUser || document.hidden || !hero.paused) return;
+  hero.muted = true;
   try { await hero.play(); } catch { heroToggle.textContent = 'Reproduzir vídeo'; }
 }
+
 hero.addEventListener('playing', () => { heroToggle.textContent = 'Pausar vídeo'; });
 hero.addEventListener('pause', () => { heroToggle.textContent = 'Reproduzir vídeo'; });
 heroToggle.hidden = false;
-heroToggle.textContent = 'Reproduzir vídeo';
+heroToggle.textContent = hero.paused ? 'Reproduzir vídeo' : 'Pausar vídeo';
 heroToggle.addEventListener('click', () => {
-  if (hero.paused) playHero();
-  else hero.pause();
+  pausedByUser = !hero.paused;
+  if (pausedByUser) hero.pause();
+  else playHero();
 });
-reducedMotion.addEventListener('change', ({matches}) => { if (matches) hero.pause(); });
-if (!reducedMotion.matches) playHero();
+hero.addEventListener('canplay', playHero);
+window.addEventListener('pageshow', playHero);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) hero.pause();
+  else playHero();
+});
+playHero();
 
 const endpoint = '/api/nagpro-performance';
 function record(event) {
