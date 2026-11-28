@@ -1,0 +1,29 @@
+.performance-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1rem;
+}
+.performance-totals div {
+  border: 1px solid #d9d9d9;
+  border-radius: .4rem;
+  padding: 1rem;
+}
+.performance-totals dd {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+.performance-table {
+  overflow: auto;
+}
+.performance-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.performance-table th,
+.performance-table td,
+.performance-table caption {
+  padding: .65rem;
+  text-align: start;
+  border-bottom: 1px solid #d9d9d9;
+}

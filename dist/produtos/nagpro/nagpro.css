@@ -1,0 +1,148 @@
+.nagpro .editorial-hero {
+  background: #132b25;
+}
+.nagpro .editorial-hero .hero-inner h1 {
+  color: #fff;
+}
+.nagpro .editorial-hero .hero-inner .eyebrow,
+.nagpro .editorial-hero .hero-inner .editorial-description {
+  color: #e1eae0;
+}
+.nagpro .editorial-hero .hero-inner .button {
+  background: #e6c88c;
+  color: #132b25;
+}
+.nagpro .editorial-hero .hero-inner .button:hover {
+  background: #f0d9a9;
+}
+.nagpro .editorial-hero .hero-inner h1 span {
+  color: #e6c88c;
+}
+.nagpro .editorial-film {
+  position: relative;
+}
+#hero-toggle {
+  position: absolute;
+  z-index: 2;
+  top: 1rem;
+  right: 1rem;
+  padding: .65rem .85rem;
+  background: #132b25;
+  color: #fff;
+  border: 1px solid #fff8;
+  border-radius: .25rem;
+}
+.nagpro .discovery {
+  display: block;
+}
+.nagpro .discovery-direct {
+  padding: 0;
+  border: 0;
+}
+.nagpro .shortcut-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nagpro .shortcut-grid a {
+  min-height: 4.5rem;
+  padding: 1rem;
+}
+.nagpro .shortcut-grid strong {
+  font-size: 1rem;
+}
+.nag-family {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+.nag-family + .nag-family {
+  border-top: 1px solid var(--line);
+}
+.nag-family .variant-heading {
+  padding: 0;
+  flex-wrap: wrap;
+}
+.nag-family .variant-heading h2 {
+  margin-bottom: .5rem;
+}
+.nag-family .variant-heading p,
+.nagpro .faq details p {
+  font-size: 1rem;
+}
+.nag-family .text-link {
+  font-size: .95rem;
+}
+.nag-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+.nag-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  overflow: hidden;
+}
+.nag-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  padding: 1rem;
+  background: #eff2e9;
+  mix-blend-mode: multiply;
+}
+.nag-copy {
+  padding: 1.25rem;
+}
+.nag-copy h3 {
+  font-size: 1.3rem;
+  margin: 0 0 .65rem;
+}
+.nag-copy p {
+  line-height: 1.55;
+  margin: 0 0 1rem;
+}
+.nag-video {
+  margin-top: 1rem;
+}
+.nag-video summary {
+  cursor: pointer;
+  padding-block: .6rem;
+}
+.nag-video video {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+  margin: .5rem auto 0;
+  background: #132b25;
+}
+.nagpro .faq {
+  max-width: 68rem;
+  margin-inline: auto;
+}
+.nagpro .closing {
+  background: #132b25;
+}
+.nag-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 540px) {
+  .nagpro .shortcut-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .nagpro .editorial-film::after {
+    background: linear-gradient(180deg, #0003, transparent 18%, transparent 82%, #132b25);
+  }
+  .nagpro .editorial-hero .hero-inner .editorial-description {
+    font-size: 1rem;
+  }
+}

@@ -1,5 +1,6 @@
 import {adminNps} from '../_lib/chopeira-nps.js';
 import { surveyResults, saveAttendance } from '../_lib/chopeira-survey.js';
+import { nagproReport } from '../_lib/nagpro-performance.js';
 import { campaigns, campaignSchema, campaignEnabled } from '../_lib/campaigns.js';
 import { homepageStats, analyticsRange } from '../_lib/home-analytics.js';
 const noCache = {'Cache-Control':'no-store, max-age=0','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'};
@@ -14,6 +15,11 @@ async function handler(context) {
   const {request,env} = context;
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/$/,'');
+  if (path === '/painel/desempenho' || path === '/painel/desempenho/index' || path === '/painel/desempenho/index.html') {
+    const token = tokenFrom(request);
+    const active = token && env.LIVE_DB && await env.LIVE_DB.prepare('SELECT token FROM live_sessions WHERE token = ? AND expires > ?').bind(await sha(token), Date.now()).first();
+    if (!active) return Response.redirect(new URL('/painel/', url), 302);
+  }
   if (path.startsWith('/painel/api/')) {
     if (!env.LIVE_DB) return json({error:'Painel temporariamente indisponível.'},503);
     const db = env.LIVE_DB;
@@ -73,6 +79,15 @@ async function handler(context) {
       const page = url.searchParams.get('page') || (path.endsWith('/home-analytics') ? '/' : 'all');
       if (page !== 'all' && !/^\/[a-zA-Z0-9_./%-]{0,159}$/.test(page)) return json({error:'Página inválida.'},400);
       return json(await homepageStats(db,days,device,page,range));
+    }
+    if (path === '/painel/api/desempenho/nagpro') {
+      const token = tokenFrom(request);
+      const active = token && await db.prepare('SELECT token FROM live_sessions WHERE token = ? AND expires > ?').bind(await sha(token), Date.now()).first();
+      if (!active) return json({error:'Entre no painel para consultar o desempenho.'},401);
+      if (request.method !== 'GET') return json({error:'Método não permitido.'},405,{Allow:'GET'});
+      const days = Number(url.searchParams.get('dias') ?? 7);
+      if (![7, 30, 90].includes(days)) return json({error:'Selecione um período válido.'},400);
+      return json(await nagproReport(db, days));
     }
     if (path === '/painel/api/campaigns') {
       const token = tokenFrom(request);

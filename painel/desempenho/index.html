@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Desempenho NagPRO · Painel Búfalo</title>
+  <link rel="stylesheet" href="/live/admin.css?v=20260929-panel-css1">
+  <link rel="stylesheet" href="/painel/desempenho/desempenho.css">
+  <script defer src="/painel/desempenho/desempenho.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="/painel/">BÚFALO<small>GROWLER</small></a>
+    <span class="tag">Painel administrativo</span>
+  </header>
+  <main class="shell">
+    <p><a href="/painel/estatisticas/">Voltar a Estatísticas e desempenho</a></p>
+    <h1>Desempenho</h1>
+    <section class="card" aria-labelledby="nagpro-title">
+      <h2 id="nagpro-title">Página NagPRO</h2>
+      <p>Visitantes únicos são estimados por navegador. Cliques na loja e no WhatsApp medem interesse. Compras e conversas ficam na loja e no WhatsApp.</p>
+      <label for="periodo">Período</label>
+      <select id="periodo">
+        <option value="7">Últimos 7 dias</option>
+        <option value="30">Últimos 30 dias</option>
+        <option value="90">Últimos 90 dias</option>
+      </select>
+      <p id="status" role="status">Carregando desempenho…</p>
+      <div id="relatorio" hidden>
+        <dl class="performance-totals">
+          <div><dt>Visitantes únicos</dt><dd id="visitors"></dd></div>
+          <div><dt>Cliques na loja</dt><dd id="store"></dd></div>
+          <div><dt>Cliques no WhatsApp</dt><dd id="contact"></dd></div>
+          <div><dt>Aberturas de dúvidas</dt><dd id="faq"></dd></div>
+        </dl>
+        <div class="performance-table" role="region" aria-label="Detalhamento por dia" tabindex="0">
+          <table>
+            <caption>Detalhamento por dia com atividade</caption>
+            <thead><tr><th scope="col">Data</th><th scope="col">Visitantes</th><th scope="col">Loja</th><th scope="col">WhatsApp</th><th scope="col">Dúvidas</th></tr></thead>
+            <tbody id="daily"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
