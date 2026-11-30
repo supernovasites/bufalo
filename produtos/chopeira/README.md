@@ -78,3 +78,7 @@ Os 12 cards com preço da página exibem o valor regular riscado, o valor com 20
 A seção `personalize-growler` usa o vídeo enviado em 15/11, com 31,4 s completos e 512 × 910 a 30 fps. `media/personalizacao-growler-soa-20261115.mp4` tem 2.041.116 bytes (original: 17.736.183 bytes), H.264 Main, sem faixa de áudio, `yuv420p` e faststart. A capa é um quadro do próprio vídeo.
 
 `personalize-video.js` prepara o arquivo a 600 px da tela e reproduz automaticamente, mudo, em loop e inline enquanto visível. Não há controles nativos nem pausa por toque; fora da tela ou em aba oculta, a reprodução é suspensa para poupar recursos e retomada ao voltar. Bloqueios de autoplay do navegador mantêm a capa, com nova tentativa na próxima interação. Manter HTML, CSS, script e mídia sincronizados em `dist/produtos/chopeira/`.
+
+## Cupom ONTAP10 (30/11/2026)
+
+Substitui Black20 em toda a página por ONTAP10, com 10% de desconto sobre os preços base cadastrados. Inclui os 20 cards de kits, chopeiras, Kundi, bag e peças, troca de cores dos kits, pop-up, cópia e analytics. A arte antiga do pop-up foi substituída por foto da On TAP para remover a oferta de 20% incorporada na imagem. Arquivos de dist sincronizados. O cadastro do cupom no checkout permanece na plataforma da loja.

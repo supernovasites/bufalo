@@ -106,7 +106,7 @@
       if (!sku) return;
       offer.dataset.black20Original = price;
       offer.querySelector('s').textContent = currency.format(Number(price));
-      offer.querySelector('.mestre-price strong').textContent = currency.format(Number(price) * 0.8);
+      offer.querySelector('.mestre-price strong').textContent = currency.format(Math.round(Number(price) * 90) / 100);
       const url = new URL(link.href);
       url.searchParams.set('sku', sku);
       link.href = url.href;
