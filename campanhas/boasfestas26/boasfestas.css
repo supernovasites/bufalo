@@ -42,8 +42,13 @@ html[data-page-type="boasfestas"] #bg-site-announcement{font-family:Arial,Helvet
 .boasfestas-page .product-copy>.eyebrow{margin:0 0 12px;color:#66736e;font-size:11px}
 .boasfestas-page .product-copy h2{margin:0 0 13px;font-size:clamp(28px,4vw,36px);font-weight:700;line-height:1.12;letter-spacing:-.035em}
 .boasfestas-page .product-copy h2 span{display:block;margin-top:4px;font-family:Georgia,serif;font-size:.78em;font-weight:400;font-style:italic}
-.boasfestas-page .description{margin:0 0 17px;color:#526260;font-size:15px;line-height:1.6}
-.boasfestas-page .price{margin:0 0 21px;font-size:28px;font-weight:700;line-height:1.2}
+.boasfestas-page .price{margin:0 0 15px;font-size:28px;font-weight:700;line-height:1.2}
+.boasfestas-page .card-coupon-copy{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;min-height:58px;margin:0 0 21px;padding:10px 13px;border:1px dashed #a9b8ad;border-radius:4px;background:#edf2ed;color:var(--festive-ink);text-align:left;cursor:pointer}
+.boasfestas-page .card-coupon-copy span{font-size:14px;font-weight:700}
+.boasfestas-page .card-coupon-copy strong{font-size:15px;font-weight:700}
+.boasfestas-page .card-coupon-copy:hover{background:#e2ebe3}
+.boasfestas-page .card-coupon-status{display:block;margin-top:-17px;margin-bottom:10px;color:#315354;font-size:12px}
+.boasfestas-page .card-coupon-status:empty{display:none}
 .boasfestas-page .variants{min-width:0;margin:0 0 22px;padding:0;border:0}
 .boasfestas-page .variants legend{margin-bottom:12px;padding:0;font-size:14px;line-height:1.5}
 .boasfestas-page .swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
