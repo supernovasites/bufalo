@@ -1,1 +1,45 @@
-(() => { 'use strict'; const variants=JSON.parse(document.getElementById('duo-variants').textContent); const image=document.getElementById('duo-image'),label=document.getElementById('selected-color'),buttons=[...document.querySelectorAll('[data-variant]')]; for(const button of buttons)button.addEventListener('click',()=>{const variant=variants[Number(button.dataset.variant)];if(!variant)return;image.src='media/'+variant.image;image.alt='Garrafa Surti Duo Flow 900 ml · '+variant.name;label.textContent=variant.name;const url=new URL('https://loja.bufalogrowler.com.br/surti-duo-flow-900ml');url.searchParams.set('sku',variant.sku);for(const id of ['product-photo-link','product-buy'])document.getElementById(id).href=url.href;for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));}); })();
+(() => {
+  'use strict';
+
+  const data = document.getElementById('duo-variants');
+  const image = document.getElementById('duo-image');
+  const selectedColor = document.getElementById('selected-color');
+  const photoLink = document.getElementById('product-photo-link');
+  const buyLink = document.getElementById('product-buy');
+  const buttons = [...document.querySelectorAll('.swatch[data-variant]')];
+  if (!data || !image || !selectedColor || !photoLink || !buyLink) return;
+
+  let variants;
+  try { variants = JSON.parse(data.textContent); } catch { return; }
+
+  const productUrl = sku => {
+    const url = new URL('https://loja.bufalogrowler.com.br/surti-duo-flow-900ml');
+    url.searchParams.set('sku', sku);
+    return url.href;
+  };
+
+  let imageRevision = 0;
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const variant = variants[Number(button.dataset.variant)];
+      if (!variant) return;
+
+      const revision = ++imageRevision;
+      image.style.opacity = '0.35';
+      const nextImage = new Image();
+      nextImage.onload = () => {
+        if (revision !== imageRevision) return;
+        image.src = nextImage.src;
+        image.alt = `Garrafa Surti Duo Flow 900 ml · ${variant.name}`;
+        image.style.opacity = '1';
+      };
+      nextImage.onerror = () => { if (revision === imageRevision) image.style.opacity = '1'; };
+      nextImage.src = `media/${variant.image}`;
+
+      selectedColor.textContent = variant.name;
+      photoLink.href = productUrl(variant.sku);
+      buyLink.href = productUrl(variant.sku);
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    });
+  });
+})();
