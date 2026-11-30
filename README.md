@@ -109,3 +109,7 @@ Preços e variações conferidos nas páginas de destino da loja em 16/11/2026. 
 As chopeiras da live agora usam os endereços atuais por cor. O Kit Cimo Trio de Força AX não possui página de produto disponível: o desafio oferece consulta de disponibilidade na categoria Cutelaria, sem preço estimado. Os preços são uma fotografia da consulta; novas alterações na loja exigem nova conferência. Os geradores em `scripts/` preservam a política de preços da loja sem cupom adicional.
 
 Validação de preços: `node --test tests/live-stacked-prices.test.mjs tests/live-featured-collections.test.mjs tests/live-challenge-coupons.test.mjs tests/catalog-search.test.mjs`.
+
+## Boas Festas 2026
+
+`/campanhas/boasfestas26/` usa cabeçalho e rodapé compartilhados. O vídeo fornecido da Duo Flow inicia automaticamente, mudo, em loop e sem controles ou botões no topo, com a composição desktop em duas colunas e vídeo primeiro no celular, seguindo a chopeira. O MP4 foi convertido para 720 × 1280 com faststart (aproximadamente 3,5 MB). O card abaixo permite selecionar sete cores oficiais; foto, nome, seleção acessível e links da loja acompanham o SKU. Preço consultado em 30/11/2026: R$ 265,00. Os arquivos estão sincronizados em dist/campanhas/boasfestas26/. Ao alterar o comando de build, inclua campanhas/ no pacote publicado. Validação: sete variações em VM, paridade de arquivos e limite de tamanho do vídeo; prévia visual local indisponível no navegador deste ambiente.
