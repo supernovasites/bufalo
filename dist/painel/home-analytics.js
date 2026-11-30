@@ -65,6 +65,56 @@
       root.append(day);
     });
   }
+  const faqTopicLabels = [
+    ['faq-personalizacao','Como personalizar?'],
+    ['faq-apresentacao','Conheça a linha de chopeiras Búfalo'],
+    ['faq-capsula-litros','Quantos litros uma cápsula de CO₂ consegue servir?'],
+    ['faq-capsula-preco','Quanto custa a cápsula? Ela é reutilizável?'],
+    ['faq-growler-termico','Posso usar o growler como garrafão térmico?'],
+    ['faq-tempo-termico','Por quanto tempo a cerveja fica gelada?'],
+    ['faq-mestre-7l','Como funciona o kit Mestre Cervejeiro de 7 L?'],
+    ['faq-mestre-55l','Como funciona o kit Mestre de 5,5 L?'],
+    ['faq-growler-avulso','Posso comprar growlers separadamente?'],
+    ['faq-garantia','A chopeira Búfalo tem garantia?'],
+    ['faq-pos-venda','Como funciona o suporte e o pós-venda?'],
+    ['faq-atendimento','Ainda tenho dúvidas. Como falar com a equipe?']
+  ];
+  function drawFaqTopics(data) {
+    const panel = $('faq-clicks-panel');
+    panel.hidden = data.page !== '/produtos/chopeira/';
+    if (panel.hidden) return;
+    const totals = new Map();
+    (data.elements || []).filter(item => item.section === 'tirar-duvidas').forEach(item => {
+      const key = item.element || item.label;
+      if (!key) return;
+      const row = totals.get(key) || {label:item.label || item.element, clicks:0};
+      row.clicks += Number(item.clicks || 0);
+      totals.set(key,row);
+    });
+    const knownKeys = new Set(faqTopicLabels.map(([key]) => key));
+    const topics = faqTopicLabels.map(([key,label]) => {
+      const tracked = totals.get(key);
+      return {label:tracked?.label || label,clicks:tracked?.clicks || 0};
+    });
+    const additional = [...totals.entries()]
+      .filter(([key]) => !knownKeys.has(key))
+      .map(([,item]) => item)
+      .sort((a,b)=>b.clicks-a.clicks || a.label.localeCompare(b.label,'pt-BR'));
+    topics.push(...additional);
+    topics.sort((a,b)=>b.clicks-a.clicks || faqTopicLabels.findIndex(([,label])=>label===a.label)-faqTopicLabels.findIndex(([,label])=>label===b.label) || a.label.localeCompare(b.label,'pt-BR'));
+    $('faq-click-total').textContent = number(topics.reduce((sum,item)=>sum+item.clicks,0));
+    const list = $('faq-click-topics');
+    list.replaceChildren();
+    const max = Math.max(1,...topics.map(item=>item.clicks));
+    topics.forEach(item => {
+      const row = make('div','metric-bar-row');
+      row.append(make('span','',item.label),make('strong','',number(item.clicks)));
+      const track = make('div','metric-bar-track');
+      const fill = make('div','metric-bar-fill');
+      fill.style.width = (100 * item.clicks / max).toFixed(1) + '%';
+      track.append(fill); row.append(track); list.append(row);
+    });
+  }
   function updateElements() {
     const data = currentData;
     if (!data) return;
@@ -93,11 +143,11 @@
     $('stats-views-title').textContent = 'Acessos únicos à ' + name;
     $('scroll-title').textContent = 'Rolagem da ' + name;
     const pageList = $('stats-pages'); pageList.replaceChildren();
-    const pages = [...data.pages].filter(item=>['/','/produtos/chopeira/','/campanhas/black26/','/live/'].includes(item.page)).sort((a,b)=>Number(b.views)-Number(a.views)||a.page.localeCompare(b.page)).slice(0,5);
+    const pages = [...data.pages].sort((a,b)=>Number(b.views)-Number(a.views)||a.page.localeCompare(b.page));
     if (!pages.length) pageList.append(make('p','','Nenhum acesso registrado neste período.'));
     pages.forEach((item,index)=>{
       const row = make('div','metric-bar-row');
-      row.append(make('span','',(index+1) + '. ' + pageName(item.page)),make('strong','',number(item.views) + ' acessos'));
+      row.append(make('span','',(index+1) + '. ' + pageName(item.page)),make('strong','',number(item.views) + ' acessos · ' + number(item.clicks) + ' cliques'));
       pageList.append(row);
     });
     $('click-total').textContent = number(data.clicks);
@@ -127,6 +177,7 @@
       product.append(list);
     } else product.append(make('p','','Nenhum clique em produto registrado nesta seleção.'));
     bars(data.sections,$('click-sections').id);
+    drawFaqTopics(data);
     drawDaily(data.daily);
     const control = $('click-section');
     const previous = control.value;

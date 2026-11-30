@@ -69,7 +69,7 @@ html[data-page-type="boasfestas"] #bg-site-announcement{font-family:Arial,Helvet
 .boasfestas-popup .popup-close span{font-size:22px;line-height:1}
 .boasfestas-popup .popup-copy{display:flex;flex-direction:column;gap:7px;padding:10px;text-align:center;font-family:Arial,Helvetica,sans-serif}
 .boasfestas-popup .popup-eyebrow{margin:0;color:#66736e;font-size:8px;font-weight:700;letter-spacing:1px}
-.boasfestas-popup h2{margin:0;font-size:16px;line-height:1.2}
+.boasfestas-popup h2{margin:0;font-size:13px;line-height:1.2;white-space:nowrap}
 .boasfestas-popup #boasfestas-popup-copy{margin:0;font-size:12px;font-weight:400;line-height:1.4}
 .boasfestas-popup .popup-copy-coupon{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:8px 10px;border:1px dashed #a9b8ad;border-radius:4px;background:#edf2ed;color:var(--festive-ink);font-size:12px;font-weight:700;cursor:pointer}
 .boasfestas-popup .popup-copy-coupon:hover{background:#e2ebe3}

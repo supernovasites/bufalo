@@ -12,6 +12,35 @@
   let variants;
   try { variants = JSON.parse(data.textContent); } catch { return; }
 
+  const couponButton = document.querySelector('[data-copy-card-coupon]');
+  const couponStatus = document.querySelector('.card-coupon-status');
+  const couponCode = 'BOASFESTAS10';
+  const copyCoupon = async () => {
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      await navigator.clipboard.writeText(couponCode);
+      return;
+    }
+    const field = document.createElement('textarea');
+    field.value = couponCode;
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(field);
+    field.select();
+    const copied = document.execCommand('copy');
+    field.remove();
+    if (!copied) throw new Error('Clipboard unavailable');
+  };
+  couponButton?.addEventListener('click', async () => {
+    try {
+      await copyCoupon();
+      couponButton.textContent = couponCode;
+      if (couponStatus) couponStatus.textContent = 'Cupom ' + couponCode + ' copiado.';
+    } catch {
+      couponButton.textContent = couponCode;
+      if (couponStatus) couponStatus.textContent = 'Não foi possível copiar. Use o código ' + couponCode + '.';
+    }
+  });
+
   const productUrl = sku => {
     const url = new URL('https://loja.bufalogrowler.com.br/surti-duo-flow-900ml');
     url.searchParams.set('sku', sku);

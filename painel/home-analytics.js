@@ -143,11 +143,11 @@
     $('stats-views-title').textContent = 'Acessos únicos à ' + name;
     $('scroll-title').textContent = 'Rolagem da ' + name;
     const pageList = $('stats-pages'); pageList.replaceChildren();
-    const pages = [...data.pages].filter(item=>['/','/produtos/chopeira/','/campanhas/black26/','/live/'].includes(item.page)).sort((a,b)=>Number(b.views)-Number(a.views)||a.page.localeCompare(b.page)).slice(0,5);
+    const pages = [...data.pages].sort((a,b)=>Number(b.views)-Number(a.views)||a.page.localeCompare(b.page));
     if (!pages.length) pageList.append(make('p','','Nenhum acesso registrado neste período.'));
     pages.forEach((item,index)=>{
       const row = make('div','metric-bar-row');
-      row.append(make('span','',(index+1) + '. ' + pageName(item.page)),make('strong','',number(item.views) + ' acessos'));
+      row.append(make('span','',(index+1) + '. ' + pageName(item.page)),make('strong','',number(item.views) + ' acessos · ' + number(item.clicks) + ' cliques'));
       pageList.append(row);
     });
     $('click-total').textContent = number(data.clicks);
