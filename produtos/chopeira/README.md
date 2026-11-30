@@ -82,3 +82,7 @@ A seção `personalize-growler` usa o vídeo enviado em 15/11, com 31,4 s comple
 ## Cupom ONTAP10 (30/11/2026)
 
 Substitui Black20 em toda a página por ONTAP10, com 10% de desconto sobre os preços base cadastrados. Inclui os 20 cards de kits, chopeiras, Kundi, bag e peças, troca de cores dos kits, pop-up, cópia e analytics. A arte antiga do pop-up foi substituída por foto da On TAP para remover a oferta de 20% incorporada na imagem. Arquivos de dist sincronizados. O cadastro do cupom no checkout permanece na plataforma da loja.
+
+## Cupom Black20 — 20% (30/11/2026)
+
+A página volta a usar Black20 com 20% sobre os preços base dos cards. Preços estáticos, seleção de cores dos kits, cópia do cupom e analytics atualizados e sincronizados com dist. O pop-up removido anteriormente permanece desativado. Validação: node --test tests/chopeira-black20.test.mjs.
