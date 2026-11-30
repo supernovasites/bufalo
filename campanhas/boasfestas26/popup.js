@@ -31,23 +31,28 @@
 
   popup.querySelector('[data-popup-close]')?.addEventListener('click', closePopup);
   popup.querySelector('[data-popup-shop]')?.addEventListener('click', closePopup);
-  popup.querySelector('[data-copy-coupon]')?.addEventListener('click', async () => {
+  const popupCopyButton = popup.querySelector('[data-copy-coupon]');
+  popupCopyButton?.addEventListener('click', async () => {
     try {
       await copyText(coupon);
+      if (popupCopyButton) popupCopyButton.textContent = coupon;
       if (status) status.textContent = `Cupom ${coupon} copiado.`;
-      closePopup();
     } catch {
-      if (status) status.textContent = 'Não foi possível copiar. Tente novamente.';
+      if (popupCopyButton) popupCopyButton.textContent = coupon;
+      if (status) status.textContent = 'Não foi possível copiar. Use o código BOASFESTAS10.';
     }
   });
 
-  document.querySelector('[data-copy-card-coupon]')?.addEventListener('click', async () => {
+  const cardCopyButton = document.querySelector('[data-copy-card-coupon]');
+  cardCopyButton?.addEventListener('click', async () => {
     const cardStatus = document.querySelector('.card-coupon-status');
     try {
       await copyText(coupon);
+      if (cardCopyButton) cardCopyButton.textContent = coupon;
       if (cardStatus) cardStatus.textContent = `Cupom ${coupon} copiado!`;
     } catch {
-      if (cardStatus) cardStatus.textContent = 'Não foi possível copiar. Digite BOASFESTAS10 no carrinho.';
+      if (cardCopyButton) cardCopyButton.textContent = coupon;
+      if (cardStatus) cardStatus.textContent = 'Não foi possível copiar. Use o código BOASFESTAS10.';
     }
   });
 
