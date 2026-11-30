@@ -41,6 +41,16 @@
     }
   });
 
+  document.querySelector('[data-copy-card-coupon]')?.addEventListener('click', async () => {
+    const cardStatus = document.querySelector('.card-coupon-status');
+    try {
+      await copyText(coupon);
+      if (cardStatus) cardStatus.textContent = `Cupom ${coupon} copiado!`;
+    } catch {
+      if (cardStatus) cardStatus.textContent = 'Não foi possível copiar. Digite BOASFESTAS10 no carrinho.';
+    }
+  });
+
   popup.addEventListener('click', event => {
     if (event.target !== popup) return;
     const bounds = popup.getBoundingClientRect();
