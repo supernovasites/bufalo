@@ -42,11 +42,14 @@
     image.src = '/campanhas/boasfestas26/media/boasfestas-popup.webp';
     image.alt = 'Surti Duo Flow para presentear nas Boas Festas.';
     popup.setAttribute('aria-label', 'Presente de Boas Festas com desconto');
-    popup.querySelector('#black26-popup-copy').textContent = '10% de desconto';
-    if (couponButton) couponButton.hidden = false;
+    popup.querySelector('#black26-popup-copy').textContent = 'Lançamentos com 10% OFF';
+    if (couponButton) {
+      couponButton.hidden = false;
+      couponButton.textContent = 'Copiar cupom';
+    }
     popup.querySelectorAll('a').forEach(link => {
-      link.href = '/campanhas/boasfestas26/';
-      link.setAttribute('aria-label', 'Escolher minha Duo Flow');
+      link.href = '/catalogo/';
+      link.setAttribute('aria-label', 'Ver Catálogo Búfalo');
     });
   }
 
@@ -68,10 +71,11 @@
   couponButton?.addEventListener('click', async () => {
     try {
       await copyCoupon();
+      if (couponButton) couponButton.textContent = 'BOASFESTAS10';
       if (couponStatus) couponStatus.textContent = 'Cupom BOASFESTAS10 copiado.';
-      popup.close();
     } catch {
-      if (couponStatus) couponStatus.textContent = 'Não foi possível copiar. Tente novamente.';
+      if (couponButton) couponButton.textContent = 'BOASFESTAS10';
+      if (couponStatus) couponStatus.textContent = 'Não foi possível copiar. Use o código BOASFESTAS10.';
     }
   });
 
