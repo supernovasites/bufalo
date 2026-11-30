@@ -25,18 +25,55 @@
     image.alt = description;
     image.src = '/assets/campaigns/black26/' + file + '.webp';
   };
+  const couponButton = popup.querySelector('[data-copy-home-coupon]');
+  const couponStatus = popup.querySelector('.bw-coupon-status');
+  const cta = popup.querySelector('.bw-cta');
   if (weekend) {
     image.src = '/assets/campaigns/bufalo-weekend.jpg';
     image.alt = 'Oferta Búfalo Weekend';
     popup.setAttribute('aria-label', 'Oferta Búfalo Weekend');
     popup.querySelector('#black26-popup-copy').textContent = 'Aproveite as ofertas Búfalo Weekend nas chopeiras.';
+    if (couponButton) couponButton.hidden = true;
     popup.querySelectorAll('a').forEach(link => {
       link.href = '/produtos/chopeira/';
       link.setAttribute('aria-label', 'Aproveitar ofertas de chopeiras Búfalo Weekend');
     });
   } else {
-    showImage();
+    image.src = '/campanhas/boasfestas26/media/boasfestas-popup.webp';
+    image.alt = 'Surti Duo Flow para presentear nas Boas Festas.';
+    popup.setAttribute('aria-label', 'Presente de Boas Festas com desconto');
+    popup.querySelector('#black26-popup-copy').textContent = '10% de desconto';
+    if (couponButton) couponButton.hidden = false;
+    popup.querySelectorAll('a').forEach(link => {
+      link.href = '/campanhas/boasfestas26/';
+      link.setAttribute('aria-label', 'Escolher minha Duo Flow');
+    });
   }
+
+  const copyCoupon = async () => {
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      await navigator.clipboard.writeText('BOASFESTAS10');
+      return;
+    }
+    const field = document.createElement('textarea');
+    field.value = 'BOASFESTAS10';
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(field);
+    field.select();
+    const copied = document.execCommand('copy');
+    field.remove();
+    if (!copied) throw new Error('Clipboard unavailable');
+  };
+  couponButton?.addEventListener('click', async () => {
+    try {
+      await copyCoupon();
+      if (couponStatus) couponStatus.textContent = 'Cupom BOASFESTAS10 copiado.';
+      popup.close();
+    } catch {
+      if (couponStatus) couponStatus.textContent = 'Não foi possível copiar. Tente novamente.';
+    }
+  });
 
   let previousOverflow, previousScroll;
   const restoreScroll = () => { if (previousScroll) window.scrollTo({...previousScroll, behavior: 'instant'}); };
