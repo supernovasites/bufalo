@@ -109,3 +109,36 @@ html[data-page-type="boasfestas"] #bg-site-announcement{font-family:Arial,Helvet
   .boasfestas-popup{width:min(272px,calc(100vw - 36px),calc(50.4dvh - 91px))}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.boasfestas-page .swatch,.boasfestas-page .product-photo img{transition:none}}
+
+/* Holiday art direction: dark forest, champagne linework and warm paper. */
+.boasfestas-page{--festive-ink:#142820;--festive-green:#304b39;--festive-gold:#c6a46c;background:#0c1712}
+.boasfestas-page .festive-hero{position:relative;isolation:isolate;background:#0c1712;color:#faf5e9;border-bottom:1px solid #b9975b66}
+.boasfestas-page .festive-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,#05090700 30%,#304b392e 70%),url("media/festive-linework.svg") left center/1100px auto no-repeat}
+.boasfestas-page .hero-copy{position:relative;padding-top:76px;padding-bottom:76px}
+.boasfestas-page .hero-copy::before{content:"";display:block;width:62px;height:2px;background:#c6a46c;margin-bottom:28px}
+.boasfestas-page .hero-copy>.eyebrow{color:#d8bb87;font-size:12px;letter-spacing:.16em}
+.boasfestas-page .hero-copy h1 span{color:#d9b981}
+.boasfestas-page .hero-copy>p:not(.eyebrow){color:#e1dfd3}
+.boasfestas-page .hero-copy .hero-note{border-color:#b9975b66;color:#d8bb87;font-size:12px!important}
+.boasfestas-page .hero-film{border-left:1px solid #b9975b66}
+.boasfestas-page .product-section{position:relative;isolation:isolate;padding-top:88px;padding-bottom:104px;background:radial-gradient(ellipse at 50% 35%,#263d2d,#0b1510 75%)}
+.boasfestas-page .product-section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("media/festive-linework.svg") center top/1200px 1000px repeat-y}
+.boasfestas-page .product-section::after{content:"";position:absolute;inset:28px;z-index:-1;border:1px solid #c6a46c3d;pointer-events:none}
+.boasfestas-page .duo-card{position:relative;border:1px solid #d7c5a5;border-radius:9px;background:#fffdf8;box-shadow:0 24px 70px #0008,0 0 0 7px #c6a46c0c;color:#142820}
+.boasfestas-page .product-photo{background:#eee8dc;border-bottom:1px solid #d7c5a5}
+.boasfestas-page .product-copy{background:#fffdf8}
+.boasfestas-page .product-copy>.eyebrow{color:#665133;font-size:12px;letter-spacing:.13em}
+.boasfestas-page .card-coupon-copy{border:1px dashed #8b7149;background:#efe7d8;color:#142820;font-size:14px}
+.boasfestas-page .card-coupon-copy:hover{background:#e6dac5}
+.boasfestas-page .buy-link{background:#142820;color:#fff9ec;border:1px solid #142820}
+.boasfestas-page .buy-link:hover{background:#304b39}
+.boasfestas-page .swatch[aria-pressed="true"]{border-color:#775b2b;box-shadow:0 0 0 2px #c6a46c44}
+.boasfestas-page a:focus-visible,.boasfestas-page button:focus-visible{outline:3px solid #a2762b;outline-offset:4px}
+@media(max-width:760px){
+.boasfestas-page .hero-copy{padding-top:44px;padding-bottom:46px}
+.boasfestas-page .festive-hero::before{background-size:auto,800px auto;background-position:center,left top}
+.boasfestas-page .hero-film{border-left:0;border-bottom:1px solid #b9975b66}
+.boasfestas-page .product-section{padding:46px 20px 56px}
+.boasfestas-page .product-section::after{inset:14px 9px}
+.boasfestas-page .product-section::before{background-size:780px auto}
+}
