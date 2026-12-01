@@ -67,7 +67,7 @@
 @media (max-width: 760px) {
   #cadastro-live {
     display: block;
-    padding: 38px 16px 160px;
+    padding: 38px 16px 20px;
   }
   #cadastro-live .lead-capture-copy { max-width: none; }
   #cadastro-live h2 { font-size: clamp(30px, 9vw, 38px); margin: 10px 0 14px; }
