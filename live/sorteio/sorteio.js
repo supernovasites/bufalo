@@ -115,11 +115,11 @@
     if(!preserveNames)$('names').value=state.participants.join('\n');
   }
   const tracks={
-    reveal:{volume:.20},
-    timeout:{url:'/live/mesadj/sons/game-over.mp3'},
-    waiting:{url:'/live/mesadj/sons/trilha-espera-sorteio.mp3',volume:.20},
-    countdown:{url:'/live/mesadj/sons/contagem-bateria.mp3',volume:.20},
-    celebration:{url:'/live/mesadj/sons/celebracao.mp3',volume:.20}
+    reveal:{volume:.02},
+    timeout:{url:'/live/mesadj/sons/game-over.mp3',volume:.02},
+    waiting:{url:'/live/mesadj/sons/trilha-espera-sorteio.mp3',volume:.02},
+    countdown:{url:'/live/mesadj/sons/contagem-bateria.mp3',volume:.02},
+    celebration:{url:'/live/mesadj/sons/celebracao.mp3',volume:.02}
   };
   for(const track of Object.values(tracks).filter(track=>track.url)) {
     track.bytes=fetch(track.url).then(response=>{
@@ -164,7 +164,7 @@
       if(!buffer||token!==track.token||!$('sound').checked)return;
       const source=audio.createBufferSource();
       source.buffer=buffer;
-      const gain=audio.createGain();gain.gain.value=track.volume??.03;
+      const gain=audio.createGain();gain.gain.value=track.volume??.02;
       source.connect(gain);gain.connect(audio.destination);
       track.source=source;source.start();return source;
     } catch { /* Audio failure must not interrupt a draw or confirmation. */ }
