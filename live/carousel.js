@@ -48,7 +48,7 @@
   host.innerHTML = `
     <div class="challenge-heading">
       <span class="challenge-kicker">DESAFIO DA MANADA</span>
-      <h2>Monte o quebra-cabeça.<br>Ganhe cupons de desconto.</h2>
+      <h2>Descubra cupons nos desafios!</h2>
 
     </div>
     <div class="puzzle-board" role="group" aria-label="${config.scene || 'Quebra-cabeça da Búfalo'}"></div>
