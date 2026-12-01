@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Administração da Live · Búfalo Growler</title>
-  <link rel="stylesheet" href="admin.css?v=20261112-slideshow">
+  <link rel="stylesheet" href="admin.css?v=20261201-coupon-layout">
   <script src="admin.js?v=20261118-edicao" defer></script>
   <script src="puzzle-admin.js?v=20261118-mochila" defer></script>
 <link rel="stylesheet" href="auction-admin.css?v=20261013-manada-offer"><script defer src="auction-admin.js?v=20261013-manada-offer"></script><script defer src="moment-admin.js?v=20261112-auto-photos"></script></head>
@@ -25,13 +25,11 @@
         <div class="eyebrow">CONFIGURE O ENCONTRO</div>
         <h2>Edição, cupom e data da live</h2>
         <form id="content-form" class="content-form">
-          <label for="live-edition">Número da LiveShow</label>
-          <input id="live-edition" type="number" min="1" step="1" inputmode="numeric" required>
-          <label for="daily-coupon">Cupom do dia</label>
-          <input id="daily-coupon" autocomplete="off" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" required placeholder="Ex.: LIVEBG1609">
-          <label for="live-date">Data da live · dia/mês</label>
-          <input id="live-date" inputmode="numeric" maxlength="5" pattern="[0-9]{2}/[0-9]{2}" required placeholder="DD/MM">
-          <p>O cupom aparece somente enquanto a live estiver ativa. A página de agradecimento não exibe cupom.</p>
+          <div class="live-event-fields">
+            <div><label for="live-edition">Número da LiveShow</label><input id="live-edition" type="number" min="1" step="1" inputmode="numeric" required></div>
+            <div><label for="live-date">Data da live</label><input id="live-date" inputmode="numeric" maxlength="5" pattern="[0-9]{2}/[0-9]{2}" required placeholder="DD/MM"></div>
+          </div>
+          <div class="live-coupon-settings"><div class="live-coupon-heading"><label for="daily-coupon">Cupom do dia</label><span>10% OFF</span></div><input id="daily-coupon" autocomplete="off" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" required placeholder="Ex.: LIVEBG2511" aria-describedby="daily-coupon-help"><p id="daily-coupon-help">Exibido no rodapé flutuante com botão para copiar enquanto a live estiver ativa. Desconto de 10%. A página de agradecimento não exibe o cupom.</p></div>
           <button class="btn orange" type="submit">Salvar edição, cupom e data</button>
           <p id="content-feedback" role="status" aria-live="polite"></p>
         </form>

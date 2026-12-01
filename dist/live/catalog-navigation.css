@@ -120,3 +120,9 @@ body{padding-bottom:106px}
   }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
+
+nav.purchase-bar .daily-live-coupon{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+nav.purchase-bar .daily-live-coupon strong{overflow-wrap:anywhere;line-height:1.2;max-width:230px}
+nav.purchase-bar #feedback:empty{display:none}
+nav.purchase-bar #feedback{color:#fff;font-size:11px;margin:6px 0 0}
+@media(max-width:900px){nav.purchase-bar{flex-direction:column;gap:9px;padding:10px 12px}nav.purchase-bar .floating-coupon,nav.purchase-bar .buy-actions{width:100%}nav.purchase-bar .coupon{display:flex;justify-content:space-between;gap:8px}nav.purchase-bar .daily-live-coupon{flex:1}nav.purchase-bar .daily-live-coupon strong{font-size:14px;max-width:165px}nav.purchase-bar .buy-actions .button{flex:1}nav.purchase-bar .live-countdown{flex-shrink:0;padding-left:8px;border-left:1px solid #ffffff30}nav.purchase-bar .countdown-label{font-size:8px}body{padding-bottom:calc(148px + env(safe-area-inset-bottom))}.live-cash-floating{bottom:160px}.back-to-top{bottom:220px}}
