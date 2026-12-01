@@ -165,3 +165,7 @@ html[data-page-type="boasfestas"] #bg-site-announcement{font-family:Arial,Helvet
 
 .boasfestas-page .hero-copy h1{margin-bottom:0}
 @media(max-width:760px){.boasfestas-page .hero-copy{padding-top:30px;padding-bottom:30px}.boasfestas-page .hero-copy::before{margin-bottom:20px}.boasfestas-page .hero-copy>.eyebrow{margin-bottom:16px}}
+
+.boasfestas-page .product-copy h2{font-size:clamp(20px,5vw,30px);white-space:nowrap}
+.boasfestas-page .product-copy h2 span{display:inline;margin:0 0 0 .2em;font-size:.78em}
+@media(max-width:360px){.boasfestas-page .product-copy h2{font-size:19px}}
