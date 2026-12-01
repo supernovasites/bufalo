@@ -34,3 +34,38 @@
 .featured-acai .acai-coupon-note{font-size:12px;line-height:1.5;margin:0 0 20px;color:#435550}
 .featured-acai .product-info .product-cta{display:flex;align-items:center;justify-content:center;min-height:48px;background:#142820;color:#fff;font-size:14px;border-radius:4px}
 .featured-acai .acai-copy-status{font-size:12px;line-height:1.5}.featured-acai .acai-copy-status:empty{display:none}
+
+/* Pair featured products in order, including the two On Tap capacities. */
+.selection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.selection>*{grid-column:1/-1;min-width:0}
+.selection>.featured-collection{grid-column:auto;display:flex;flex-direction:column;min-width:0;margin:0;padding:24px 18px 18px}
+.selection>.featured-collection .product-row-heading{margin-bottom:18px}
+.selection>.featured-collection .category-title{font-size:24px;gap:8px}
+.selection>.featured-collection .product-track.model-grid{display:grid;grid-template-columns:minmax(0,1fr);flex:1;min-width:0;padding:0}
+.selection>.featured-collection .variant-model-card{max-width:none;height:100%}
+
+@media(max-width:740px){
+ .selection{padding-inline:12px;gap:12px}
+ .selection>.featured-collection{padding:12px 8px 8px;border-radius:10px}
+ .selection>.featured-collection .product-row-heading{margin-bottom:10px}
+ .selection>.featured-collection .black-row-number{font-size:8px;letter-spacing:.08em;margin:0 0 6px;overflow-wrap:anywhere}
+ .selection>.featured-collection .category-title{font-size:16px;line-height:1.2;gap:4px}
+ .selection>.featured-collection .black-row-count{font-size:10px}
+ .selection>.featured-collection .collection-description{font-size:11px;line-height:1.4;margin-top:8px}
+ .selection .product-track.model-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .selection .variant-model-card .product-image{padding:8px}
+ .selection .variant-model-card .model-variants{padding:10px 8px}
+ .selection .variant-model-card .model-variants>p{font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+ .selection .variant-model-card .model-thumbnails{gap:5px;padding:3px 2px 6px}
+ .selection .variant-model-card .model-thumbnail{flex-basis:44px;width:44px;height:48px;padding:3px}
+ .selection .variant-model-card .model-variant-next{width:32px;height:32px}
+ .selection .variant-model-card .product-info{padding:12px 8px}
+ .selection .variant-model-card h3{font-size:14px;line-height:1.3;margin-bottom:10px;overflow-wrap:break-word}
+ .selection .variant-model-card .old{font-size:11px}
+ .selection .variant-model-card .price{font-size:clamp(17px,4.7vw,22px);line-height:1.25;overflow-wrap:anywhere}
+ .selection .variant-model-card .model-coupon-note{font-size:10px;line-height:1.45;margin-bottom:12px;overflow-wrap:anywhere}
+ .selection .variant-model-card .live-card-sizes,.selection .variant-model-card .card-image-note{font-size:10px;overflow-wrap:anywhere}
+ .selection .variant-model-card .product-cta{min-height:44px;padding:8px 6px;font-size:11px;line-height:1.35;overflow-wrap:break-word}
+ .selection .variant-model-card .product-image .badge.catalog-saving-badge{top:5px;left:5px;max-width:calc(100% - 10px);padding:3px 4px;font-size:8px;line-height:1.2}
+ .selection .variant-model-card .product-image .badge:not(.catalog-saving-badge){top:auto;bottom:5px;right:5px;padding:3px 4px;font-size:9px}
+}
