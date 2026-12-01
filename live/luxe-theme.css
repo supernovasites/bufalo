@@ -1,0 +1,127 @@
+/* Forest canvas with contrasting ivory content and restrained warm gold accents. */
+body.live-luxe{--ink:#17352b;--muted:#5d6b5e;--soft:#f3eddf;--line:#d6c6a7;--accent:#9b742d;background:#101913;color:#f7f3e9}
+.live-luxe .wrap,.live-luxe main,.live-luxe .selection{background:#101913;color:#f7f3e9}
+.live-luxe :is(h2,.category-title){font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.035em;text-wrap:balance}
+.live-luxe :is(.eyebrow,.challenge-kicker,.black-row-number){letter-spacing:.18em}
+.live-luxe :is(button,a):focus-visible{outline:2px solid #a77e36;outline-offset:3px}
+.live-luxe :is(.button,.product-cta,.ai-create){background:#17352b;color:#fffaf0;border:1px solid #17352b;border-radius:5px;box-shadow:none}
+.live-luxe :is(.button,.product-cta,.ai-create):hover{background:#294c3c;color:#fffaf0;border-color:#294c3c}
+/* Each main content area is a separate light panel. */
+.live-luxe .live-hero{gap:24px;padding:clamp(24px,3vw,48px) 5%;background:#101913}
+.live-luxe .hero-copy{padding:clamp(24px,3vw,44px);background:#f3eddf;color:#17352b;border:1px solid #d6c6a7;border-radius:8px}
+.live-luxe .hero-copy>.eyebrow{color:#856225}
+.live-luxe .live-winners{background:#fffdf7;color:#17352b;border:1px solid #d6c6a7;border-radius:8px;box-shadow:none;margin-top:22px}
+.live-luxe .hero-copy .live-winners h2{color:#946c25;font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.12}
+.live-luxe .winner-card{background:#f8f3e9;border:1px solid #e3d6bf;border-radius:6px}
+.live-luxe .winner-card.is-confirmed{background:#eee4c8;border-color:#a77e36}
+.live-luxe .winner-time{color:#946c25}
+.live-luxe .winner-card .winner-name{color:#253a2c}
+.live-luxe :is(.winner-status,.live-winners .winners-connection){color:#6d705f}
+.live-luxe .manada-challenge{background:#f3eddf!important;color:#17352b;border:1px solid #d6c6a7;border-radius:8px}
+.live-luxe .challenge-heading h2{color:#17352b;font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.12}
+.live-luxe .challenge-kicker{color:#856225}
+.live-luxe :is(.move-count,.challenge-status,.challenge-heading p){color:#5d6b5e}
+.live-luxe .puzzle-board{border:1px solid #b9aa87;box-shadow:none}
+.live-luxe .puzzle-piece.is-selected{box-shadow:inset 0 0 0 4px #d9c08e}
+.live-luxe .challenge-tabs button{background:#fffdf7;color:#17352b;border:1px solid #abaf98;border-radius:4px}
+.live-luxe .challenge-tabs button[aria-selected="true"]{background:#17352b;color:#f7f3e9;border-color:#17352b}
+.live-luxe .challenge-reward{background:#fffdf7;color:#17352b;border:1px solid #b49a60;border-radius:6px}
+.live-luxe .challenge-reward :is(.reward-label,.reward-discount){color:#856225}
+.live-luxe .reward-product{background:#fffdf7;color:#17352b}
+.live-luxe .reward-product :is(h3,.price){color:#17352b}
+.live-luxe .reward-coupon code{background:#eee4cd;color:#17352b}
+.live-luxe .reward-coupon button{background:#17352b;color:#fffaf0}
+.live-luxe .challenge-reward small{color:#5d6b5e}
+/* Registration follows the same light card treatment. */
+.live-luxe #cadastro-live{margin:24px 5%;padding:clamp(36px,5vw,64px);background:#f3eddf;color:#17352b;border:1px solid #d6c6a7;border-radius:8px;box-shadow:0 10px 30px #0002}
+.live-luxe #cadastro-live .lead-capture-copy>.eyebrow{color:#856225}
+.live-luxe #cadastro-live .lead-capture-copy>.eyebrow::before{background:#a77e36}
+.live-luxe #cadastro-live .lead-capture-copy h2{color:#17352b}
+.live-luxe #cadastro-live .registration-choice{background:#fffdf7;color:#17352b;border-color:#9da68c}
+.live-luxe #cadastro-live .registration-choice[data-registration-mode="first"]{background:#17352b;color:#fffaf0;border-color:#17352b}
+.live-luxe #cadastro-live .registration-choice:hover{background:#e7dfca;color:#17352b}
+.live-luxe #cadastro-live .registration-choice[data-registration-mode="first"]:hover{background:#294c3c;color:#fffaf0}
+.live-luxe #cadastro-live .registration-choice[aria-pressed="true"]{border-color:#856225;box-shadow:0 0 0 2px #a77e3640}
+.live-luxe #cadastro-live :is(.lead-capture-note,.lead-capture-check,.lead-capture-status){color:#5d6b5e}
+.live-luxe #cadastro-live :is(.lead-capture-form,.registration-success){background:#fffdf7;color:#17352b;border-color:#d6c6a7}
+.live-luxe #cadastro-live .lead-capture-form label{color:#17352b}
+.live-luxe #cadastro-live .lead-capture-form input:not([type="checkbox"]){background:#fff;color:#17352b;border-color:#a7af98}
+.live-luxe #cadastro-live .lead-capture-form input::placeholder{color:#687563}
+.live-luxe #cadastro-live .lead-capture-form input:focus{outline-color:#856225;border-color:#856225}
+.live-luxe #cadastro-live .lead-capture-form input[type="checkbox"]{accent-color:#17352b}
+.live-luxe #cadastro-live :is(.lead-capture-form .button,.registration-success-link){background:#17352b;color:#fffaf0;border-color:#17352b}
+.live-luxe #cadastro-live .registration-success h3{color:#17352b}
+.live-luxe #cadastro-live .registration-success-eyebrow,.live-luxe #cadastro-live a:not(.registration-success-link){color:#856225}
+/* Light product cards retain the existing two-column mobile layout. */
+.live-luxe .selection{padding-block:clamp(36px,5vw,72px);gap:24px}
+.live-luxe .selection-head{padding-bottom:24px;border-bottom:1px solid #d9c08e40;margin-bottom:0}
+.live-luxe .selection-head .eyebrow{color:#d9c08e}
+.live-luxe .selection-head h2{color:#f7f3e9;font-size:clamp(30px,4vw,52px);line-height:1.12;max-width:20em}
+.live-luxe .selection-note{color:#bac5b7}
+.live-luxe .selection .live-catalog-nav{background:#101913;box-shadow:none}
+.live-luxe .live-catalog-nav a,.live-luxe .live-subcategory-nav a{color:#17352b;background:#f3eddf;border:1px solid #d6c6a7;border-radius:4px}
+.live-luxe .live-catalog-nav a[aria-current="location"],.live-luxe .live-catalog-nav a:hover{color:#17241b;background:#d9c08e;border-color:#d9c08e}
+.live-luxe .catalog-nav-arrow,.live-luxe .row-arrow{color:#17352b;background:#f3eddf;border-color:#d6c6a7}
+.live-luxe .selection>.featured-collection{background:#e9dfca;border:1px solid #d6c6a7;border-radius:8px;padding:24px 18px 18px;box-shadow:none}
+.live-luxe .selection>.featured-collection::before{display:none}
+.live-luxe .selection .black-color-row .category-title{color:#17352b;font-family:Georgia,'Times New Roman',serif;font-weight:400}
+.live-luxe .featured-collection .black-row-number{color:#856225}
+.live-luxe :is(.featured-collection .collection-description,.black-row-count){color:#5d6b5e}
+.live-luxe .selection .live-category-group{padding:28px 24px 12px;background:#e9dfca;border:1px solid #d6c6a7;border-radius:8px}
+.live-luxe .live-category-header{padding-bottom:20px;border-bottom:1px solid #c8b894}
+.live-luxe .live-category-header h2,.live-luxe .live-category-group .category-title{color:#17352b}
+.live-luxe .live-category-header :is(a,.eyebrow){color:#856225;text-underline-offset:4px}
+.live-luxe .selection .product-track.model-grid>.variant-model-card{background:#fffdf7;border:1px solid #c8b894;border-radius:6px;box-shadow:0 8px 24px #1428201a}
+.live-luxe .selection .variant-model-card .product-image{background:#fffdf7;border-bottom:1px solid #e3d6bf}
+.live-luxe .selection .variant-model-card :is(.product-info,.model-variants){background:#fffdf7;color:#17352b;border-color:#e3d6bf}
+.live-luxe .selection .variant-model-card .model-variants{background:#f3eddf}
+.live-luxe .selection .variant-model-card :is(h3,.price),.live-luxe .model-variants>p{color:#17352b}
+.live-luxe .selection .variant-model-card :is(.old,.model-coupon-note,.live-card-sizes,.card-image-note){color:#5d6b5e}
+.live-luxe .selection .variant-model-card .product-cta{background:#17352b;color:#fffaf0;border:1px solid #17352b;border-radius:4px}
+.live-luxe .selection .variant-model-card .product-cta:hover{background:#294c3c}
+.live-luxe .model-variant-next{color:#17352b;border-color:#abaf98}
+.live-luxe .model-thumbnail{border-color:#b9bda7;background:#fff}
+.live-luxe .model-thumbnail[aria-pressed="true"]{border-color:#856225;box-shadow:0 0 0 1px #856225}
+.live-luxe .model-thumbnails{scrollbar-color:#9b742d #e9dfca}
+.live-luxe .catalog-total-discount{background:#d9c08e;color:#17241b}
+.live-luxe .product .product-image .badge.catalog-saving-badge{background:#17352b;color:#fffaf0;box-shadow:none;border-radius:4px}
+/* Supporting sections and floating purchase controls are light too. */
+.live-luxe .ai-personalize,.live-luxe .rewards{margin:24px 5%;padding:clamp(24px,4vw,56px);background:#f3eddf;color:#17352b;border:1px solid #d6c6a7;border-radius:8px}
+.live-luxe :is(.ai-personalize h2,.rewards h2,.rewards h3){color:#17352b}
+.live-luxe :is(.rewards .eyebrow,.moment-note,.ai-example figcaption){color:#5d6b5e}
+.live-luxe .ai-example{background:#fffdf7;border:1px solid #d6c6a7;border-radius:6px}
+.live-luxe nav.purchase-bar{background:#f3eddf;color:#17352b;border:1px solid #d6c6a7;border-radius:8px;box-shadow:0 -8px 32px #0005}
+.live-luxe nav.purchase-bar :is(.shop,.copy){background:#17352b;color:#fffaf0;border-color:#17352b;border-radius:4px}
+.live-luxe nav.purchase-bar .whatsapp{background:#fffdf7;color:#17352b;border-color:#9da68c;border-radius:4px}
+.live-luxe nav.purchase-bar :is(.coupon small,.coupon-stock,.countdown-label){color:#5d6b5e}
+.live-luxe nav.purchase-bar :is(#live-timer,.coupon strong){color:#17352b}
+.live-luxe nav.purchase-bar .coupon strong{background:#fffdf7;border-color:#b9aa87;border-radius:4px}
+.live-luxe nav.purchase-bar #feedback{color:#17352b}
+.live-luxe nav.purchase-bar :is(.copy:hover,.shop:hover){background:#294c3c;color:#fffaf0;border-color:#294c3c}
+.live-luxe nav.purchase-bar .whatsapp:hover{background:#e7dfca;color:#17352b}
+.live-luxe .live-cash-floating,.live-luxe .live-back-to-top{background:#f3eddf;color:#17352b;border:1px solid #d6c6a7;box-shadow:0 8px 24px #0004}
+/* Dark framing at the top and bottom keeps the light panels prominent. */
+.live-luxe #bg-site-header{background:#101913;color:#f7f3e9;border-color:#d9c08e40}
+.live-luxe #bg-site-announcement{background:#0c140f;color:#d9c08e}
+.live-luxe #bg-site-header :is(a,button,.icon-button,#mobile-search){color:#f7f3e9}
+.live-luxe #bg-site-header .logo img{filter:brightness(0) invert(89%) sepia(12%) saturate(768%) hue-rotate(356deg)}
+.live-luxe #bg-site-header .search{background:#f3eddf;border-color:#d6c6a7;color:#17352b}
+.live-luxe #bg-site-header .search input{color:#17352b}
+.live-luxe #mobile-menu{background:#f3eddf;color:#17352b}
+.live-luxe #mobile-menu :is(a,button,input){color:#17352b}
+.live-luxe :is(.home-footer,footer,#bg-site-footer){background:#0c140f;color:#f7f3e9;border-top:1px solid #d9c08e40}
+.live-luxe .home-footer :is(h3,.home-footer-kicker),.live-luxe .home-footer-signature h2 span{color:#d9c08e}
+.live-luxe .live-photo-hero #live-title{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.045em}
+@media(max-width:760px){
+ .live-luxe #cadastro-live,.live-luxe #cadastro-live:has(.lead-capture-form:not([hidden])){margin:20px 12px;padding:32px 20px}
+}
+@media(max-width:740px){
+ .live-luxe .live-hero{padding:20px 12px;gap:16px}
+ .live-luxe .hero-copy{padding:22px 16px}
+ .live-luxe .selection{gap:12px;padding-inline:12px}
+ .live-luxe .selection>.featured-collection{padding:12px 8px 8px;border-radius:6px}
+ .live-luxe .selection .live-category-group{padding:22px 10px 8px}
+ .live-luxe .selection-head{padding:0 8px 24px}
+ .live-luxe .selection-head h2{font-size:32px}
+ .live-luxe .ai-personalize,.live-luxe .rewards{margin:20px 12px;padding:24px 18px}
+}
