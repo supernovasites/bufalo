@@ -33,3 +33,12 @@
 .featured-acai .acai-coupon-note{font-size:12px;line-height:1.5;margin:0 0 20px;color:#435550}
 .featured-acai .product-info .product-cta{display:flex;align-items:center;justify-content:center;min-height:48px;background:#142820;color:#fff;font-size:14px;border-radius:4px}
 .featured-acai .acai-copy-status{font-size:12px;line-height:1.5}.featured-acai .acai-copy-status:empty{display:none}
+
+.selection .featured-acai .product-track>.product{width:min(70%,364px)}
+.featured-acai .product-photo-link .product-image{padding:15px}
+.featured-acai .product-info{padding:18px}
+.featured-acai .product-info h3{font-size:22px}
+.featured-acai .product-info .price{font-size:28px}
+.featured-acai .acai-variants{padding:12px}
+.featured-acai .acai-thumbnails{gap:6px}
+.featured-acai .acai-thumbnail{flex-basis:46px;width:46px;height:52px}
