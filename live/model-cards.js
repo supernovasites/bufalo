@@ -13,7 +13,7 @@
       card.querySelector('.price').textContent=money(Math.round(base*90)/100);
       const sizes=card.querySelector('.live-card-sizes');sizes.textContent='Tamanhos: '+data.sizes;sizes.hidden=!data.sizes;
       card.querySelector('.card-image-note').hidden=data.illustrative!=='true';
-      card.querySelector('[data-price-from]').hidden=data.priceFrom!=='true';
+      card.querySelector('.old [data-price-from]').hidden=data.priceFrom!=='true';
       card.querySelectorAll('a').forEach(link=>link.href=data.href);
       thumbs.forEach(thumb=>thumb.setAttribute('aria-pressed',String(thumb===button)));
     }));
