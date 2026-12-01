@@ -48,8 +48,8 @@
   host.innerHTML = `
     <div class="challenge-heading">
       <span class="challenge-kicker">DESAFIO DA MANADA</span>
-      <h2>Monte a aventura.<br>Desbloqueie sua recompensa.</h2>
-      <p>Toque em duas peças para trocar suas posições. Complete a imagem em até 13 movimentos e conheça sua próxima companhia.</p>
+      <h2>Monte o quebra-cabeça.<br>Ganhe cupons de desconto.</h2>
+
     </div>
     <div class="puzzle-board" role="group" aria-label="${config.scene || 'Quebra-cabeça da Búfalo'}"></div>
     <div class="challenge-controls">

@@ -5,16 +5,14 @@ import vm from 'node:vm';
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const html=readFileSync(new URL('../live/index.html',import.meta.url),'utf8');
 const cards=[...html.matchAll(/<article\b[^>]*data-base-price="([^"]+)"[^>]*data-original-price="([^"]+)"[\s\S]*?<\/article>/g)];
-test('all live cards retain store prices without an extra coupon discount',()=>{
+test('all grouped live cards show store price and ten percent live coupon discount',()=>{
  assert.ok(cards.length>0);
  assert.equal(cards.length,[...html.matchAll(/data-variant-key=/g)].length);
- for(const [card,base,original] of cards){
-  if(card.includes('data-featured-collection="live-acai-bowl"')){assert.ok(card.includes('data-discount="10"'));assert.ok(card.includes(money(Number(base)*.9)));assert.ok(card.includes('<s>'+money(Number(base))+'</s>'));continue;}
-  assert.ok(card.includes('data-discount="0"'));
-  assert.ok(card.includes('class="price">'+money(Number(base))));
-  if(Number(original)>Number(base))assert.ok(card.includes('<s>'+money(Number(original))+'</s>'));
-  else assert.ok(!card.includes('class="old"'));
-  assert.ok(!card.includes('with-coupon'));
+ for(const [card,base] of cards){
+  assert.ok(card.includes('data-discount="10"'));
+  assert.ok(card.includes('class="price">'+money(Math.round(Number(base)*90)/100)));
+  assert.ok(card.includes('<s>'+money(Number(base))+'</s>'));
+  assert.ok(card.includes('__LIVE_COUPON__'));
  }
  assert.ok(!html.includes('20% OFF'));
  assert.ok(!html.includes('id="copy"'));

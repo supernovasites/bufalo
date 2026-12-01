@@ -17,7 +17,7 @@ test('every available color/model is rendered exactly once within each source ca
  const products=new Map(data.products.map(p=>[p.url,p]));
  const expected=new Map();
  for(const c of data.categories)for(const url of c.products)for(const option of products.get(url)?.cards.filter(available)||[])expected.set(option.key,(expected.get(option.key)||0)+1);
- const actual=new Map();for(const m of categoryMarkup.matchAll(/data-variant-key="([^"]+)"/g))actual.set(m[1],(actual.get(m[1])||0)+1);
+ const actual=new Map();for(const card of categoryMarkup.matchAll(/<article\b[\s\S]*?<\/article>/g)){const keys=[...card[0].matchAll(/data-option-key="([^"]+)"/g)];if(!keys.length)keys.push(card[0].match(/data-variant-key="([^"]+)"/));for(const m of keys)actual.set(m[1],(actual.get(m[1])||0)+1);}
  assert.deepEqual([...actual].sort(),[...expected].sort());
  assert.deepEqual(data.categories.find(c=>c.id==='live-carabinho-kids').products,
    ['https://loja.bufalogrowler.com.br/copo-carabinho-350ml']);

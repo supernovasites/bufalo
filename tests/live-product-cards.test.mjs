@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {groupModels} from '../scripts/grouped-live-products.mjs';
 
 test('every catalog card has separate image and purchase links with coupons outside links',()=>{
  const html=readFileSync(new URL('../live/index.html',import.meta.url),'utf8');
@@ -10,7 +11,7 @@ test('every catalog card has separate image and purchase links with coupons outs
  const byUrl=new Map(catalog.products.map(p=>[p.url,p]));
  const categoryMarkup=html.slice(html.indexOf('<section class="live-category-group"'),html.indexOf('<section class="ai-personalize"'));
  const counted=[...categoryMarkup.matchAll(/data-variant-key=/g)].length;
- assert.equal(counted,catalog.categories.reduce((n,c)=>n+c.products.reduce((sum,url)=>sum+(byUrl.get(url)?.cards.filter(o=>o.stock==='in_stock'&&o.imageAvailable!==false&&o.image).length||0),0),0));
+ assert.equal(counted,catalog.categories.reduce((n,c)=>n+groupModels(c.products.map(url=>byUrl.get(url)).filter(Boolean)).length,0));
  for(const card of cards){
    assert.match(card,/<a\b[^>]*class="[^"]*product-cta/);
    for(const link of card.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g))assert.ok(!link[1].includes('with-coupon'));

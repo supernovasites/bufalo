@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync,copyFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {modelCard,groupModels} from './grouped-live-products.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
 const data=JSON.parse(readFileSync(path.join(root,'live/catalog-data.json'),'utf8'));
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -8,30 +9,8 @@ const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const slugify=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const byUrl=new Map(data.products.map(p=>[p.url,{...p,cards:p.cards.filter(option=>option.stock==='in_stock'&&option.imageAvailable!==false&&Boolean(option.image))}]));
 let rowCount=0,cardCount=0;
-function card(product,option){
-  cardCount++;
-  const link=new URL(option.url || product.url);
-  link.searchParams.set('utm_source','pagina_live');link.searchParams.set('utm_medium','referral');link.searchParams.set('utm_campaign','LiveshopBG');link.searchParams.set('utm_content',option.key);
-  const href=escape(link.href);
-  const label=option.label?`<p class="banni-color">${escape(option.label)}</p>`:'';
-  const sizes=option.sizes.length?`<p class="live-card-sizes">Tamanhos: ${escape(option.sizes.join(' · '))}</p>`:'';
-  const illustrative=option.illustrative?'<p class="card-image-note">Imagem ilustrativa do modelo</p>':'';
-  return `<article class="product banni-card" data-discount="0" data-base-price="${option.price}" data-original-price="${option.oldPrice || option.price}" data-product-name="${escape(product.name)}" data-variant-key="${escape(option.key)}" data-stock="in_stock"><a class="product-photo-link" href="${href}" target="_blank" rel="noopener noreferrer" draggable="false"><div class="product-image"><img src="${escape(option.image)}" alt="${escape(product.name+(option.label?' — '+option.label:'')+(option.illustrative?' (imagem ilustrativa)':''))}" width="400" height="400" loading="lazy" decoding="async" draggable="false"></div></a><div class="product-info"><h3>${escape(product.name)}</h3>${label}${sizes}${illustrative}${option.oldPrice > option.price ? `<p class="old"><span class="sr">Preço original: </span>${option.priceFrom?'A partir de ':''}<s>${money(option.oldPrice || option.price)}</s></p>` : ""}<p class="price">${money(option.price)}</p><a class="product-cta" href="${href}" target="_blank" rel="noopener noreferrer">Ver na loja</a></div></article>`;
-}
-function rowsFor(category){
-  const products=category.products.map(url=>byUrl.get(url)).filter(p=>p?.cards.length);
-  const total=products.reduce((n,p)=>n+p.cards.length,0);
-  if(total<=25)return [{id:category.id+'-produtos',name:'Modelos e cores',products}];
-  const individual=products.filter(p=>p.cards.length>=4).map(p=>({id:category.id+'-'+slugify(new URL(p.url).pathname),name:p.name,products:[p]}));
-  const other=products.filter(p=>p.cards.length<4);
-  if(other.length)individual.push({id:category.id+'-mais-modelos',name:'Mais modelos',products:other});
-  return individual;
-}
-function rowHtml(row){
-  rowCount++;
-  const track=row.id+'-carousel';
-  return `<section class="product-row" aria-labelledby="${row.id}"><div class="product-row-heading"><div><h3 class="category-title" id="${row.id}">${escape(row.name)}</h3></div><div class="row-navigation"><button class="row-arrow" type="button" data-direction="-1" aria-controls="${track}" aria-label="Ver opções anteriores de ${escape(row.name)}">‹</button><button class="row-arrow" type="button" data-direction="1" aria-controls="${track}" aria-label="Ver próximas opções de ${escape(row.name)}">›</button></div></div><div class="product-track" id="${track}" tabindex="0" role="group" aria-label="${escape(row.name)}">${row.products.map(p=>p.cards.map(o=>card(p,o)).join('\n')).join('\n')}</div></section>`;
-}
+function rowsFor(category){const products=groupModels(category.products.map(url=>byUrl.get(url)).filter(Boolean));return [{id:category.id+'-produtos',name:'Modelos e variações',products}];}
+function rowHtml(row){rowCount++;cardCount+=row.products.length;return `<section class="product-row" aria-labelledby="${row.id}"><div class="product-row-heading"><h3 class="category-title" id="${row.id}">Modelos e variações</h3></div><div class="product-track model-grid" role="group" aria-label="Modelos e variações">${row.products.map(p=>modelCard(p)).join('\n')}</div></section>`;}
 const navigation=`<nav class="live-catalog-nav" aria-label="Categorias da live">${data.categories.map(c=>`<a href="#${c.id}">${escape(c.title)}</a>`).join('')}</nav>`;
 const groups=data.categories.map(category=>{
  const rows=rowsFor(category);
@@ -53,6 +32,7 @@ html=html.replace(/<script\b[^>]*src="category-groups\.js[^\"]*"[^>]*><\/script>
 html=html.replace(/href="category-groups\.css[^\"]*"/,'href="category-groups.css?v=20261013-mobile-copy"');
 writeFileSync(target,html);
 copyFileSync(target,path.join(root,'dist/live/index.html'));
+for(const file of ['model-cards.css','model-cards.js'])copyFileSync(path.join(root,'live',file),path.join(root,'dist/live',file));
 console.log(JSON.stringify({categories:data.categories.length,rows:rowCount,cards:cardCount,uniqueModels:data.products.length}));
 
 await import('./build-black-bufalo.mjs');
