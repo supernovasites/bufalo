@@ -1,19 +1,20 @@
 (() => {
   'use strict';
 
-  const data = document.getElementById('duo-variants');
-  const image = document.getElementById('duo-image');
-  const selectedColor = document.getElementById('selected-color');
-  const photoLink = document.getElementById('product-photo-link');
-  const buyLink = document.getElementById('product-buy');
-  const buttons = [...document.querySelectorAll('.swatch[data-variant]')];
+  document.querySelectorAll('[data-product-card]').forEach(card => {
+  const data = document.getElementById(card.dataset.variants);
+  const image = card.querySelector('.product-photo img');
+  const selectedColor = card.querySelector('.variants legend strong');
+  const photoLink = card.querySelector('.product-photo');
+  const buyLink = card.querySelector('.buy-link');
+  const buttons = [...card.querySelectorAll('.swatch[data-variant]')];
   if (!data || !image || !selectedColor || !photoLink || !buyLink) return;
 
   let variants;
   try { variants = JSON.parse(data.textContent); } catch { return; }
 
   const couponButton = buyLink;
-  const couponStatus = document.querySelector('.card-coupon-status');
+  const couponStatus = card.querySelector('.card-coupon-status');
   const couponCode = 'BOASFESTAS10';
   const copyCoupon = async () => {
     if (navigator.clipboard?.writeText && window.isSecureContext) {
@@ -31,7 +32,7 @@
     if (!copied) throw new Error('Clipboard unavailable');
   };
   let purchasePending = false;
-  couponButton.addEventListener('click', async event => {
+  if (card.dataset.coupon !== 'false') couponButton.addEventListener('click', async event => {
     event.preventDefault();
     if (purchasePending) return;
     purchasePending = true;
@@ -49,14 +50,14 @@
   });
 
   const productUrl = sku => {
-    const url = new URL('https://loja.bufalogrowler.com.br/surti-duo-flow-900ml');
+    const url = new URL(card.dataset.productUrl);
     url.searchParams.set('sku', sku);
     url.searchParams.set('utm_campaign', 'boasfestas26');
     return url.href;
   };
 
-  const rail = document.querySelector('.swatches');
-  const nextColors = document.querySelector('.swatch-next');
+  const rail = card.querySelector('.swatches');
+  const nextColors = card.querySelector('.swatch-next');
   if (rail && nextColors) {
     const updateNextColors = () => {
       nextColors.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
@@ -113,7 +114,7 @@
       nextImage.onload = () => {
         if (revision !== imageRevision) return;
         image.src = nextImage.src;
-        image.alt = `Garrafa Surti Duo Flow 900 ml · ${variant.name}`;
+        image.alt = `${card.dataset.productName} · ${variant.name}`;
         image.style.opacity = '1';
       };
       nextImage.onerror = () => { if (revision === imageRevision) image.style.opacity = '1'; };
@@ -124,5 +125,6 @@
       buyLink.href = productUrl(variant.sku);
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     });
+  });
   });
 })();
