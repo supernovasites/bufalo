@@ -155,3 +155,5 @@ html[data-page-type="boasfestas"] #bg-site-announcement{font-family:Arial,Helvet
 .boasfestas-page .swatches img{user-select:none;-webkit-user-drag:none}
 .boasfestas-page .swatches.is-dragging{cursor:grabbing;scroll-snap-type:none}
 @media(max-width:760px){.boasfestas-page .swatches .swatch{flex-basis:58px;width:58px}}
+
+.boasfestas-page .purchase-coupon-code span{color:#25613b}
