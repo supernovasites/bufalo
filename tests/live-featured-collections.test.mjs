@@ -14,7 +14,7 @@ test('featured collections retain every color, SKU and store price without a cou
   assert.ok(generated.indexOf('id="live-acai-bowl"') < generated.indexOf('id="live-tulipa-confraria"'));
   const {collections} = JSON.parse(readFileSync(new URL('../live/featured-collections.json', import.meta.url)));
   assert.deepEqual(collections.map(c => c.cards.length), [3, 4]);
-  for (const collection of collections) {
+  for (const collection of collections.filter(c=>c.theme!=='acai')) {
     for (const option of collection.cards) {
       assert.equal(html.split(`data-variant-key="${option.key}"`).length - 1, 1);
       const card = generated.match(new RegExp(`<article[^>]*data-variant-key="${option.key}"[\\s\\S]*?</article>`))[0];
@@ -29,3 +29,5 @@ test('featured collections retain every color, SKU and store price without a cou
   assert.equal(html, readFileSync(new URL('../dist/live/index.html', import.meta.url), 'utf8'));
   assert.equal(readFileSync(new URL('../live/featured-collections.css', import.meta.url), 'utf8'), readFileSync(new URL('../dist/live/featured-collections.css', import.meta.url), 'utf8'));
 });
+
+ test('Açaí Bowl uses one card with three selectable SKU thumbnails',()=>{const html=featuredLiveCollections();const section=html.slice(0,html.indexOf('id="live-tulipa-confraria"'));assert.equal((section.match(/<article /g)||[]).length,1);assert.equal((section.match(/class="acai-thumbnail"/g)||[]).length,3);for(const sku of ['ACAIBW-MAG','ACAIBW-CRE','ACAIBW-PTO'])assert.ok(section.includes('sku='+sku));assert.ok(!section.includes('class="row-navigation"'));});
