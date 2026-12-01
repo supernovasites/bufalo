@@ -157,3 +157,8 @@ html[data-page-type="boasfestas"] #bg-site-announcement{font-family:Arial,Helvet
 @media(max-width:760px){.boasfestas-page .swatches .swatch{flex-basis:58px;width:58px}}
 
 .boasfestas-page .purchase-coupon-code span{color:#25613b}
+
+.boasfestas-page .swatch-navigation{display:flex;justify-content:flex-end;margin:-5px 0 2px}
+.boasfestas-page .swatch-next{display:grid;place-items:center;width:32px;height:28px;padding:3px;border:1px solid #d7c5a5;border-radius:4px;background:transparent;color:#304b39;cursor:pointer}
+.boasfestas-page .swatch-next:hover{background:#efe7d8}
+.boasfestas-page .swatch-next:disabled{opacity:.3;cursor:default}

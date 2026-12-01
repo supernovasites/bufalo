@@ -55,6 +55,18 @@
   };
 
   const rail = document.querySelector('.swatches');
+  const nextColors = document.querySelector('.swatch-next');
+  if (rail && nextColors) {
+    const updateNextColors = () => {
+      nextColors.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+    };
+    nextColors.addEventListener('click', () => {
+      rail.scrollBy({ left: Math.max(rail.clientWidth * 0.7, 140), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+    rail.addEventListener('scroll', updateNextColors, { passive: true });
+    window.addEventListener('resize', updateNextColors);
+    updateNextColors();
+  }
   if (rail) {
     let drag = null, suppressClick = false;
     rail.addEventListener('pointerdown', event => {
