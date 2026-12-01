@@ -12,7 +12,7 @@ html=html.replaceAll('<a href="#black-bufalo">Black Búfalo</a>','');
 html=html.replace(target,featuredLiveCollections()+'\n'+target);
 if(!html.includes('href="black-bufalo.css'))html=html.replace('</head>','<link rel="stylesheet" href="black-bufalo.css?v=20261027"></head>');
 html=html.replace(/<link rel="stylesheet" href="featured-collections\.css[^"]*">/g,'');
-html=html.replace('</head>','<link rel="stylesheet" href="featured-collections.css?v=20261201-acai-coupon"></head>');
+html=html.replace('</head>','<link rel="stylesheet" href="featured-collections.css?v=20261201-acai-white"></head>');
 await fs.copyFile(root+'live/featured-collections.css',root+'dist/live/featured-collections.css');
 await fs.writeFile(root+'live/index.html',html);
 await fs.writeFile(root+'dist/live/index.html',html);
