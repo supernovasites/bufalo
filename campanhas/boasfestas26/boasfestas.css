@@ -170,5 +170,7 @@ html[data-page-type="boasfestas"] #bg-site-announcement{font-family:Arial,Helvet
 .boasfestas-page .product-copy h2 span{display:inline;margin:0 0 0 .2em;font-size:.78em}
 @media(max-width:360px){.boasfestas-page .product-copy h2{font-size:19px}}
 
-.boasfestas-page .video-festive-label{position:absolute;z-index:2;top:0;left:0;right:0;margin:0;padding:20px 16px;text-align:center;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.14em;color:#e3c58d;background:#08120fee;border-bottom:1px solid #c6a46c66;pointer-events:none}
-@media(max-width:360px){.boasfestas-page .video-festive-label{font-size:11px;letter-spacing:.1em;padding:16px 12px}}
+.boasfestas-page .video-festive-label{position:absolute;z-index:2;top:24px;left:25px;right:20px;margin:0;padding:0;text-align:left;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.14em;color:#e3c58d;background:transparent;border:0;text-shadow:0 1px 6px #000,0 2px 12px #000;pointer-events:none}
+@media(max-width:760px){.boasfestas-page .video-festive-label{top:20px;left:20px;font-size:11px;letter-spacing:.1em;padding:0}}
+
+.boasfestas-page .hero-film::after{content:"";position:absolute;inset:0 0 auto;height:140px;z-index:1;background:linear-gradient(180deg,#0009,transparent);pointer-events:none}
