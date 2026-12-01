@@ -14,6 +14,8 @@ O painel administrativo em `/painel/` abre sempre na aba **Início** para admini
 
 Estatísticas e desempenho aparecem diretamente no Início, sem aba própria. Os endereços anteriores `/painel/estatisticas/` e `/painel/desempenho/` redirecionam para `/painel/`, preservando a consulta da URL. Os relatórios só são consultados após autenticar e são limpos ao sair.
 
+NagPRO tem uma opção própria no seletor Página. Seu relatório só é exibido e consultado após essa escolha, com período de 7, 30 ou 90 dias. Os indicadores das demais páginas ficam ocultos nessa seleção e retornam ao escolher outra página; respostas pendentes do relatório anterior são descartadas.
+
 A aba Campanhas reúne Círio, Reserva Açaí Bowl, Boas Festas 26, Black26 e o painel Manada One. Os botões de Boas Festas 26 e Black26 permitem desativar e reativar cada campanha independentemente. Desativadas, as rotas públicas em `/campanhas/` e os atalhos `/boasfestas26` e `/black26` direcionam à homepage; os controles não alteram a campanha até o administrador clicar.
 
 Cada campanha possui uma miniatura de referência em `painel/previews/`, espelhada em `dist/painel/previews/`, para identificação mesmo quando a página está desativada. Ao atualizar o desenho de uma campanha, atualize sua captura. As rotas e os atalhos de Black26 e Boas Festas precisam permanecer em `dist/_routes.json`; sem eles, o Cloudflare entrega a página estática e ignora a desativação. A suíte de campanhas verifica a configuração de rotas além do middleware.

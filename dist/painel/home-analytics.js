@@ -19,7 +19,7 @@
   const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Belem',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   for (const id of ['click-start','click-end']) { $(id).value = today; $(id).max = today; }
   function dateControls() {
-    const custom = $('click-days').value === 'custom';
+    const custom = $('click-days').value === 'custom' && $('click-page').value !== 'nagpro';
     $('click-start-label').hidden = !custom;
     $('click-end-label').hidden = !custom;
   }
@@ -235,6 +235,12 @@
   $('survey-next').addEventListener('click',()=>{surveyOffset+=50;loadSurvey();});
   async function load() {
     if (dash.hidden) return;
+    const nagpro=$('click-page').value==='nagpro';
+    $('site-report').hidden=nagpro;
+    for(const id of ['click-days','click-device'])$(id).closest('label').hidden=nagpro;
+    $('click-reload').hidden=nagpro;
+    dateControls();
+    if(nagpro){++currentRequest;++surveyRequest;$('click-reload').disabled=false;return;}
     surveyOffset=0;loadSurvey();
     const id = ++currentRequest;
     $('click-reload').disabled=true;
