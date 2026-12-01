@@ -54,6 +54,40 @@
     return url.href;
   };
 
+  const rail = document.querySelector('.swatches');
+  if (rail) {
+    let drag = null, suppressClick = false;
+    rail.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      suppressClick = false;
+      drag = { x: event.clientX, scroll: rail.scrollLeft, moved: false };
+    });
+    rail.addEventListener('pointermove', event => {
+      if (!drag) return;
+      const distance = event.clientX - drag.x;
+      if (Math.abs(distance) > 5) {
+        drag.moved = true;
+        rail.classList.add('is-dragging');
+        rail.setPointerCapture(event.pointerId);
+        rail.scrollLeft = drag.scroll - distance;
+      }
+    });
+    const endDrag = () => {
+      if (drag) suppressClick = drag.moved;
+      drag = null;
+      rail.classList.remove('is-dragging');
+    };
+    rail.addEventListener('pointerup', endDrag);
+    rail.addEventListener('pointercancel', endDrag);
+    rail.addEventListener('pointerleave', () => { if (drag && !drag.moved) endDrag(); });
+    rail.addEventListener('click', event => {
+      if (!suppressClick) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+  }
+
   let imageRevision = 0;
   buttons.forEach(button => {
     button.addEventListener('click', () => {
