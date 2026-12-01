@@ -20,3 +20,16 @@
 .featured-acai .acai-thumbnail img{width:100%;height:100%;object-fit:contain;display:block}
 .featured-acai .acai-thumbnail[aria-pressed="true"]{border-color:#916b34;box-shadow:0 0 0 1px #916b34}
 .featured-acai .acai-thumbnail:focus-visible{outline:3px solid #916b34;outline-offset:2px}
+
+.selection .featured-acai .product-track>.product{border:1px solid #d7c5a5;border-radius:9px;background:#fffdf8;box-shadow:0 14px 40px #35203522}
+.featured-acai .product-photo-link .product-image{background:#eee8dc;aspect-ratio:1;height:auto;padding:22px}
+.featured-acai .product-photo-link .product-image img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.featured-acai .acai-variants{background:#fffdf8;border-color:#d7c5a5}
+.featured-acai .product-info{padding:24px;background:#fffdf8;color:#142820}
+.featured-acai .product-info h3{font-size:26px;min-height:0;margin:0 0 14px;letter-spacing:-.035em}
+.featured-acai .product-info .banni-color{display:none}
+.featured-acai .product-info .old{font-size:14px;margin:0 0 4px;color:#66736e}
+.featured-acai .product-info .price{font-size:32px;font-weight:700;margin:0 0 6px;color:#142820}
+.featured-acai .acai-coupon-note{font-size:12px;line-height:1.5;margin:0 0 20px;color:#435550}
+.featured-acai .product-info .product-cta{display:flex;align-items:center;justify-content:center;min-height:48px;background:#142820;color:#fff;font-size:14px;border-radius:4px}
+.featured-acai .acai-copy-status{font-size:12px;line-height:1.5}.featured-acai .acai-copy-status:empty{display:none}
