@@ -25,10 +25,9 @@ assert.equal(data.summary.find(x=>x.reason==='frete-caro').total,1);
 assert.equal((await surveyResults(db,range,'mobile')).total,1);
 assert.equal((await surveyResults(db,{start:'2000-01-01',end:'2000-01-02'},'all')).total,0);
 assert.equal((await surveyResults(db,range,'all',1)).rows.length,1);
-const campaignsURL=moduleURL(fs.readFileSync('functions/_lib/campaigns.js','utf8'));
-const admin=await import(moduleURL(fs.readFileSync('functions/painel/_middleware.js','utf8').replace("'../_lib/chopeira-survey.js'",JSON.stringify(surveyURL)).replace("'../_lib/campaigns.js'",JSON.stringify(campaignsURL)).replace("'../_lib/home-analytics.js'",JSON.stringify(analyticsURL))));
+const admin=await import('../functions/painel/_middleware.js');
 assert.equal((await admin.onRequest({request:new Request('https://bufalogrowler.com.br/painel/api/chopeira-surveys'),env:{LIVE_DB:db}})).status,401,'contacts require admin session');
-for(const file of ['produtos/chopeira/index.html','produtos/chopeira/survey.js','produtos/chopeira/survey.css','painel/estatisticas/index.html','painel/home-analytics.js'])assert.equal(fs.readFileSync(file,'utf8'),fs.readFileSync('dist/'+file,'utf8'));
+for(const file of ['produtos/chopeira/index.html','produtos/chopeira/survey.js','produtos/chopeira/survey.css','painel/estatisticas/index.html','painel/desempenho/index.html','painel/home-analytics.js'])assert.equal(fs.readFileSync(file,'utf8'),fs.readFileSync('dist/'+file,'utf8'));
 console.log('PASS: durable answers, normalization, validation, consent, origin, idempotent retries, date/device filters, pagination, private contacts and synchronized publication.');
 
 // Attendance must persist per survey and remain private.
