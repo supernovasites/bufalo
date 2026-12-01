@@ -36,6 +36,7 @@
       await copyText(coupon);
       if (popupCopyButton) popupCopyButton.textContent = coupon;
       if (status) status.textContent = `Cupom ${coupon} copiado.`;
+      window.setTimeout(closePopup, 1000);
     } catch {
       if (popupCopyButton) popupCopyButton.textContent = coupon;
       if (status) status.textContent = 'Não foi possível copiar. Use o código BOASFESTAS10.';
