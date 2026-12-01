@@ -16,7 +16,7 @@ test('media schema matches migration; manager and scripts require session',async
   assert.equal(mediaSchema,readFileSync(new URL('../migrations/0017_media_library.sql',import.meta.url),'utf8').replaceAll('\r\n','\n'));
   const {call,sql}=await setup();for(const path of ['/','/index.html','/app.js','/styles.css','/README.md']){const r=await call(path,{anonymous:true});assert.equal(r.status,302);assert.equal(r.headers.get('location'),origin+'/painel/');}
   for(const path of ['/api/files','/api/upload'])assert.equal((await call(path,{anonymous:true})).status,401);
-  const r=await call('/');assert.equal(await r.text(),'private page');assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'none'/);sql.close();
+  const r=await call('/');assert.equal(await r.text(),'private page');assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'self'/);sql.close();
 });
 test('uploads return public links, list metadata only and safely serve images and HEAD',async()=>{
   const {call,sql,upload}=await setup();const response=await upload();assert.equal(response.status,201,await response.clone().text());const {file}=await response.json();assert.match(file.url,/\/midia\/arquivos\/[a-f0-9-]{36}\.png$/);

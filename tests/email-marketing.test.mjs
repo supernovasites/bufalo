@@ -39,7 +39,7 @@ test('protects page, scripts and all admin APIs with the shared session and CSRF
   for(const path of ['/','/index.html','/app.js','/core.js','/modelo-contatos.csv']){const r=await call(path,undefined,{anonymous:true});assert.equal(r.status,302);assert.equal(r.headers.get('location'),origin+'/painel/');assert.match(r.headers.get('cache-control'),/no-store/);}
   for(const path of ['/api/state','/api/templates','/api/import','/api/campaigns','/api/test'])assert.equal((await call(path,{}, {anonymous:true})).status,401);
   assert.equal((await call('/api/templates',{content},{requestOrigin:'https://other.test'})).status,403);
-  const response=await call('/');assert.equal(await response.text(),'private-page');assert.match(response.headers.get('content-security-policy'),/frame-ancestors 'none'/);db.sql.close();
+  const response=await call('/');assert.equal(await response.text(),'private-page');assert.match(response.headers.get('content-security-policy'),/frame-ancestors 'self'/);db.sql.close();
 });
 test('validates and escapes email content, URLs, personalization and header injection',()=>{
   assert.deepEqual(validateContent(content),content);

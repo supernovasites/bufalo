@@ -5,7 +5,7 @@ CREATE INDEX IF NOT EXISTS media_files_listing ON media_files(deleted_at,created
 `;
 export const MEDIA_LIMIT=1500000,LIBRARY_LIMIT=50000000;
 const secure={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'};
-const csp="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
+const csp="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'";
 const json=(data,status=200)=>Response.json(data,{status,headers:secure});
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status});};
 async function ensure(db){for(const query of mediaSchema.split(';').map(s=>s.trim()).filter(Boolean))await db.prepare(query).run();}

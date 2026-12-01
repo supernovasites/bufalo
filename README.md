@@ -10,6 +10,8 @@ Site estático: https://bufalo.pages.dev/
 
 ## Publicação automática
 
+O painel administrativo em `/painel/` abre sempre na aba **Início** para administradores, com gráficos de acessos, cliques por página, evolução diária e dispositivos usando os dados de `/painel/api/site-analytics`. As ferramentas ficam em abas superiores, com navegação por setas, Home e End e rolagem horizontal em telas pequenas. Cada página é carregada somente ao abrir sua aba e mantém seu estado ao alternar. Ao sair, as páginas e os indicadores são limpos. Colaboradores continuam restritos à área de retornos. Mídia e email marketing permitem incorporação apenas pela mesma origem. Sincronize `painel/` e `dist/painel/` ao publicar.
+
 O Cloudflare Pages está conectado à branch main deste repositório. Novos commits disparam o deploy automaticamente.
 
 Comando de build com as áreas administrativas e de email incluídas:

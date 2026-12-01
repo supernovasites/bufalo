@@ -62,7 +62,7 @@ test('panel loads both controls, toggles Açaí Bowl and restores its button aft
   }
   return Response.json({campaigns:Object.entries(state).map(([slug,enabled])=>({slug,enabled}))});
  };
- vm.runInNewContext(readFileSync(new URL('../painel/painel.js',import.meta.url),'utf8'),{document:{getElementById:node},fetch});
+ vm.runInNewContext(readFileSync(new URL('../painel/painel.js',import.meta.url),'utf8'),{document:{getElementById:node},fetch,URLSearchParams,location:{search:''},window:{}});
  await new Promise(resolve=>setImmediate(resolve));
  assert.equal(node('acaibowl-status').textContent,'Página ativa.');assert.equal(node('acaibowl-toggle').disabled,false);
  await node('acaibowl-toggle').listeners.click();assert.deepEqual(writes[0],{slug:'acaibowl',enabled:false});assert.equal(state.cirio,true);assert.match(node('acaibowl-status').textContent,/Página desativada/);assert.match(node('acaibowl-toggle').textContent,/Reativar/);

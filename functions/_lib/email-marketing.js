@@ -8,7 +8,7 @@ const sha = async value => hex(await crypto.subtle.digest('SHA-256',encoder.enco
 const token = () => hex(crypto.getRandomValues(new Uint8Array(32)));
 const changes = result => result.meta?.changes ?? result.changes ?? 0;
 const fail = (error,status=400) => { throw Object.assign(new Error(error),{status}); };
-const security = {'Cache-Control':'no-store, max-age=0','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"};
+const security = {'Cache-Control':'no-store, max-age=0','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'self'"};
 const json = (data,status=200) => new Response(JSON.stringify(data),{status,headers:{...security,'Content-Type':'application/json; charset=utf-8'}});
 const html = body => new Response(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preferências de email · Búfalo</title><link rel="stylesheet" href="/live/admin.css"><main class="shell"><div class="eyebrow">BÚFALO GROWLER</div>${body}</main></html>`,{headers:{...security,'Content-Type':'text/html; charset=utf-8'}});
 async function readLimited(request,limit=300000) {
