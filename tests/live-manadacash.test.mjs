@@ -62,7 +62,7 @@ test('the hero shows the configured edition and registration follows the challen
   const settings = {coupon:'LIVE30',live_date:'18/11'};
   const page = async () => (await call(db,'/live/')).text();
   assert.match(await page(), /<title>Live Show N° 30<\/title>/);
-  assert.match(await page(), /<main id="conteudo">\s*<section class="live-hero"[\s\S]*?<span data-live-edition>30<\/span>[\s\S]*?class="hero-art photo-gallery"[\s\S]*?<\/div><\/section>\s*<section class="lead-capture"/);
+  assert.match(await page(), /<main id="conteudo">\s*<section class="live-photo-hero"[\s\S]*?<span data-live-edition>30<\/span>[\s\S]*?<section class="live-hero"[\s\S]*?class="hero-art photo-gallery"[\s\S]*?<\/div><\/section>\s*<section class="lead-capture"/);
   assert.equal((await call(db,'/live/api/content',{...settings,edition:31})).status,401);
   const saved = await call(db,'/live/api/content',{...settings,edition:31},cookie);
   assert.equal((await saved.json()).edition,31);
