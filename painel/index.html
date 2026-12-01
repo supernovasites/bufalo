@@ -7,9 +7,9 @@
   <title>Painel administrativo · Búfalo Growler</title>
   <link rel="stylesheet" href="/live/admin.css?v=20260929-panel-css1">
   <link rel="stylesheet" href="/painel/home-analytics.css?v=20261130-all-public-pages">
-  <link rel="stylesheet" href="/painel/painel.css?v=20261201-campaign-previews">
+  <link rel="stylesheet" href="/painel/painel.css?v=20261201-session-cards">
   <script src="/painel/panel-tabs.js?v=20261201-tabs" defer></script>
-  <script src="/painel/painel.js?v=20261201-tabs" defer></script>
+  <script src="/painel/painel.js?v=20261201-session-cards" defer></script>
   <link rel="stylesheet" href="/painel/desempenho/desempenho.css?v=20261201-home">
   <script src="/painel/home-analytics.js?v=20261201-home" defer></script>
   <script src="/painel/chopeira-nps.js?v=20261201-home" defer></script>
@@ -24,7 +24,8 @@
     <div class="eyebrow">CENTRAL DE CONTROLE</div>
     <h1>Painel Búfalo.</h1>
     <p class="intro">Gerencie as páginas e acompanhe o desempenho da Búfalo em um só lugar.</p>
-    <section id="login" class="login">
+    <section id="session-loading" class="session-loading"><p id="session-message" role="status" aria-live="polite">Carregando seu painel…</p><button id="session-retry" class="btn light" type="button" hidden>Tentar novamente</button></section>
+    <section id="login" class="login" hidden>
       <h2>Acesso administrativo</h2>
       <p class="intro">Acesso reservado para a equipe Búfalo.</p>
       <form id="login-form">
@@ -39,7 +40,6 @@
 <div class="panel-tabs" role="tablist" aria-label="Páginas do painel">
 <button type="button" role="tab" id="tab-inicio" aria-controls="page-inicio" aria-selected="true" tabindex="0">Início</button>
 <button type="button" role="tab" id="tab-retorno" aria-controls="page-retorno" aria-selected="false" tabindex="-1">Retornos</button>
-<button type="button" role="tab" id="tab-usuarios" aria-controls="page-usuarios" aria-selected="false" tabindex="-1">Usuários</button>
 <button type="button" role="tab" id="tab-live" aria-controls="page-live" aria-selected="false" tabindex="-1">Live</button>
 <button type="button" role="tab" id="tab-sorteio" aria-controls="page-sorteio" aria-selected="false" tabindex="-1">Sorteio</button>
 <button type="button" role="tab" id="tab-dj" aria-controls="page-dj" aria-selected="false" tabindex="-1">Mesa de DJ</button>
@@ -47,6 +47,7 @@
 <button type="button" role="tab" id="tab-email" aria-controls="page-email" aria-selected="false" tabindex="-1">Email marketing</button>
 <button type="button" role="tab" id="tab-midia" aria-controls="page-midia" aria-selected="false" tabindex="-1">Mídia</button>
 <button type="button" role="tab" id="tab-campanhas" aria-controls="page-campanhas" aria-selected="false" tabindex="-1">Campanhas</button>
+<button type="button" role="tab" id="tab-usuarios" aria-controls="page-usuarios" aria-selected="false" tabindex="-1">Usuários</button>
 </div>
 <section id="page-inicio" role="tabpanel" aria-labelledby="tab-inicio" tabindex="0">
 <div class="panel-heading"><div><div class="eyebrow">VISÃO GERAL</div><h2>Estatísticas e desempenho</h2><p>Acompanhe os indicadores das páginas e acesse as ferramentas pelas abas acima.</p></div></div>
@@ -153,19 +154,19 @@
 <section id="page-midia" role="tabpanel" aria-labelledby="tab-midia" tabindex="0" hidden><div class="panel-frame-tools"><span>Mídia</span><a href="/midia/" target="_blank" rel="noopener">Abrir em nova aba ↗</a></div><iframe data-src="/midia/" title="Mídia" class="panel-frame"></iframe></section>
 <section id="page-campanhas" role="tabpanel" aria-labelledby="tab-campanhas" tabindex="0" hidden>
 <div class="panel-heading"><div><div class="eyebrow">PÁGINAS PROMOCIONAIS</div><h2>Campanhas</h2><p>Identifique cada página pela miniatura e gerencie sua disponibilidade. As miniaturas são capturas de referência.</p></div></div>
+<div class="metrics-filters campaign-access-filters"><label>Acessos por período<select id="campaign-access-days"><option value="1">Hoje</option><option value="7" selected>7 dias</option><option value="30">30 dias</option><option value="90">90 dias</option></select></label><button class="btn light" id="campaign-access-reload" type="button">Atualizar acessos</button></div><p class="metrics-help">Acessos únicos por navegador e página a cada dia, no horário de Belém.</p><p id="campaign-access-status" class="metrics-status" role="status" aria-live="polite"></p>
 <div class="campaign-grid">
-<article class="card campaign-card"><a class="campaign-preview" href="/campanhas/cirio/" target="_blank" rel="noopener"><img src="/painel/previews/cirio.webp?v=20261201" width="640" height="450" loading="lazy" alt="Miniatura da página Círio"><span>Ver página ↗</span></a><div class="campaign-copy"><h3>Círio</h3><p class="campaign-path"><a href="/campanhas/cirio/" target="_blank" rel="noopener">/campanhas/cirio/</a></p>
+<article class="card campaign-card" id="campaign-card-cirio"><a class="campaign-preview" href="/campanhas/cirio/" target="_blank" rel="noopener"><img src="/painel/previews/cirio.webp?v=20261201" width="640" height="450" loading="lazy" alt="Miniatura da página Círio"><span>Ver página ↗</span></a><div class="campaign-copy"><div class="campaign-card-heading"><h3><a href="/campanhas/cirio/" target="_blank" rel="noopener">Círio</a></h3><span class="campaign-access"><strong id="cirio-access">—</strong><small>acessos</small></span></div><p class="campaign-path"><a href="/campanhas/cirio/" target="_blank" rel="noopener">/campanhas/cirio/</a></p>
 <p id="cirio-status" class="campaign-state" role="status">Carregando status…</p><button id="cirio-toggle" class="btn orange" type="button" disabled>Carregando…</button></div></article>
-<article class="card campaign-card"><a class="campaign-preview" href="/reserva/acaibowl/" target="_blank" rel="noopener"><img src="/painel/previews/acaibowl.webp?v=20261201" width="640" height="450" loading="lazy" alt="Miniatura da página Reserva Açaí Bowl"><span>Ver página ↗</span></a><div class="campaign-copy"><h3>Reserva Açaí Bowl</h3><p class="campaign-path"><a href="/reserva/acaibowl/" target="_blank" rel="noopener">/reserva/acaibowl/</a></p>
+<article class="card campaign-card" id="campaign-card-acaibowl"><a class="campaign-preview" href="/reserva/acaibowl/" target="_blank" rel="noopener"><img src="/painel/previews/acaibowl.webp?v=20261201" width="640" height="450" loading="lazy" alt="Miniatura da página Reserva Açaí Bowl"><span>Ver página ↗</span></a><div class="campaign-copy"><div class="campaign-card-heading"><h3><a href="/reserva/acaibowl/" target="_blank" rel="noopener">Reserva Açaí Bowl</a></h3><span class="campaign-access"><strong id="acaibowl-access">—</strong><small>acessos</small></span></div><p class="campaign-path"><a href="/reserva/acaibowl/" target="_blank" rel="noopener">/reserva/acaibowl/</a></p>
 <p id="acaibowl-status" class="campaign-state" role="status">Carregando status…</p><button id="acaibowl-toggle" class="btn orange" type="button" disabled>Carregando…</button></div></article>
-<article class="card campaign-card"><a class="campaign-preview" href="/boasfestas26" target="_blank" rel="noopener"><img src="/painel/previews/boasfestas26.webp?v=20261201" width="640" height="450" loading="lazy" alt="Miniatura da página Boas Festas 26"><span>Ver página ↗</span></a><div class="campaign-copy"><h3>Boas Festas 26</h3><p class="campaign-path"><a href="/boasfestas26" target="_blank" rel="noopener">/boasfestas26</a></p>
+<article class="card campaign-card" id="campaign-card-boasfestas26"><a class="campaign-preview" href="/boasfestas26" target="_blank" rel="noopener"><img src="/painel/previews/boasfestas26.webp?v=20261201" width="640" height="450" loading="lazy" alt="Miniatura da página Boas Festas 26"><span>Ver página ↗</span></a><div class="campaign-copy"><div class="campaign-card-heading"><h3><a href="/boasfestas26" target="_blank" rel="noopener">Boas Festas 26</a></h3><span class="campaign-access"><strong id="boasfestas26-access">—</strong><small>acessos</small></span></div><p class="campaign-path"><a href="/boasfestas26" target="_blank" rel="noopener">/boasfestas26</a></p>
 <p id="boasfestas26-status" class="campaign-state" role="status">Carregando status…</p><button id="boasfestas26-toggle" class="btn orange" type="button" disabled>Carregando…</button></div></article>
-<article class="card campaign-card"><a class="campaign-preview" href="/black26" target="_blank" rel="noopener"><img src="/painel/previews/black26.webp?v=20261201" width="640" height="450" loading="lazy" alt="Miniatura da página Black26"><span>Ver página ↗</span></a><div class="campaign-copy"><h3>Black26</h3><p class="campaign-path"><a href="/black26" target="_blank" rel="noopener">/black26</a></p>
+<article class="card campaign-card" id="campaign-card-black26"><a class="campaign-preview" href="/black26" target="_blank" rel="noopener"><img src="/painel/previews/black26.webp?v=20261201" width="640" height="450" loading="lazy" alt="Miniatura da página Black26"><span>Ver página ↗</span></a><div class="campaign-copy"><div class="campaign-card-heading"><h3><a href="/black26" target="_blank" rel="noopener">Black26</a></h3><span class="campaign-access"><strong id="black26-access">—</strong><small>acessos</small></span></div><p class="campaign-path"><a href="/black26" target="_blank" rel="noopener">/black26</a></p>
 <p id="black26-status" class="campaign-state" role="status">Carregando status…</p><button id="black26-toggle" class="btn orange" type="button" disabled>Carregando…</button></div></article>
-<article class="card campaign-card"><a class="campaign-preview" href="/manadaone/" target="_blank" rel="noopener"><img src="/painel/previews/manadaone.webp?v=20261201" width="640" height="450" loading="lazy" alt="Miniatura da página Manada One"><span>Ver página ↗</span></a><div class="campaign-copy"><h3>Manada One</h3><p class="campaign-path"><a href="/manadaone/" target="_blank" rel="noopener">/manadaone/</a></p>
-<p class="campaign-state">Gerencie a disponibilidade e o conteúdo no painel Manada One abaixo.</p><a class="btn light" href="#campaign-manadaone-title">Gerenciar Manada One</a></div></article>
+<article class="card campaign-card" id="campaign-card-manadaone"><a class="campaign-preview" href="/manadaone/" target="_blank" rel="noopener"><img src="/painel/previews/manadaone.webp?v=20261201" width="640" height="450" loading="lazy" alt="Miniatura da página Manada One"><span>Ver página ↗</span></a><div class="campaign-copy"><div class="campaign-card-heading"><h3><a href="/manadaone/" target="_blank" rel="noopener">Manada One</a></h3><span class="campaign-access"><strong id="manadaone-access">—</strong><small>acessos</small></span></div><p class="campaign-path"><a href="/manadaone/" target="_blank" rel="noopener">/manadaone/</a></p>
+<p id="manadaone-status" class="campaign-state" role="status">Carregando status…</p><button id="manadaone-toggle" class="btn orange" type="button" disabled>Carregando…</button></div></article>
 </div>
-<section class="card campaign-manadaone" aria-labelledby="campaign-manadaone-title"><h2 id="campaign-manadaone-title">Manada One</h2><p>Gerencie a disponibilidade e os conteúdos da página exclusiva da Manada One.</p><div class="panel-frame-tools"><span>Painel Manada One</span><a href="/manadaone/admin/" target="_blank" rel="noopener">Abrir em nova aba ↗</a></div><iframe data-src="/manadaone/admin/" title="Manada One" class="panel-frame"></iframe></section>
 </section>
 </section>
     <p id="feedback" class="feedback" role="status" aria-live="polite"></p>

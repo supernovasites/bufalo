@@ -1,5 +1,5 @@
 import {creditNps,npsContacts,npsPhoto} from './retorno-nps.js';
-import {identity,ensureTeam,loginTeam,createSession,logoutTeam,sessionCookie,saveCollaborator,resetCollaboratorPassword,changeOwnPassword,removeCollaborator} from './team-auth.js';
+import {identity,ensureTeam,loginTeam,createSession,renewSession,logoutTeam,sessionCookie,saveCollaborator,resetCollaboratorPassword,changeOwnPassword,removeCollaborator} from './team-auth.js';
 import {surveyResults,saveAttendance} from './chopeira-survey.js';
 const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff'};
 const json=(data,status=200,extra={})=>new Response(JSON.stringify(data),{status,headers:{...headers,...extra}});
@@ -18,7 +18,7 @@ export async function teamRouter(context){
       return json({ok:true,user},200,{'Set-Cookie':await createSession(user,request,env.LIVE_DB)});
     }
     const user=await identity(request,env);
-    if(path.endsWith('/session')&&request.method==='GET')return json({authenticated:!!user,user});
+    if(path.endsWith('/session')&&request.method==='GET')return json({authenticated:!!user,user},200,user?{'Set-Cookie':await renewSession(user,request,env.LIVE_DB)}:{});
     if(path.endsWith('/logout')&&request.method==='POST'){
       await logoutTeam(request,env.LIVE_DB);const response=json({ok:true});
       for(const name of ['admin_session','retorno_session'])response.headers.append('Set-Cookie',sessionCookie(name,'',request));return response;

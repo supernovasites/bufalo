@@ -41,3 +41,17 @@ test('collaborators retain authorized returns and cannot redirect elsewhere',asy
   assert.equal((await mount('C','?next=/painel/usuarios/')).location.href,'/retorno/');
   assert.equal((await mount('C','?next=https://example.com')).location.href,'/retorno/');
 });
+
+test('login stays hidden while restoring a session and during temporary network errors',async()=>{
+ const nodes=new Map(),node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,value:'7',textContent:'',classList:{toggle(){}},listeners:{},addEventListener(name,fn){this.listeners[name]=fn;}});return nodes.get(id);};
+ let fail,reply;
+ const fetch=url=>url.endsWith('/session')?new Promise((resolve,reject)=>{reply=resolve;fail=reject;}):Promise.resolve(Response.json({campaigns:[],pages:[]}));
+ vm.runInNewContext(readFileSync(new URL('../painel/painel.js',import.meta.url),'utf8'),{document:{getElementById:node},location:{search:''},URLSearchParams,fetch,window:{}});
+ assert.equal(node('login').hidden,true);assert.equal(node('session-loading').hidden,false);
+ fail(Error('offline'));await new Promise(setImmediate);
+ assert.equal(node('login').hidden,true);assert.equal(node('session-retry').hidden,false);
+ const retried=node('session-retry').listeners.click();reply(Response.json({authenticated:true,user:{role:'A'}}));await retried;
+ assert.equal(node('login').hidden,true);assert.equal(node('dashboard').hidden,false);assert.equal(node('session-loading').hidden,true);
+ const html=readFileSync('painel/index.html','utf8');assert.match(html,/<section id="login" class="login" hidden>/);
+ const tabs=[...html.matchAll(/role="tab" id="([^"]+)"/g)].map(match=>match[1]);assert.equal(tabs.at(-1),'tab-usuarios');
+});

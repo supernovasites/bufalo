@@ -36,7 +36,13 @@ export async function createSession(user,request,db){
   else await db.prepare('INSERT INTO team_sessions (token,user_id,expires) VALUES (?,?,?)').bind(await sha(token),user.id,expires).run();
   return sessionCookie(user.role==='A'?'admin_session':'retorno_session',token,request);
 }
-export function sessionCookie(name,token,request){return `${name}=${token}; Path=/; HttpOnly; SameSite=Strict${new URL(request.url).protocol==='https:'?'; Secure':''}${token?'':'; Max-Age=0'}`;}
+export function sessionCookie(name,token,request){return `${name}=${token}; Path=/; HttpOnly; SameSite=Strict${new URL(request.url).protocol==='https:'?'; Secure':''}; Max-Age=${token?30*86400:0}`;}
+export async function renewSession(user,request,db){
+  const name=user.role==='A'?'admin_session':'retorno_session',table=user.role==='A'?'live_sessions':'team_sessions';
+  const token=cookieToken(request,name);if(!token)return null;
+  const now=Date.now();await db.prepare('UPDATE '+table+' SET expires=? WHERE token=? AND expires>?').bind(now+30*86400000,await sha(token),now).run();
+  return sessionCookie(name,token,request);
+}
 export async function logoutTeam(request,db){for(const [name,table] of [['admin_session','live_sessions'],['retorno_session','team_sessions']]){const token=cookieToken(request,name);if(token)await db.prepare('DELETE FROM '+table+' WHERE token=?').bind(await sha(token)).run();}}
 export async function saveCollaborator(db,payload,env){
   if(!payload||typeof payload.username!=='string'||typeof payload.name!=='string'||typeof payload.active!=='boolean'||(payload.role&&payload.role!=='C'))return {error:'Dados inválidos.',status:400};

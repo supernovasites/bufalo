@@ -42,9 +42,10 @@
     frame.removeAttribute('src'); select('inicio');
     try {
       const response = await fetch('/painel/api/session', {cache:'no-store'});
+      if(!response.ok)throw new Error('Não foi possível verificar sua sessão.');
       const session = await response.json();
       if (!session.authenticated) { showLogin(); message('Sua sessão expirou. Entre novamente.', true); }
-    } catch { showLogin(); message('Não foi possível verificar sua sessão. Entre novamente.', true); }
+    } catch { message('Não foi possível verificar sua sessão. Tente novamente.', true); }
   }));
   window.panelTabs = {reset:() => select('inicio'), clear};
   select('inicio');

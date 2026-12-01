@@ -18,6 +18,10 @@ A aba Campanhas reúne Círio, Reserva Açaí Bowl, Boas Festas 26, Black26 e o 
 
 Cada campanha possui uma miniatura de referência em `painel/previews/`, espelhada em `dist/painel/previews/`, para identificação mesmo quando a página está desativada. Ao atualizar o desenho de uma campanha, atualize sua captura. As rotas e os atalhos de Black26 e Boas Festas precisam permanecer em `dist/_routes.json`; sem eles, o Cloudflare entrega a página estática e ignora a desativação. A suíte de campanhas verifica a configuração de rotas além do middleware.
 
+Os nomes dos cartões abrem as páginas públicas, e os acessos de cada página aparecem ao lado, com filtros de hoje, 7, 30 e 90 dias. Campanhas desativadas usam botão cinza, status destacado e miniatura dessaturada. Manada One usa o mesmo botão de ativação no cartão, conectado à configuração existente `manadaone_settings`; desativá-la mantém a mensagem de agradecimento já usada nessa página. A aba Usuários é a última.
+
+O login fica oculto durante a verificação inicial da sessão; uma falha temporária de rede oferece nova tentativa sem mostrar o formulário de login. A sessão é persistida por 30 dias no navegador e renovada ao verificar o acesso enquanto válida. Sair continua apagando a sessão e o cookie. Credenciais expiradas ou revogadas exigem novo acesso.
+
 O Cloudflare Pages está conectado à branch main deste repositório. Novos commits disparam o deploy automaticamente.
 
 Comando de build com as áreas administrativas e de email incluídas:

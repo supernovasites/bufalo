@@ -13,8 +13,8 @@ function database(initial={}){
  const values=new Map(Object.entries(initial));let authenticated=true;
  return {values,set authenticated(value){authenticated=value},prepare(sql){let bindings=[];return {
   bind(...args){bindings=args;return this;},
-  async first(){if(sql.includes('live_sessions'))return authenticated?{token:'session'}:null;if(sql.includes('campaign_settings'))return values.has(bindings[0])?{enabled:values.get(bindings[0])}:null;throw Error(sql);},
-  async run(){if(sql.startsWith('INSERT INTO campaign_settings'))values.set(bindings[0],bindings[1]);return {success:true};}
+  async first(){if(sql.includes('live_sessions'))return authenticated?{token:'session'}:null;if(sql.includes('manadaone_settings'))return values.has('manadaone')?{enabled:values.get('manadaone')}:null;if(sql.includes('campaign_settings'))return values.has(bindings[0])?{enabled:values.get(bindings[0])}:null;throw Error(sql);},
+  async run(){if(sql.startsWith('INSERT INTO campaign_settings'))values.set(bindings[0],bindings[1]);if(sql.startsWith('INSERT INTO manadaone_settings'))values.set('manadaone',bindings[0]);return {success:true};}
  };}};
 }
 const request=(method='GET',payload,requestOrigin=origin,auth=true)=>new Request(origin+'/painel/api/campaigns',{method,headers:{...(auth?{Cookie:'admin_session='+'a'.repeat(64)}:{}),Origin:requestOrigin,'Content-Type':'application/json'},body:payload===undefined?undefined:JSON.stringify(payload)});
@@ -27,9 +27,9 @@ const routedSite=context=>{
  const next=()=>child?({black26,boasfestas26})[child](context):context.next();
  return routes.include.some(matches)&&!routes.exclude.some(matches)?site({...context,next}):context.next();
 };
-test('campaign API lists four campaigns and persists each activation independently',async()=>{
+test('campaign API lists five campaigns and persists each activation independently',async()=>{
  const db=database();let response=await call(db,request());assert.equal(response.status,200);
- let data=await response.json();assert.deepEqual(data.campaigns.map(c=>[c.slug,c.enabled]),[['cirio',true],['acaibowl',true],['boasfestas26',true],['black26',true]]);
+ let data=await response.json();assert.deepEqual(data.campaigns.map(c=>[c.slug,c.enabled]),[['cirio',true],['acaibowl',true],['boasfestas26',true],['black26',true],['manadaone',true]]);
  assert.equal(data.campaigns[1].path,'/reserva/acaibowl/');
  for(const enabled of [false,true]){
   response=await call(db,request('POST',{slug:'acaibowl',enabled}));assert.equal(response.status,200);data=await response.json();assert.equal(data.campaigns[1].enabled,enabled);assert.equal(data.campaigns[0].enabled,true);
@@ -62,8 +62,8 @@ test('reactivation resumes the reservation and responses cannot cache an outdate
  assert.equal(await campaignEnabled({prepare(){return {bind(){return this},async first(){throw Error('no such table: campaign_settings')}}}},'acaibowl'),true);
 });
 test('panel loads both controls, toggles Açaí Bowl and restores its button after API failure',async()=>{
- const nodes=new Map();const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,disabled:false,textContent:'',classList:{toggle(){}},listeners:{},addEventListener(event,fn){this.listeners[event]=fn}});return nodes.get(id)};
- const state={cirio:true,acaibowl:true,boasfestas26:true,black26:true};let fail=false;const writes=[];
+ const nodes=new Map();const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,disabled:false,textContent:'',classList:{values:new Set(),toggle(name,on){on?this.values.add(name):this.values.delete(name)}},listeners:{},addEventListener(event,fn){this.listeners[event]=fn}});return nodes.get(id)};
+ const state={cirio:true,acaibowl:true,boasfestas26:true,black26:true,manadaone:true};let fail=false;const writes=[];
  const fetch=async(url,options)=>{
   if(url.endsWith('/session'))return Response.json({authenticated:true});
   if(options.method==='POST'){
@@ -79,9 +79,11 @@ test('panel loads both controls, toggles Açaí Bowl and restores its button aft
  await node('acaibowl-toggle').listeners.click();assert.deepEqual(writes[0],{slug:'acaibowl',enabled:false});assert.equal(state.cirio,true);assert.match(node('acaibowl-status').textContent,/Página desativada/);assert.match(node('acaibowl-toggle').textContent,/Reativar/);
  fail=true;await node('acaibowl-toggle').listeners.click();assert.equal(node('acaibowl-toggle').disabled,false);assert.equal(state.acaibowl,false);assert.equal(node('feedback').textContent,'Falha ao salvar.');
  fail=false;await node('acaibowl-toggle').listeners.click();assert.equal(state.acaibowl,true);
- for(const slug of ['boasfestas26','black26']){
+ for(const slug of ['boasfestas26','black26','manadaone']){
    await node(slug+'-toggle').listeners.click();assert.equal(state[slug],false);
+   assert.equal(node(slug+'-toggle').classList.values.has('is-inactive'),true);
    await node(slug+'-toggle').listeners.click();assert.equal(state[slug],true);
+   assert.equal(node(slug+'-toggle').classList.values.has('is-inactive'),false);
  }
  const html=readFileSync(new URL('../painel/index.html',import.meta.url),'utf8');assert.ok(html.includes('id="acaibowl-toggle"'));assert.equal(html,readFileSync(new URL('../dist/painel/index.html',import.meta.url),'utf8'));
  assert.equal(readFileSync(new URL('../painel/painel.js',import.meta.url),'utf8'),readFileSync(new URL('../dist/painel/painel.js',import.meta.url),'utf8'));
@@ -107,7 +109,7 @@ test('Manada One is inside Campaigns and both new controls are present',()=>{
  assert.ok(!panel.includes('id="tab-manadaone"'));assert.ok(!panel.includes('id="page-manadaone"'));
  const campaigns=panel.slice(panel.indexOf('<section id="page-campanhas"'));
  assert.ok(campaigns.includes('id="boasfestas26-toggle"'));assert.ok(campaigns.includes('id="black26-toggle"'));
- assert.ok(campaigns.includes('data-src="/manadaone/admin/"'));
+ assert.ok(campaigns.includes('id="manadaone-toggle"'));assert.ok(!campaigns.includes('data-src="/manadaone/admin/"'));
  for(const slug of ['cirio','acaibowl','boasfestas26','black26','manadaone']){
   assert.ok(campaigns.includes('/painel/previews/'+slug+'.webp'));
   assert.deepEqual(readFileSync('painel/previews/'+slug+'.webp'),readFileSync('dist/painel/previews/'+slug+'.webp'));
