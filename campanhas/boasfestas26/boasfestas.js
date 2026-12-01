@@ -51,6 +51,7 @@
   const productUrl = sku => {
     const url = new URL('https://loja.bufalogrowler.com.br/surti-duo-flow-900ml');
     url.searchParams.set('sku', sku);
+    url.searchParams.set('utm_campaign', 'boasfestas26');
     return url.href;
   };
 
