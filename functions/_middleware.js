@@ -6,7 +6,7 @@ const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'
 const sha=value=>crypto.subtle.digest('SHA-256',encoder.encode(value)).then(hex);
 async function authenticated(request,db){const token=request.headers.get('Cookie')?.match(/(?:^|;\s*)admin_session=([a-f0-9]{64})(?:;|$)/)?.[1];if(!token)return false;return !!await db.prepare('SELECT token FROM live_sessions WHERE token=? AND expires>?').bind(await sha(token),Date.now()).first();}
 export async function onRequest(context){const {request,env}=context;const url=new URL(request.url);const path=url.pathname.replace(/\/$/,'');
-const campaign=path.match(/^\/(?:campanhas\/)?(black26|boasfestas26)(?:\/|$|\.html$)/)?.[1];
+const campaign=path.match(/^\/(black26|boasfestas26)(?:\/|$|\.html$)/)?.[1]||path.match(/^\/campanhas\/(black26|boasfestas26)\.html$/)?.[1];
 if(campaign&&!await campaignEnabled(env.LIVE_DB,campaign))return new Response(null,{status:302,headers:{Location:new URL('/',url).href,'Cache-Control':'no-store, max-age=0'}});
 const routed=await teamRouter(context);if(routed)return routed;
 if(/^\/retorno(?:\/|$)/.test(path)){

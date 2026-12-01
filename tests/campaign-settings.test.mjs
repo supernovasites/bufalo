@@ -6,6 +6,8 @@ import {onRequest as panel} from '../functions/painel/_middleware.js';
 import {onRequest as reserve} from '../functions/reserva/acaibowl/_middleware.js';
 import {campaignEnabled} from '../functions/_lib/campaigns.js';
 import {onRequest as site} from '../functions/_middleware.js';
+import {onRequest as black26} from '../functions/campanhas/black26/_middleware.js';
+import {onRequest as boasfestas26} from '../functions/campanhas/boasfestas26/_middleware.js';
 const origin='https://www.bufalogrowler.com.br';
 function database(initial={}){
  const values=new Map(Object.entries(initial));let authenticated=true;
@@ -21,7 +23,9 @@ const routes=JSON.parse(readFileSync(new URL('../dist/_routes.json',import.meta.
 const routedSite=context=>{
  const path=new URL(context.request.url).pathname;
  const matches=pattern=>pattern.endsWith('*')?path.startsWith(pattern.slice(0,-1)):path===pattern;
- return routes.include.some(matches)&&!routes.exclude.some(matches)?site(context):context.next();
+ const child=path.match(/^\/campanhas\/(black26|boasfestas26)(?:\/|$)/)?.[1];
+ const next=()=>child?({black26,boasfestas26})[child](context):context.next();
+ return routes.include.some(matches)&&!routes.exclude.some(matches)?site({...context,next}):context.next();
 };
 test('campaign API lists four campaigns and persists each activation independently',async()=>{
  const db=database();let response=await call(db,request());assert.equal(response.status,200);
