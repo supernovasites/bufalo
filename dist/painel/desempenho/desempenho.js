@@ -1,3 +1,6 @@
+(() => {
+'use strict';
+const dashboard=document.getElementById('dashboard');
 const period = document.querySelector('#periodo');
 const report = document.querySelector('#relatorio');
 const feedback = document.querySelector('#status');
@@ -8,6 +11,7 @@ const date = new Intl.DateTimeFormat('pt-BR', {timeZone: 'UTC'});
 let pending;
 
 async function loadReport() {
+  if (dashboard.hidden) return;
   pending?.abort();
   const {signal} = pending = new AbortController();
   feedback.textContent = 'Carregando desempenho…';
@@ -20,7 +24,7 @@ async function loadReport() {
     }
     const data = await response.json();
     if (!response.ok) throw new Error(data.error);
-    if (signal.aborted) return;
+    if (signal.aborted || dashboard.hidden) return;
     for (const field of fields) document.getElementById(field).textContent = number.format(data.totals[field]);
     daily.replaceChildren(...data.daily.map(day => {
       const row = document.createElement('tr');
@@ -39,4 +43,11 @@ async function loadReport() {
   }
 }
 period.addEventListener('change', loadReport);
-loadReport();
+let loaded=false;
+function onSession(){
+  if(!dashboard.hidden&&!loaded){loaded=true;loadReport();}
+  if(dashboard.hidden){loaded=false;pending?.abort();report.hidden=true;daily.replaceChildren();for(const field of fields)document.getElementById(field).textContent='';}
+}
+new MutationObserver(onSession).observe(dashboard,{attributes:true,attributeFilter:['hidden']});
+onSession();
+})();

@@ -2,9 +2,11 @@
 'use strict';
 const $=id=>document.getElementById(id),panel=$('nps-panel');
 if(!panel)return;
-let offset=0,requestId=0;
+const dashboard=$('dashboard');
+let offset=0,requestId=0,loaded=false;
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;};
 async function load(){
+ if(dashboard.hidden)return;
  const current=++requestId;
  panel.hidden=$('click-page').value!=='/produtos/chopeira/';
  $('nps-rows').replaceChildren();$('nps-summary').replaceChildren();$('nps-distribution').replaceChildren();
@@ -53,5 +55,10 @@ for(const id of ['click-page','click-days','click-start','click-end','click-devi
 $('click-reload').addEventListener('click',()=>{offset=0;load();});
 $('nps-prev').addEventListener('click',()=>{offset=Math.max(0,offset-50);load();});
 $('nps-next').addEventListener('click',()=>{offset+=50;load();});
-load();
+function onSession(){
+ if(!dashboard.hidden&&!loaded){loaded=true;load();}
+ if(dashboard.hidden){loaded=false;++requestId;offset=0;panel.hidden=true;for(const id of ['nps-rows','nps-summary','nps-distribution'])$(id).replaceChildren();}
+}
+new MutationObserver(onSession).observe(dashboard,{attributes:true,attributeFilter:['hidden']});
+onSession();
 })();

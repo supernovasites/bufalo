@@ -263,7 +263,12 @@
   $('click-reload').addEventListener('click',load);
   function onSession() {
     if (!dash.hidden && !loaded) {loaded=true;load();}
-    if (dash.hidden) {loaded=false;currentData=null;}
+    if (dash.hidden) {
+      loaded=false;currentData=null;++currentRequest;++surveyRequest;
+      for(const id of ['stats-pages','scroll-milestones','top-product','faq-click-topics','click-sections','click-daily','click-devices','click-items','survey-rows','survey-summary']) $(id).replaceChildren();
+      for(const id of ['click-total','click-views','click-rate']) $(id).textContent='—';
+      $('click-reload').disabled=false;
+    }
   }
   new MutationObserver(onSession).observe(dash,{attributes:true,attributeFilter:['hidden']});
   onSession();

@@ -10,9 +10,11 @@ Site estático: https://bufalo.pages.dev/
 
 ## Publicação automática
 
-O painel administrativo em `/painel/` abre sempre na aba **Início** para administradores, com gráficos de acessos, cliques por página, evolução diária e dispositivos usando os dados de `/painel/api/site-analytics`. As ferramentas ficam em abas superiores, com navegação por setas, Home e End e rolagem horizontal em telas pequenas. Cada página é carregada somente ao abrir sua aba e mantém seu estado ao alternar. Ao sair, as páginas e os indicadores são limpos. Colaboradores continuam restritos à área de retornos. Mídia e email marketing permitem incorporação apenas pela mesma origem. Sincronize `painel/` e `dist/painel/` ao publicar.
+O painel administrativo em `/painel/` abre sempre na aba **Início** para administradores, com o relatório completo de estatísticas e desempenho, filtros de página, período e dispositivo, pesquisa de saída, NPS e NagPRO. As ferramentas ficam em abas superiores, com navegação por setas, Home e End e rolagem horizontal em telas pequenas. Cada página é carregada somente ao abrir sua aba e mantém seu estado ao alternar. Ao sair, as páginas e os indicadores são limpos. Colaboradores continuam restritos à área de retornos. Mídia e email marketing permitem incorporação apenas pela mesma origem. Sincronize `painel/` e `dist/painel/` ao publicar.
 
-Estatísticas e desempenho compartilham uma única aba e página em `/painel/desempenho/`, com os indicadores do site, pesquisa de saída, NPS e relatório NagPRO. O endereço anterior `/painel/estatisticas/` redireciona para essa página, preservando a consulta da URL.
+Estatísticas e desempenho aparecem diretamente no Início, sem aba própria. Os endereços anteriores `/painel/estatisticas/` e `/painel/desempenho/` redirecionam para `/painel/`, preservando a consulta da URL. Os relatórios só são consultados após autenticar e são limpos ao sair.
+
+A aba Campanhas reúne Círio, Reserva Açaí Bowl, Boas Festas 26, Black26 e o painel Manada One. Os botões de Boas Festas 26 e Black26 permitem desativar e reativar cada campanha independentemente. Desativadas, as rotas públicas em `/campanhas/` e os atalhos `/boasfestas26` e `/black26` direcionam à homepage; os controles não alteram a campanha até o administrador clicar.
 
 O Cloudflare Pages está conectado à branch main deste repositório. Novos commits disparam o deploy automaticamente.
 

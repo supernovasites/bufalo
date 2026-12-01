@@ -7,7 +7,7 @@ function showDashboard(){ $('login').hidden=true; $('dashboard').hidden=false; $
 async function api(path,body){const response=await fetch('/painel/api/'+path,{method:body===undefined?'GET':'POST',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});const data=await response.json();if(!response.ok)throw new Error(data.error||'Não foi possível concluir. Tente novamente.');return data;}
 $('login-form').addEventListener('submit',async event=>{event.preventDefault();const button=event.submitter;button.disabled=true;message('Validando acesso…');try{const logged=await api('login',{username:$('username').value,password:$('password').value});$('password').value='';if(logged.user?.role==='C'){location.href=retornoTarget||'/retorno/';return;}showDashboard();message('Login ativo nos painéis administrativos.')}catch(error){message(error.message,true)}finally{button.disabled=false}});
 $('logout').addEventListener('click',async()=>{try{await api('logout',{});showLogin();message('Você saiu do painel.')}catch(error){message(error.message,true)}});
-const campaignControls=[{slug:'cirio',name:'página do Círio'},{slug:'acaibowl',name:'reserva do Açaí Bowl'}];
+const campaignControls=[{slug:'cirio',name:'página do Círio'},{slug:'acaibowl',name:'reserva do Açaí Bowl'},{slug:'boasfestas26',name:'página Boas Festas 26'},{slug:'black26',name:'página Black26'}];
 const campaignStates=new Map(),pendingCampaigns=new Set();
 function renderCampaigns(data){
   for(const control of campaignControls){

@@ -57,9 +57,9 @@ for(const path of ['/','/live/','/produtos/chopeira/','/campanhas/black26/','/bl
  assert.equal(events[0].page,({'/black26/':'/campanhas/black26/','/chopeira/':'/produtos/chopeira/'})[path]||path);window.scrollY=3000;listeners.scroll();assert.equal(events[1].key,'scroll-75');assert.equal(events.length,2);
 }
 for(const path of ['campanhas/black26/index.html','produtos/chopeira/index.html'])assert.ok(fs.readFileSync(path,'utf8').includes('/assets/home-clicks.js'));
-const report=fs.readFileSync('painel/desempenho/index.html','utf8');
+const report=fs.readFileSync('painel/index.html','utf8');
 for(const match of fs.readFileSync('painel/home-analytics.js','utf8').matchAll(/\$\('([^']+)'\)/g))assert.ok(report.includes('id="'+match[1]+'"')||match[1]==='dashboard',match[1]);
-assert.ok(!fs.readFileSync('painel/index.html','utf8').includes('id="click-items"'));
+assert.ok(report.includes('id="click-items"'));
 const middleware=fs.readFileSync('functions/_middleware.js','utf8');
 assert.ok(middleware.includes("'/painel/estatisticas'"));
 assert.ok(middleware.includes('HTMLRewriter'));

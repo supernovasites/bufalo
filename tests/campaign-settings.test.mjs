@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import {onRequest as panel} from '../functions/painel/_middleware.js';
 import {onRequest as reserve} from '../functions/reserva/acaibowl/_middleware.js';
 import {campaignEnabled} from '../functions/_lib/campaigns.js';
+import {onRequest as site} from '../functions/_middleware.js';
 const origin='https://www.bufalogrowler.com.br';
 function database(initial={}){
  const values=new Map(Object.entries(initial));let authenticated=true;
@@ -16,9 +17,9 @@ function database(initial={}){
 }
 const request=(method='GET',payload,requestOrigin=origin,auth=true)=>new Request(origin+'/painel/api/campaigns',{method,headers:{...(auth?{Cookie:'admin_session='+'a'.repeat(64)}:{}),Origin:requestOrigin,'Content-Type':'application/json'},body:payload===undefined?undefined:JSON.stringify(payload)});
 const call=(db,req)=>panel({request:req,env:{LIVE_DB:db},next:()=>new Response('panel')});
-test('campaign API lists both campaigns and persists each activation independently',async()=>{
+test('campaign API lists four campaigns and persists each activation independently',async()=>{
  const db=database();let response=await call(db,request());assert.equal(response.status,200);
- let data=await response.json();assert.deepEqual(data.campaigns.map(c=>[c.slug,c.enabled]),[['cirio',true],['acaibowl',true]]);
+ let data=await response.json();assert.deepEqual(data.campaigns.map(c=>[c.slug,c.enabled]),[['cirio',true],['acaibowl',true],['boasfestas26',true],['black26',true]]);
  assert.equal(data.campaigns[1].path,'/reserva/acaibowl/');
  for(const enabled of [false,true]){
   response=await call(db,request('POST',{slug:'acaibowl',enabled}));assert.equal(response.status,200);data=await response.json();assert.equal(data.campaigns[1].enabled,enabled);assert.equal(data.campaigns[0].enabled,true);
@@ -52,7 +53,7 @@ test('reactivation resumes the reservation and responses cannot cache an outdate
 });
 test('panel loads both controls, toggles Açaí Bowl and restores its button after API failure',async()=>{
  const nodes=new Map();const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,disabled:false,textContent:'',classList:{toggle(){}},listeners:{},addEventListener(event,fn){this.listeners[event]=fn}});return nodes.get(id)};
- const state={cirio:true,acaibowl:true};let fail=false;const writes=[];
+ const state={cirio:true,acaibowl:true,boasfestas26:true,black26:true};let fail=false;const writes=[];
  const fetch=async(url,options)=>{
   if(url.endsWith('/session'))return Response.json({authenticated:true});
   if(options.method==='POST'){
@@ -68,6 +69,33 @@ test('panel loads both controls, toggles Açaí Bowl and restores its button aft
  await node('acaibowl-toggle').listeners.click();assert.deepEqual(writes[0],{slug:'acaibowl',enabled:false});assert.equal(state.cirio,true);assert.match(node('acaibowl-status').textContent,/Página desativada/);assert.match(node('acaibowl-toggle').textContent,/Reativar/);
  fail=true;await node('acaibowl-toggle').listeners.click();assert.equal(node('acaibowl-toggle').disabled,false);assert.equal(state.acaibowl,false);assert.equal(node('feedback').textContent,'Falha ao salvar.');
  fail=false;await node('acaibowl-toggle').listeners.click();assert.equal(state.acaibowl,true);
+ for(const slug of ['boasfestas26','black26']){
+   await node(slug+'-toggle').listeners.click();assert.equal(state[slug],false);
+   await node(slug+'-toggle').listeners.click();assert.equal(state[slug],true);
+ }
  const html=readFileSync(new URL('../painel/index.html',import.meta.url),'utf8');assert.ok(html.includes('id="acaibowl-toggle"'));assert.equal(html,readFileSync(new URL('../dist/painel/index.html',import.meta.url),'utf8'));
  assert.equal(readFileSync(new URL('../painel/painel.js',import.meta.url),'utf8'),readFileSync(new URL('../dist/painel/painel.js',import.meta.url),'utf8'));
+});
+
+test('Boas Festas and Black26 controls gate canonical pages and short aliases independently',async()=>{
+ const db=database();
+ for(const slug of ['boasfestas26','black26']){
+  await call(db,request('POST',{slug,enabled:false}));
+  for(const path of ['/'+slug,'/'+slug+'/', '/'+slug+'.html','/campanhas/'+slug+'/', '/campanhas/'+slug+'/index.html']){
+   const response=await site({request:new Request(origin+path),env:{LIVE_DB:db},next(){throw Error('Disabled campaign rendered');}});
+   assert.equal(response.status,302,path);assert.equal(response.headers.get('Location'),origin+'/');assert.match(response.headers.get('Cache-Control'),/no-store/);
+  }
+  await call(db,request('POST',{slug,enabled:true}));
+  const response=await site({request:new Request(origin+'/campanhas/'+slug+'/'),env:{LIVE_DB:db},next:async()=>new Response('campaign')});
+  assert.equal(response.status,200);assert.equal(await response.text(),'campaign');assert.match(response.headers.get('Cache-Control'),/no-store/);
+ }
+ assert.equal(await campaignEnabled(db,'cirio'),true);assert.equal(await campaignEnabled(db,'acaibowl'),true);
+});
+
+test('Manada One is inside Campaigns and both new controls are present',()=>{
+ const panel=readFileSync('painel/index.html','utf8');
+ assert.ok(!panel.includes('id="tab-manadaone"'));assert.ok(!panel.includes('id="page-manadaone"'));
+ const campaigns=panel.slice(panel.indexOf('<section id="page-campanhas"'));
+ assert.ok(campaigns.includes('id="boasfestas26-toggle"'));assert.ok(campaigns.includes('id="black26-toggle"'));
+ assert.ok(campaigns.includes('data-src="/manadaone/admin/"'));
 });

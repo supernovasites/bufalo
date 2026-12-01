@@ -15,13 +15,8 @@ async function handler(context) {
   const {request,env} = context;
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/$/,'');
-  if (['/painel/estatisticas','/painel/estatisticas/index','/painel/estatisticas/index.html'].includes(path)) {
-    return new Response(null,{status:302,headers:{...noCache,Location:new URL('/painel/desempenho/'+url.search,url).href}});
-  }
-  if (path === '/painel/desempenho' || path === '/painel/desempenho/index' || path === '/painel/desempenho/index.html') {
-    const token = tokenFrom(request);
-    const active = token && env.LIVE_DB && await env.LIVE_DB.prepare('SELECT token FROM live_sessions WHERE token = ? AND expires > ?').bind(await sha(token), Date.now()).first();
-    if (!active) return Response.redirect(new URL('/painel/', url), 302);
+  if (['/painel/estatisticas','/painel/estatisticas/index','/painel/estatisticas/index.html','/painel/desempenho','/painel/desempenho/index','/painel/desempenho/index.html'].includes(path)) {
+    return new Response(null,{status:302,headers:{...noCache,Location:new URL('/painel/'+url.search,url).href}});
   }
   if (path.startsWith('/painel/api/')) {
     if (!env.LIVE_DB) return json({error:'Painel temporariamente indisponível.'},503);
