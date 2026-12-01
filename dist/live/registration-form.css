@@ -98,3 +98,43 @@
 @media (prefers-reduced-motion: reduce) {
   .manadacash-hero-cta { transition: none; }
 }
+
+/* A quiet, dark ManadaCash panel with warm metallic accents. */
+#cadastro-live{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:clamp(44px,6vw,80px) max(5%,calc((100vw - 1320px)/2));border-block:1px solid #cbb58740;background:radial-gradient(ellipse at 50% 0,#26362b 0,transparent 65%),#101913;color:#f7f3e9}
+#cadastro-live .lead-capture-copy{width:100%;max-width:760px;margin:0 auto}
+#cadastro-live .lead-capture-copy>.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 22px;color:#d9c08e;font-size:11px;font-weight:700;letter-spacing:.22em}
+#cadastro-live .lead-capture-copy>.eyebrow::before{content:"";width:32px;height:1px;background:#d9c08e}
+#cadastro-live .lead-capture-copy h2{max-width:none;margin:0 0 28px;color:#f7f3e9;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.8vw,62px);font-weight:400;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+#cadastro-live .registration-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+#cadastro-live .registration-choice{min-width:0;min-height:54px;padding:15px 14px;border:1px solid #657261;border-radius:5px;background:transparent;color:#f4f0e5;font-size:14px;font-weight:600;line-height:1.35;box-shadow:none}
+#cadastro-live .registration-choice[data-registration-mode="first"]{border-color:#d9c08e;background:#d9c08e;color:#17241b}
+#cadastro-live .registration-choice:hover{border-color:#e8d3a8;background:#ffffff0d}
+#cadastro-live .registration-choice[data-registration-mode="first"]:hover{background:#e8d3a8}
+#cadastro-live .registration-choice[aria-pressed="true"]{border-color:#e8d3a8;box-shadow:0 0 0 2px #d9c08e44}
+#cadastro-live .lead-capture-note{margin:16px 0 0;color:#bac5b7;font-size:12px;line-height:1.6}
+#cadastro-live:has(.lead-capture-form:not([hidden])){grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:40px}
+#cadastro-live:has(.lead-capture-form:not([hidden])) .lead-capture-copy{max-width:580px;margin:0;align-self:center}
+#cadastro-live .lead-capture-form{margin:0;padding:28px;border:1px solid #62715b66;border-radius:8px;background:#ffffff05;box-shadow:none;color:#f7f3e9}
+#cadastro-live .lead-capture-form label{color:#e9ecdf;font-size:12px;line-height:1.5}
+#cadastro-live .lead-capture-form input:not([type="checkbox"]){min-height:48px;border:1px solid #59664f;border-radius:4px;background:#17231b;color:#f7f3e9;font-size:16px;box-shadow:none}
+#cadastro-live .lead-capture-form input::placeholder{color:#a3af9c;opacity:1}
+#cadastro-live .lead-capture-form input[type="checkbox"]{accent-color:#d9c08e}
+#cadastro-live .lead-capture-form input:focus{outline:2px solid #d9c08e;outline-offset:2px;border-color:#d9c08e}
+#cadastro-live .lead-capture-form .button,#cadastro-live .registration-success-link{min-height:50px;border:1px solid #d9c08e;border-radius:5px;background:#d9c08e;color:#17241b;font-size:14px;font-weight:700}
+#cadastro-live .lead-capture-form .button:hover,#cadastro-live .registration-success-link:hover{background:#e8d3a8}
+#cadastro-live .lead-capture-status{color:#e8d3a8;line-height:1.6}
+#cadastro-live .lead-capture-check{color:#bac5b7;line-height:1.6}
+#cadastro-live a:not(.registration-success-link){color:#e8d3a8}
+#cadastro-live button:focus-visible,#cadastro-live a:focus-visible{outline:2px solid #e8d3a8;outline-offset:4px}
+#cadastro-live .registration-success{max-width:760px;width:100%;margin:auto;padding:28px;border:1px solid #d9c08e66;border-radius:8px;background:#18241b;box-shadow:none;color:#f7f3e9}
+#cadastro-live .registration-success-eyebrow{color:#d9c08e}
+#cadastro-live .registration-success h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:#f7f3e9}
+@media(max-width:760px){
+ #cadastro-live,#cadastro-live:has(.lead-capture-form:not([hidden])){grid-template-columns:minmax(0,1fr);padding:38px 20px;gap:24px}
+ #cadastro-live .lead-capture-copy>.eyebrow{font-size:10px;margin-bottom:18px}
+ #cadastro-live .lead-capture-copy h2{font-size:clamp(32px,8.5vw,42px);margin:0 0 24px;line-height:1.1}
+ #cadastro-live .registration-choices{gap:10px;margin:0}
+ #cadastro-live .registration-choice{min-height:52px;padding:12px 8px;font-size:12px}
+ #cadastro-live .lead-capture-form{margin:0;padding:20px 16px}
+ #cadastro-live .lead-capture-note{margin-top:14px;font-size:12px}
+}
