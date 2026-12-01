@@ -12,7 +12,7 @@
   let variants;
   try { variants = JSON.parse(data.textContent); } catch { return; }
 
-  const couponButton = document.querySelector('[data-copy-card-coupon]');
+  const couponButton = buyLink;
   const couponStatus = document.querySelector('.card-coupon-status');
   const couponCode = 'BOASFESTAS10';
   const copyCoupon = async () => {
@@ -30,14 +30,21 @@
     field.remove();
     if (!copied) throw new Error('Clipboard unavailable');
   };
-  couponButton?.addEventListener('click', async () => {
+  let purchasePending = false;
+  couponButton.addEventListener('click', async event => {
+    event.preventDefault();
+    if (purchasePending) return;
+    purchasePending = true;
+    const destination = buyLink.href;
     try {
       await copyCoupon();
-      couponButton.textContent = couponCode;
-      if (couponStatus) couponStatus.textContent = 'Cupom ' + couponCode + ' copiado.';
+      couponButton.textContent = 'Cupom copiado!';
+      if (couponStatus) couponStatus.textContent = 'BOASFESTAS10 copiado. Abrindo a loja…';
+      window.setTimeout(() => window.location.assign(destination), 1000);
     } catch {
-      couponButton.textContent = couponCode;
-      if (couponStatus) couponStatus.textContent = 'Não foi possível copiar. Use o código ' + couponCode + '.';
+      purchasePending = false;
+      couponButton.textContent = 'Tentar copiar novamente';
+      if (couponStatus) couponStatus.textContent = 'Não foi possível copiar. Cupom: BOASFESTAS10. Toque para tentar novamente.';
     }
   });
 

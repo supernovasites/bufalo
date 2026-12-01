@@ -142,3 +142,8 @@ html[data-page-type="boasfestas"] #bg-site-announcement{font-family:Arial,Helvet
 .boasfestas-page .product-section::after{inset:14px 9px}
 .boasfestas-page .product-section::before{background-size:780px auto}
 }
+
+.boasfestas-page .product-variants{padding:20px 26px;background:#fffdf8;border-bottom:1px solid #d7c5a5}
+.boasfestas-page .product-variants .variants{margin:0}
+.boasfestas-page .product-copy .card-coupon-status{margin:0 0 14px;font-size:14px;line-height:1.5}
+@media(max-width:760px){.boasfestas-page .product-variants{padding:18px 20px}}

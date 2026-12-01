@@ -43,19 +43,6 @@
     }
   });
 
-  const cardCopyButton = document.querySelector('[data-copy-card-coupon]');
-  cardCopyButton?.addEventListener('click', async () => {
-    const cardStatus = document.querySelector('.card-coupon-status');
-    try {
-      await copyText(coupon);
-      if (cardCopyButton) cardCopyButton.textContent = coupon;
-      if (cardStatus) cardStatus.textContent = `Cupom ${coupon} copiado!`;
-    } catch {
-      if (cardCopyButton) cardCopyButton.textContent = coupon;
-      if (cardStatus) cardStatus.textContent = 'Não foi possível copiar. Use o código BOASFESTAS10.';
-    }
-  });
-
   popup.addEventListener('click', event => {
     if (event.target !== popup) return;
     const bounds = popup.getBoundingClientRect();
