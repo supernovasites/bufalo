@@ -17,6 +17,12 @@ function database(initial={}){
 }
 const request=(method='GET',payload,requestOrigin=origin,auth=true)=>new Request(origin+'/painel/api/campaigns',{method,headers:{...(auth?{Cookie:'admin_session='+'a'.repeat(64)}:{}),Origin:requestOrigin,'Content-Type':'application/json'},body:payload===undefined?undefined:JSON.stringify(payload)});
 const call=(db,req)=>panel({request:req,env:{LIVE_DB:db},next:()=>new Response('panel')});
+const routes=JSON.parse(readFileSync(new URL('../dist/_routes.json',import.meta.url),'utf8'));
+const routedSite=context=>{
+ const path=new URL(context.request.url).pathname;
+ const matches=pattern=>pattern.endsWith('*')?path.startsWith(pattern.slice(0,-1)):path===pattern;
+ return routes.include.some(matches)&&!routes.exclude.some(matches)?site(context):context.next();
+};
 test('campaign API lists four campaigns and persists each activation independently',async()=>{
  const db=database();let response=await call(db,request());assert.equal(response.status,200);
  let data=await response.json();assert.deepEqual(data.campaigns.map(c=>[c.slug,c.enabled]),[['cirio',true],['acaibowl',true],['boasfestas26',true],['black26',true]]);
@@ -82,11 +88,11 @@ test('Boas Festas and Black26 controls gate canonical pages and short aliases in
  for(const slug of ['boasfestas26','black26']){
   await call(db,request('POST',{slug,enabled:false}));
   for(const path of ['/'+slug,'/'+slug+'/', '/'+slug+'.html','/campanhas/'+slug+'/', '/campanhas/'+slug+'/index.html']){
-   const response=await site({request:new Request(origin+path),env:{LIVE_DB:db},next(){throw Error('Disabled campaign rendered');}});
+   const response=await routedSite({request:new Request(origin+path),env:{LIVE_DB:db},next(){throw Error('Disabled campaign bypassed Functions or rendered');}});
    assert.equal(response.status,302,path);assert.equal(response.headers.get('Location'),origin+'/');assert.match(response.headers.get('Cache-Control'),/no-store/);
   }
   await call(db,request('POST',{slug,enabled:true}));
-  const response=await site({request:new Request(origin+'/campanhas/'+slug+'/'),env:{LIVE_DB:db},next:async()=>new Response('campaign')});
+  const response=await routedSite({request:new Request(origin+'/campanhas/'+slug+'/'),env:{LIVE_DB:db},next:async()=>new Response('campaign')});
   assert.equal(response.status,200);assert.equal(await response.text(),'campaign');assert.match(response.headers.get('Cache-Control'),/no-store/);
  }
  assert.equal(await campaignEnabled(db,'cirio'),true);assert.equal(await campaignEnabled(db,'acaibowl'),true);
@@ -98,4 +104,8 @@ test('Manada One is inside Campaigns and both new controls are present',()=>{
  const campaigns=panel.slice(panel.indexOf('<section id="page-campanhas"'));
  assert.ok(campaigns.includes('id="boasfestas26-toggle"'));assert.ok(campaigns.includes('id="black26-toggle"'));
  assert.ok(campaigns.includes('data-src="/manadaone/admin/"'));
+ for(const slug of ['cirio','acaibowl','boasfestas26','black26','manadaone']){
+  assert.ok(campaigns.includes('/painel/previews/'+slug+'.webp'));
+  assert.deepEqual(readFileSync('painel/previews/'+slug+'.webp'),readFileSync('dist/painel/previews/'+slug+'.webp'));
+ }
 });

@@ -20,7 +20,19 @@
     "/campanhas/cirio",
     "/campanhas/cirio/*",
     "/retorno",
-    "/retorno/*"
+    "/retorno/*",
+    "/black26",
+    "/black26/*",
+    "/black26.html",
+    "/campanhas/black26",
+    "/campanhas/black26/*",
+    "/campanhas/black26.html",
+    "/boasfestas26",
+    "/boasfestas26/*",
+    "/boasfestas26.html",
+    "/campanhas/boasfestas26",
+    "/campanhas/boasfestas26/*",
+    "/campanhas/boasfestas26.html"
   ],
   "exclude": []
 }
