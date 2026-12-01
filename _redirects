@@ -60,3 +60,6 @@
 /produtos/nagpro/* /produtos/cooler/:splat 301
 
 /campanhas/boasfestas26 /campanhas/boasfestas26/ 301
+
+/boasfestas26 /campanhas/boasfestas26/ 302
+/boasfestas26/ /campanhas/boasfestas26/ 302
