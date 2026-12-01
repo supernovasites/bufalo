@@ -74,7 +74,7 @@ html[data-page-type="boasfestas"] #bg-site-announcement{font-family:Arial,Helvet
 .boasfestas-popup .popup-copy-coupon{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:8px 10px;border:1px dashed #a9b8ad;border-radius:4px;background:#edf2ed;color:var(--festive-ink);font-size:12px;font-weight:700;cursor:pointer}
 .boasfestas-popup .popup-copy-coupon:hover{background:#e2ebe3}
 .boasfestas-popup .popup-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.boasfestas-popup .popup-shop{display:flex;align-items:center;justify-content:center;min-height:38px;padding:7px 8px;border-radius:4px;background:var(--festive-ink);color:#fff;font-size:12px;font-weight:700}
+.boasfestas-popup .popup-shop{border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:38px;padding:7px 8px;border-radius:4px;background:var(--festive-ink);color:#fff;font-size:12px;font-weight:700}
 .boasfestas-popup .popup-shop:hover{background:var(--festive-green)}
 
 @media(min-width:1600px){.boasfestas-page .hero-film video{object-fit:contain}}

@@ -30,7 +30,6 @@
   };
 
   popup.querySelector('[data-popup-close]')?.addEventListener('click', closePopup);
-  popup.querySelector('[data-popup-shop]')?.addEventListener('click', closePopup);
   const popupCopyButton = popup.querySelector('[data-copy-coupon]');
   popupCopyButton?.addEventListener('click', async () => {
     try {
