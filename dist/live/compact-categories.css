@@ -1,0 +1,9 @@
+body.live-luxe{padding-top:66px}
+.live-menu-label{position:fixed;inset:0 0 auto;z-index:80;height:22px;box-sizing:border-box;margin:0;padding:5px 12px 0;background:#101913;color:#d9c08e;font:700 10px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.12em}
+.live-luxe nav.live-catalog-nav{top:22px;height:44px;padding:4px 10px;gap:6px}
+.live-luxe nav.live-catalog-nav a{min-height:30px;padding:6px 10px;font-size:11px}
+@supports(padding:env(safe-area-inset-top)){
+ body.live-luxe{padding-top:calc(66px + env(safe-area-inset-top))}
+ .live-menu-label{height:calc(22px + env(safe-area-inset-top));padding-top:calc(5px + env(safe-area-inset-top))}
+ .live-luxe nav.live-catalog-nav{top:calc(22px + env(safe-area-inset-top));height:44px;padding-top:4px}
+}

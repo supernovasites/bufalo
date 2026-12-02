@@ -11,7 +11,7 @@ const byUrl=new Map(data.products.map(p=>[p.url,{...p,cards:p.cards.filter(optio
 let rowCount=0,cardCount=0;
 function rowsFor(category){const products=groupModels(category.products.map(url=>byUrl.get(url)).filter(Boolean));return [{id:category.id+'-produtos',name:'Modelos e variações',products}];}
 function rowHtml(row){rowCount++;cardCount+=row.products.length;return `<section class="product-row" aria-labelledby="${row.id}"><div class="product-row-heading"><h3 class="category-title" id="${row.id}">Modelos e variações</h3></div><div class="product-track model-grid" role="group" aria-label="Modelos e variações">${row.products.map(p=>modelCard(p)).join('\n')}</div></section>`;}
-const navigation=`<nav class="live-catalog-nav" tabindex="0" aria-label="Categorias da live">${data.categories.map(c=>`<a href="#${c.id}">${escape(c.title)}</a>`).join('')}</nav>`;
+const navigation=`<p class="live-menu-label">Menu</p><nav class="live-catalog-nav" tabindex="0" aria-label="Categorias da live">${data.categories.map(c=>`<a href="#${c.id}">${escape(c.title)}</a>`).join('')}</nav>`;
 const groups=data.categories.map(category=>{
  const rows=rowsFor(category);
  const count=category.products.reduce((n,url)=>n+(byUrl.get(url)?.cards.length||0),0);
@@ -21,6 +21,7 @@ const groups=data.categories.map(category=>{
 const catalog=`<section class="selection" aria-labelledby="products-title"><div class="selection-head"><div><p class="eyebrow">FAVORITOS DA MANADA</p><h2 id="products-title">Escolha sua próxima companhia.</h2></div><p class="selection-note">Seleção da live · preços da loja</p></div>\n${groups}</section>`;
 const target=path.join(root,'live/index.html');
 let html=readFileSync(target,'utf8');
+html=html.replace(/<p class="live-menu-label">Menu<\/p>/g,'');
 html=html.replace(/<nav class="live-catalog-nav"[^>]*>[\s\S]*?<\/nav>/g,'');
 html=html.replace('<div class="wrap">',navigation+'<div class="wrap">');
 const start=html.indexOf('<section class="selection"');
