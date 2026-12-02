@@ -10,11 +10,11 @@
       card.querySelector('[data-model-color]').textContent=data.color;
       card.dataset.variantKey=data.optionKey;card.dataset.basePrice=String(base);card.dataset.originalPrice=String(base);
       card.querySelector('.old s').textContent=money(base);
-      card.querySelector('.price').textContent=money(Math.round(base*90)/100);
+      card.querySelector('.price').textContent=money(Math.round(base*(100-Number(card.dataset.discount||10)))/100);
       const sizes=card.querySelector('.live-card-sizes');sizes.textContent='Tamanhos: '+data.sizes;sizes.hidden=!data.sizes;
       card.querySelector('.card-image-note').hidden=data.illustrative!=='true';
       card.querySelector('.old [data-price-from]').hidden=data.priceFrom!=='true';
-      card.querySelectorAll('a').forEach(link=>link.href=data.href);
+      card.querySelectorAll('a.product-photo-link,a.product-cta').forEach(link=>link.href=data.href);
       thumbs.forEach(thumb=>thumb.setAttribute('aria-pressed',String(thumb===button)));
     }));
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
