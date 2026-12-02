@@ -196,7 +196,7 @@ test('solving each live puzzle reveals its configured coupon, discount and produ
   root.querySelector=selector=>selector==='.challenge-tabs'?tablist:hosts[selector.match(/^#puzzle-(\w+)/)[1]]?.nodes[selector.split(' ')[1]] || hosts[selector.match(/^#puzzle-(\w+)/)[1]];
   const discounts={tote:25,nag:30,outdoor:35,mestre:40,mochila:20};
   const document={querySelector:()=>root,getElementById:()=>({textContent:'LIVE20'}),createElement:element,documentElement:{getAttribute:name=>{const id=name.split('-')[2];return name.endsWith('discount')?String(discounts[id]):id.toUpperCase()+'25';}}};
-  vm.runInNewContext(readFileSync(new URL('../live/tourism-challenges-chopeiras.js',import.meta.url),'utf8'),{document,Image:class {}});
+  vm.runInNewContext(readFileSync(new URL('../live/tourism-challenges-categories.js',import.meta.url),'utf8'),{document,Image:class {}});
   const prices={tote:'825,00',nag:'2.065,00',outdoor:'Consulte disponibilidade na loja',mestre:'1.098,00',mochila:'272,80'};
   for(const id of ids){
     const host=hosts[id];
