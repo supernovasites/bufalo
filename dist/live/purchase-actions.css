@@ -1,0 +1,3 @@
+/* Product purchase actions match the copper button in the footer. */
+.live-luxe .selection .variant-model-card .product-cta,.live-luxe .product .product-cta{background:#985333;border-color:#985333;color:#fffaf0}
+.live-luxe .selection .variant-model-card .product-cta:hover,.live-luxe .product .product-cta:hover,.live-luxe .product .product-cta:focus-visible,.live-luxe .product .product-cta:active{background:#7f4228;border-color:#7f4228;color:#fffaf0}
