@@ -9,7 +9,7 @@ const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const slugify=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const byUrl=new Map(data.products.map(p=>[p.url,{...p,cards:p.cards.filter(option=>option.stock==='in_stock'&&option.imageAvailable!==false&&Boolean(option.image))}]));
 let rowCount=0,cardCount=0;
-function rowsFor(category){const products=groupModels(category.products.map(url=>byUrl.get(url)).filter(Boolean));return [{id:category.id+'-produtos',name:'Modelos e variações',products}];}
+function rowsFor(category){const products=groupModels(category.products.map(url=>byUrl.get(url)).filter(Boolean)).map(product=>category.id==='live-cutelaria'?{...product,challengeId:'outdoor'}:product);return [{id:category.id+'-produtos',name:'Modelos e variações',products}];}
 function rowHtml(row){rowCount++;cardCount+=row.products.length;return `<section class="product-row" aria-labelledby="${row.id}"><div class="product-row-heading"><h3 class="category-title" id="${row.id}">Modelos e variações</h3></div><div class="product-track model-grid" role="group" aria-label="Modelos e variações">${row.products.map(p=>modelCard(p)).join('\n')}</div></section>`;}
 const navigation=`<p class="live-menu-label">Ache Fácil</p><nav class="live-catalog-nav" tabindex="0" aria-label="Categorias da live">${data.categories.map(c=>`<a href="#${c.id}">${escape(c.title)}</a>`).join('')}</nav>`;
 const groups=data.categories.map(category=>{

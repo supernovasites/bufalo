@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {modelCard} from '../scripts/grouped-live-products.mjs';
 import {renderChallengeProductOffers} from '../lib/live-product-offers.js';
+import {readFileSync} from 'node:fs';
 
 test('product families show their challenge price and route without revealing a coupon',()=>{
   for(const [name,discount,id] of [
@@ -45,5 +46,18 @@ test('accessories keep the normal live coupon instead of receiving a challenge o
     assert.ok(html.includes('data-discount="10"'));
     assert.ok(html.includes('__LIVE_COUPON__'));
     assert.ok(!html.includes('data-product-challenge'));
+  }
+});
+
+test('every cutlery category card routes to challenge 3 and keeps its coupon hidden',()=>{
+  const html=readFileSync(new URL('../live/index.html',import.meta.url),'utf8');
+  const section=html.slice(html.indexOf('id="live-cutelaria"'),html.indexOf('id="live-mochilas"'));
+  const cards=[...section.matchAll(/<article\b[\s\S]*?<\/article>/g)];
+  assert.ok(cards.length>0);
+  for(const [card] of cards){
+    assert.ok(card.includes('data-offer-challenge="outdoor"'));
+    assert.ok(card.includes('href="#puzzle-outdoor"'));
+    assert.ok(card.includes('data-product-challenge="outdoor"'));
+    assert.ok(!card.includes('__LIVE_COUPON__'));
   }
 });
