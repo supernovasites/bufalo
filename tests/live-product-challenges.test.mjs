@@ -49,15 +49,15 @@ test('accessories keep the normal live coupon instead of receiving a challenge o
   }
 });
 
-test('every cutlery category card routes to challenge 3 and keeps its coupon hidden',()=>{
+for(const [category,next,challenge] of [['live-cutelaria','live-mochilas','outdoor'],['live-mochilas','live-cadeiras','mochila']])test(`every ${category} card routes to its challenge and keeps its coupon hidden`,()=>{
   const html=readFileSync(new URL('../live/index.html',import.meta.url),'utf8');
-  const section=html.slice(html.indexOf('id="live-cutelaria"'),html.indexOf('id="live-mochilas"'));
+  const section=html.slice(html.indexOf(`id="${category}"`),html.indexOf(`id="${next}"`));
   const cards=[...section.matchAll(/<article\b[\s\S]*?<\/article>/g)];
   assert.ok(cards.length>0);
   for(const [card] of cards){
-    assert.ok(card.includes('data-offer-challenge="outdoor"'));
-    assert.ok(card.includes('href="#puzzle-outdoor"'));
-    assert.ok(card.includes('data-product-challenge="outdoor"'));
+    assert.ok(card.includes(`data-offer-challenge="${challenge}"`));
+    assert.ok(card.includes(`href="#puzzle-${challenge}"`));
+    assert.ok(card.includes(`data-product-challenge="${challenge}"`));
     assert.ok(!card.includes('__LIVE_COUPON__'));
   }
 });
