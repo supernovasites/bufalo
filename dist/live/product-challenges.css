@@ -1,4 +1,4 @@
-.live-luxe .product .challenge-offer-link{display:block;margin:0 0 14px;padding:10px 8px;border:1px solid #b89c62;border-radius:5px;background:#e9ddc2;color:#17352b;font-size:12px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none}
+.live-luxe .product .challenge-offer-link{display:block;height:auto;flex:none;margin:0 0 14px;padding:10px 8px;border:1px solid #b89c62;border-radius:5px;background:#e9ddc2;color:#17352b;font-size:12px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none}
 .live-luxe .product .challenge-offer-link:hover{background:#ddc99e}
 .live-luxe .product .challenge-offer-link:focus-visible{outline:3px solid #946c25;outline-offset:3px}
 .manada-challenge,.challenge-panel,#photo-gallery-title{scroll-margin-top:84px}

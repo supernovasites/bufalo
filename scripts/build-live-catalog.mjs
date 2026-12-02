@@ -34,7 +34,7 @@ html=html.replace(/<script\b[^>]*src="category-groups\.js[^\"]*"[^>]*><\/script>
 html=html.replace(/href="category-groups\.css[^\"]*"/,'href="category-groups.css?v=20261013-mobile-copy"');
 writeFileSync(target,html);
 copyFileSync(target,path.join(root,'dist/live/index.html'));
-for(const file of ['model-cards.css','model-cards.js','model-cards-challenges.js','product-challenges.js','product-challenges.css'])copyFileSync(path.join(root,'live',file),path.join(root,'dist/live',file));
+for(const file of ['model-cards.css','model-cards.js','model-cards-challenges.js','product-challenges.js','product-challenge-offers.css'])copyFileSync(path.join(root,'live',file),path.join(root,'dist/live',file));
 console.log(JSON.stringify({categories:data.categories.length,rows:rowCount,cards:cardCount,uniqueModels:data.products.length}));
 
 await import('./build-black-bufalo.mjs');
