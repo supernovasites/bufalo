@@ -15,7 +15,7 @@
     if(Number.isInteger(data.stock?.remaining)) stockLabel.textContent=data.stock.remaining.toLocaleString('pt-BR')+' cupons restantes';
     else stockHost?.classList.remove('show-stock');
     const views=document.querySelector('.live-view-count');
-    if(views) views.textContent=data.views.toLocaleString('pt-BR')+' pessoas hoje';
+    if(views) views.textContent=data.views.toLocaleString('pt-BR')+' pessoas Online';
   }
   function showStock() {
     if(document.hidden) return;

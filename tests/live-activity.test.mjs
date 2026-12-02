@@ -54,7 +54,7 @@ test('coupon display follows 10s/3s while audience stays visible at the top',asy
  assert.equal(stock.label.hidden,true);
  intervals.get(10000)();assert.equal(stock.classList.contains('show-stock'),true);assert.match(stock.label.textContent,/8 cupons restantes/);
  timeouts.get(3000)();assert.equal(stock.classList.contains('show-stock'),false);assert.equal(stock.label.hidden,true);
- assert.equal(intervals.has(15000),false);assert.equal(timeouts.has(5000),false);assert.equal(cash.label.textContent,'42 pessoas hoje');
+ assert.equal(intervals.has(15000),false);assert.equal(timeouts.has(5000),false);assert.equal(cash.label.textContent,'42 pessoas Online');
  for(const selector of ['#copy-daily-live-coupon','.selection .with-coupon','.reward-coupon button']){
   timeouts.get(3000)();
   events.click({type:'click',target:{closest:matched=>matched.includes(selector)?{disabled:false}:null}});
@@ -64,7 +64,7 @@ test('coupon display follows 10s/3s while audience stays visible at the top',asy
   timeouts.get(3000)();assert.equal(stock.label.hidden,true);
  }
  assert.equal(requests.filter(r=>r.method==='POST').length,3);
- document.hidden=true;events.visibilitychange();intervals.get(10000)();assert.equal(stock.classList.contains('show-stock'),false);assert.equal(cash.label.textContent,'42 pessoas hoje');
+ document.hidden=true;events.visibilitychange();intervals.get(10000)();assert.equal(stock.classList.contains('show-stock'),false);assert.equal(cash.label.textContent,'42 pessoas Online');
  const html=readFileSync(new URL('../live/index.html',import.meta.url),'utf8');assert.match(html,/<p class="live-menu-label">Ache Fácil <span class="live-view-count"/);
  const launcher=readFileSync(new URL('../live/manadacash-floating.js',import.meta.url),'utf8');assert.match(launcher,/button.className='live-cash-floating is-visible'/);assert.doesNotMatch(launcher,/scrollY>400/);
 });
