@@ -9,9 +9,13 @@ const noCache = {'Cache-Control':'no-store, max-age=0','X-Content-Type-Options':
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {status, headers:{...noCache,'Content-Type':'application/json; charset=utf-8',...headers}});
 
 function liveShareMetadata(html, pageUrl) {
-  const readAttr = (tag, name) => tag.match(new RegExp('\\\\b'+name+'=(["\\\\'])(.*?)\\\\1','i'))?.[2] || '';
-  const hero = html.match(/<section\\b(?=[^>]*\\bclass=["'][^"']*\\blive-photo-hero\\b[^"']*["'])[^>]*>([\\s\\S]*?)<\\/section>/i)?.[1];
-  const imageTag = hero?.match(/<img\\b[^>]*>/i)?.[0];
+  const readAttr = (tag, name) => {
+    const match = tag.matchAll(/\b([\w:-]+)=(?:"([^"]*)"|'([^']*)')/g);
+    for (const item of match) if (item[1].toLowerCase() === name.toLowerCase()) return item[2] ?? item[3] ?? '';
+    return '';
+  };
+  const hero = html.match(/<section\b(?=[^>]*\bclass=["'][^"']*\blive-photo-hero\b[^"']*["'])[^>]*>([\s\S]*?)<\/section>/i)?.[1];
+  const imageTag = hero?.match(/<img\b[^>]*>/i)?.[0];
   const source = imageTag && readAttr(imageTag, 'src');
   if (!source) return html;
   let imageUrl;
@@ -34,16 +38,15 @@ function liveShareMetadata(html, pageUrl) {
     'twitter:image:alt': alt
   };
   const escape = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-  return html.replace(/<meta\\b[^>]*>/gi, tag => {
+  return html.replace(/<meta\b[^>]*>/gi, tag => {
     const property = readAttr(tag, 'property');
     const name = readAttr(tag, 'name');
     const key = property || name;
     const value = values[key];
     if (value == null || value === '') return tag;
-    return tag.replace(/\\bcontent=(["'])(.*?)\\1/i, (_, quote) => 'content='+quote+escape(value)+quote);
+    return tag.replace(/\bcontent=(["'])(.*?)\1/i, (_, quote) => 'content='+quote+escape(value)+quote);
   });
 }
-
 const hex = bytes => Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2,'0')).join('');
 async function sha(value) { return hex(await crypto.subtle.digest('SHA-256', encoder.encode(value))); }
 async function state(db) { const row = await db.prepare('SELECT enabled FROM live_settings WHERE id = 1').first(); return {enabled: row ? !!row.enabled : true,manadacash_enabled:await manadacashEnabled(db),...await content(db)}; }
