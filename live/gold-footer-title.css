@@ -1,0 +1,24 @@
+/* Restore clean image sides, emphasize the edition, and keep the group link by the title. */
+.live-photo-hero>picture>img{mask-image:none}
+.live-photo-hero .live-photo-copy{justify-content:flex-start;padding-top:clamp(28px,4vw,60px)}
+.live-luxe .live-photo-hero #live-title{font-weight:700;letter-spacing:-.045em}
+.live-luxe .live-photo-hero #live-title>span{display:inline-block;padding:0 .12em;border-radius:4px;background:#d9c08e;color:#17352b;font-weight:800;font-style:normal;font-size:1.1em;line-height:1.06}
+.live-photo-hero .live-hero-group{position:static;transform:none;min-height:34px;margin-top:12px;padding:7px 14px;font-size:12px;box-shadow:none}
+/* A black and gold footer remains attached to the bottom edge. */
+.live-luxe nav.purchase-bar{background:#11120f;color:#f5e8c9;border-top:1px solid #bca16b;box-shadow:0 -4px 20px #0005}
+.live-luxe nav.purchase-bar :is(.coupon small,.coupon-stock,.countdown-label){color:#d6c6a2}
+.live-luxe nav.purchase-bar .coupon strong{background:#d9c08e;color:#161810;border-color:#d9c08e}
+.live-luxe nav.purchase-bar #live-timer{color:#e8cc91}
+.live-luxe nav.purchase-bar .copy{background:#20221b;color:#eed9ac;border-color:#a18a5e}
+.live-luxe nav.purchase-bar .shop{background:#d9c08e;color:#161810;border-color:#d9c08e}
+.live-luxe nav.purchase-bar .whatsapp{background:transparent;color:#f5e8c9;border-color:#a18a5e}
+.live-luxe nav.purchase-bar .shop:hover{background:#ecd6aa;color:#161810;border-color:#ecd6aa}
+.live-luxe nav.purchase-bar :is(.copy:hover,.whatsapp:hover){background:#302c20;color:#f5e8c9;border-color:#d9c08e}
+.live-luxe nav.purchase-bar .live-countdown{border-left-color:#a18a5e66}
+.live-luxe nav.purchase-bar #feedback{color:#f5e8c9}
+.live-luxe nav.purchase-bar :is(a,button):focus-visible{outline-color:#e8cc91}
+@media(max-width:740px){
+ .live-photo-hero>picture>img{left:0;right:0;width:100%;max-width:none;transform:none;object-fit:cover;object-position:center 30%;mask-image:none}
+ .live-photo-hero .live-photo-copy{height:auto;bottom:auto;padding-top:18px}
+ .live-photo-hero .live-hero-group{position:static;left:auto;bottom:auto;transform:none;min-height:32px;margin-top:10px;padding:7px 12px;font-size:11px;box-shadow:none}
+}
