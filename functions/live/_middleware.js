@@ -7,6 +7,43 @@ import {renderChallengeProductOffers} from '../../lib/live-product-offers.js';
 const encoder = new TextEncoder();
 const noCache = {'Cache-Control':'no-store, max-age=0','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'};
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {status, headers:{...noCache,'Content-Type':'application/json; charset=utf-8',...headers}});
+
+function liveShareMetadata(html, pageUrl) {
+  const readAttr = (tag, name) => tag.match(new RegExp('\\\\b'+name+'=(["\\\\'])(.*?)\\\\1','i'))?.[2] || '';
+  const hero = html.match(/<section\\b(?=[^>]*\\bclass=["'][^"']*\\blive-photo-hero\\b[^"']*["'])[^>]*>([\\s\\S]*?)<\\/section>/i)?.[1];
+  const imageTag = hero?.match(/<img\\b[^>]*>/i)?.[0];
+  const source = imageTag && readAttr(imageTag, 'src');
+  if (!source) return html;
+  let imageUrl;
+  try {
+    imageUrl = new URL(source.replaceAll('&amp;', '&'), new URL('/live/', pageUrl)).href;
+  } catch { return html; }
+  const extension = new URL(imageUrl).pathname.split('.').pop()?.toLowerCase();
+  const mime = ({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',avif:'image/avif'})[extension];
+  const width = imageTag && readAttr(imageTag, 'width');
+  const height = imageTag && readAttr(imageTag, 'height');
+  const alt = imageTag && readAttr(imageTag, 'alt');
+  const values = {
+    'og:image': imageUrl,
+    'og:image:secure_url': imageUrl,
+    'og:image:type': mime,
+    'og:image:width': width,
+    'og:image:height': height,
+    'og:image:alt': alt,
+    'twitter:image': imageUrl,
+    'twitter:image:alt': alt
+  };
+  const escape = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  return html.replace(/<meta\\b[^>]*>/gi, tag => {
+    const property = readAttr(tag, 'property');
+    const name = readAttr(tag, 'name');
+    const key = property || name;
+    const value = values[key];
+    if (value == null || value === '') return tag;
+    return tag.replace(/\\bcontent=(["'])(.*?)\\1/i, (_, quote) => 'content='+quote+escape(value)+quote);
+  });
+}
+
 const hex = bytes => Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2,'0')).join('');
 async function sha(value) { return hex(await crypto.subtle.digest('SHA-256', encoder.encode(value))); }
 async function state(db) { const row = await db.prepare('SELECT enabled FROM live_settings WHERE id = 1').first(); return {enabled: row ? !!row.enabled : true,manadacash_enabled:await manadacashEnabled(db),...await content(db)}; }
@@ -164,6 +201,7 @@ async function handle(context) {
   if (['/live','/live/index','/live/index.html'].includes(path) && result.status===200 && headers.get('Content-Type')?.includes('text/html')) {
     const config=await content(env.LIVE_DB);
     let html=await result.text();
+    html=liveShareMetadata(html,request.url);
     html=renderChallengeProductOffers(html,config.challenge_discounts);
     if(!await manadacashEnabled(env.LIVE_DB)) html=html.replace(/<section\b[^>]*\bid="cadastro-live"[^>]*>[\s\S]*?<\/section>/, '');
     html=html.replaceAll('__LIVE_EDITION__', String(config.edition));
