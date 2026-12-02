@@ -1,0 +1,4 @@
+/* Invert the floating ManadaCash action for stronger contrast. */
+.live-luxe .live-cash-floating{background:#17352b;color:#f3eddf;border:1px solid #d9c08e;box-shadow:0 6px 20px #0005}
+.live-luxe .live-cash-floating:hover{background:#294c3c;color:#fffaf0;border-color:#ecd6aa}
+.live-luxe .live-cash-floating:focus-visible{outline:2px solid #e8cc91;outline-offset:3px}
