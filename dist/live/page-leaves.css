@@ -1,4 +1,4 @@
-.page-leaves{position:fixed;inset:0;z-index:90;overflow:hidden;pointer-events:none;user-select:none}
+.page-leaves{position:fixed;inset:var(--leaves-top,66px) 0 var(--leaves-bottom,130px);z-index:30;overflow:hidden;pointer-events:none;user-select:none}
 .banner-leaves .banner-leaf{position:absolute;top:-36px;left:var(--leaf-left);width:var(--leaf-size);height:calc(var(--leaf-size) * 1.65);border-radius:2px 85% 2px 85%;background:linear-gradient(135deg,#ffffff30,transparent 60%),var(--leaf-color);opacity:0;transform-origin:center;animation:banner-leaf-fall var(--leaf-duration) linear var(--leaf-delay) infinite;will-change:transform;box-shadow:1px 2px 3px #17352b14}
 .banner-leaves .banner-leaf::after{content:"";position:absolute;left:49%;top:12%;height:80%;width:1px;background:#fff6;transform:rotate(-27deg)}
 @keyframes banner-leaf-fall{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--leaf-start))}12%{opacity:.65}82%{opacity:.55}100%{opacity:0;transform:translate3d(var(--leaf-drift),var(--leaf-drop),0) rotate(var(--leaf-end))}}

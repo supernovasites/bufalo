@@ -21,8 +21,25 @@
     for (const [key,value] of Object.entries(styles)) leaf.style.setProperty(key,value);
     layer.append(leaf);
   }
-  const resize = () => layer.style.setProperty('--leaf-drop',Math.ceil(window.innerHeight+80)+'px');
+  const menu = document.querySelector('nav.live-catalog-nav');
+  const footer = document.querySelector('.purchase-bar');
+  const resize = () => {
+    const height = window.innerHeight;
+    const menuRect = menu?.getBoundingClientRect();
+    const footerRect = footer?.getBoundingClientRect();
+    const top = menuRect?.height ? Math.max(0,Math.min(height,menuRect.bottom)) : 0;
+    const bottom = footerRect?.height ? Math.max(0,Math.min(height,height-footerRect.top)) : 0;
+    layer.style.setProperty('--leaves-top',top+'px');
+    layer.style.setProperty('--leaves-bottom',bottom+'px');
+    layer.style.setProperty('--leaf-drop',Math.max(0,height-top-bottom)+80+'px');
+  };
   page.append(layer);
   resize();
   window.addEventListener('resize',resize,{passive:true});
+  window.visualViewport?.addEventListener('resize',resize,{passive:true});
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(resize);
+    if (menu) observer.observe(menu);
+    if (footer) observer.observe(footer);
+  }
 })();
