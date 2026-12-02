@@ -8,6 +8,55 @@ import {renderChallengeProductOffers} from '../../lib/live-product-offers.js';
 const encoder = new TextEncoder();
 const noCache = {'Cache-Control':'no-store, max-age=0','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'};
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {status, headers:{...noCache,'Content-Type':'application/json; charset=utf-8',...headers}});
+
+function liveShareMetadata(html, pageUrl, config) {
+  const readAttr = (tag, name) => {
+    const match = tag.matchAll(/\b([\w:-]+)=(?:"([^"]*)"|'([^']*)')/g);
+    for (const item of match) if (item[1].toLowerCase() === name.toLowerCase()) return item[2] ?? item[3] ?? '';
+    return '';
+  };
+  const date = config?.live_date || '';
+  const edition = config?.edition ? String(config.edition) : '';
+  let weekday = '';
+  const dateMatch = /^(\d{2})\/(\d{2})$/.exec(date);
+  if (dateMatch) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone:'America/Belem',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(part => [part.type,part.value]));
+    let year = Number(parts.year);
+    const month = Number(dateMatch[2]), day = Number(dateMatch[1]);
+    if (Date.UTC(year,month-1,day) < Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day))) year++;
+    weekday = new Intl.DateTimeFormat('pt-BR', {weekday:'long',timeZone:'UTC'}).format(new Date(Date.UTC(year,month-1,day)));
+  }
+  const editionLabel = edition ? 'Live Show BG #'+edition : 'Live Show Búfalo Growler';
+  const dayLabel = [weekday,date].filter(Boolean).join(', ');
+  const imageUrl = new URL('/live/assets/live-share-current.jpg', pageUrl).href;
+  const alt = [editionLabel,dayLabel,'às 15h','Garrafa Búfalo em cenário natalino'].filter(Boolean).join(' · ');
+  const shareTitle = editionLabel+' · Búfalo Growler';
+  const shareDescription = [dayLabel,'às 15h','Ofertas, sorteios e a Manada reunida.'].filter(Boolean).join(' · ');
+  const values = {
+    'og:image': imageUrl,
+    'og:image:secure_url': imageUrl,
+    'og:image:type': 'image/jpeg',
+    'og:image:width': '1086',
+    'og:image:height': '1448',
+    'og:image:alt': alt,
+    'og:title': shareTitle,
+    'og:description': shareDescription,
+    'twitter:image': imageUrl,
+    'twitter:image:alt': alt,
+    'twitter:title': shareTitle,
+    'twitter:description': shareDescription
+  };
+  const escape = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  return html.replace(/<meta\b[^>]*>/gi, tag => {
+    const property = readAttr(tag, 'property');
+    const name = readAttr(tag, 'name');
+    const key = property || name;
+    const value = values[key];
+    if (value == null || value === '') return tag;
+    return tag.replace(/\bcontent=(["'])(.*?)\1/i, (_, quote) => 'content='+quote+escape(value)+quote);
+  });
+}
+
 const hex = bytes => Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2,'0')).join('');
 async function sha(value) { return hex(await crypto.subtle.digest('SHA-256', encoder.encode(value))); }
 async function state(db) { const row = await db.prepare('SELECT enabled FROM live_settings WHERE id = 1').first(); return {enabled: row ? !!row.enabled : true,manadacash_enabled:await manadacashEnabled(db),...await content(db)}; }
@@ -179,6 +228,7 @@ async function handle(context) {
   if (['/live','/live/index','/live/index.html'].includes(path) && result.status===200 && headers.get('Content-Type')?.includes('text/html')) {
     const config=await content(env.LIVE_DB);
     let html=await result.text();
+    html=liveShareMetadata(html,request.url,config);
     html=renderChallengeProductOffers(html,config.challenge_discounts);
     if(!await manadacashEnabled(env.LIVE_DB)) html=html.replace(/<section\b[^>]*\bid="cadastro-live"[^>]*>[\s\S]*?<\/section>/, '');
     html=html.replaceAll('__LIVE_EDITION__', String(config.edition));
