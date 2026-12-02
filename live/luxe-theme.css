@@ -142,3 +142,6 @@ body.live-luxe{--ink:#17352b;--muted:#5d6b5e;--soft:#f3eddf;--line:#d6c6a7;--acc
 .live-luxe nav.purchase-bar .whatsapp:hover{background:#cbdac9;color:#17352b;border-color:#7b907b}
 .live-luxe nav.purchase-bar .live-countdown{border-left-color:#7b907b66}
 @media(max-width:900px){.live-luxe nav.purchase-bar{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));gap:9px}}
+/* Product purchase actions match the copper button in the footer. */
+.live-luxe .selection .variant-model-card .product-cta,.live-luxe .product .product-cta{background:#985333;border-color:#985333;color:#fffaf0}
+.live-luxe .selection .variant-model-card .product-cta:hover,.live-luxe .product .product-cta:hover,.live-luxe .product .product-cta:focus-visible,.live-luxe .product .product-cta:active{background:#7f4228;border-color:#7f4228;color:#fffaf0}
