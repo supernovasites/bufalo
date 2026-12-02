@@ -22,7 +22,7 @@
       const playing=!audio.paused&&!audio.ended;
       card.classList.toggle('is-playing',playing);card.classList.toggle('has-error',failed);
       play.replaceChildren(document.createTextNode(playing?'Pausar ':'Tocar '));
-      const key=document.createElement('kbd');key.textContent=music?String(index+1):'Shift+'+String(index-musicCount+1);play.append(key);
+      const key=document.createElement('kbd');key.textContent=music?String((index+1)%10):'Shift+'+String(index-musicCount+1);play.append(key);
       play.setAttribute('aria-label',(playing?'Pausar ':'Tocar ')+name);
       status.textContent=failed?'Áudio indisponível':!ready?'Carregando áudio…':playing?'Tocando agora':audio.currentTime>0&&!audio.ended?'Em pausa':'Pronto para tocar';
       updateTime();
@@ -57,7 +57,7 @@
     if(event.key==='Escape'){event.preventDefault();stopAll();return;}
     if(event.target.closest('input,textarea,select,[contenteditable="true"]'))return;
     if(event.code==='Space'||event.key===' '){event.preventDefault();tracks.forEach(track=>track.pause());message('Todos os sons foram pausados.');return;}
-    const digit=/^Digit[1-9]$/.test(event.code)?Number(event.code.slice(-1)):/^[1-9]$/.test(event.key)?Number(event.key):0;
+    const digit=/^Digit[0-9]$/.test(event.code)?Number(event.code.slice(-1))||10:/^[0-9]$/.test(event.key)?Number(event.key)||10:0;
     const index=digit>=1?(event.shiftKey?musicCount+digit-1:digit<=musicCount?digit-1:-1):-1;
     const track=tracks[index];if(track){event.preventDefault();track.restart();}
   });
