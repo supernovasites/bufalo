@@ -2,7 +2,7 @@
 .daily-live-coupon .live-stock-label{display:none}
 .daily-live-coupon.show-stock>small,.daily-live-coupon.show-stock>strong{visibility:hidden}
 .daily-live-coupon.show-stock .live-stock-label:not([hidden]){position:absolute;inset:0;display:flex;align-items:center;font-size:14px;font-weight:700;line-height:1.2;color:inherit}
-body.live-luxe .back-to-top{width:36px;height:36px;font-size:21px;right:20px;bottom:calc(var(--live-bar-height,148px) + 16px)}
+body.live-luxe .back-to-top{width:36px;height:36px;font-size:21px;right:20px;top:calc(78px + env(safe-area-inset-top,0px));bottom:auto}
 body.live-luxe .live-cash-floating{bottom:calc(var(--live-bar-height,148px) + 76px)}
 .live-cash-floating .live-view-count{display:none}
 .live-cash-floating.show-views>svg,.live-cash-floating.show-views>span:not(.live-view-count){display:none!important}
