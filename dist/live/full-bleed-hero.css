@@ -1,0 +1,12 @@
+/* Full-width composition keeps the complete product inside its own image ratio. */
+.live-photo-hero{height:auto;aspect-ratio:3/1;min-height:0;max-height:none}
+.live-photo-hero>picture>img{inset:0;width:100%;max-width:none;height:100%;transform:none;object-fit:cover;object-position:center;mask-image:none}
+.live-photo-hero::after{background:linear-gradient(180deg,transparent 90%,#101913 100%)}
+.live-luxe .live-photo-hero #live-title>span{display:inline;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font-family:inherit;font-size:1em;font-weight:inherit;font-style:normal;line-height:inherit}
+@media(max-width:740px){
+ .live-photo-hero{height:auto;aspect-ratio:5/6;min-height:0;max-height:none}
+ .live-photo-hero .live-photo-copy{inset:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;width:100%;height:auto;padding:18px 18px 0;text-align:left}
+ .live-photo-hero #live-title{max-width:none;margin:0;font-size:clamp(28px,7.8vw,44px)}
+ .live-photo-hero .live-hero-group{align-self:flex-start;margin-top:10px}
+}
+.live-photo-hero #live-title{max-width:none}
