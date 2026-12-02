@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Administração da Live · Búfalo Growler</title>
   <link rel="stylesheet" href="admin.css?v=20261201-coupon-layout">
-  <script src="admin.js?v=20261118-edicao" defer></script>
+  <script src="admin.js?v=20261202-stock" defer></script>
   <script src="puzzle-admin.js?v=20261118-mochila" defer></script>
 <link rel="stylesheet" href="auction-admin.css?v=20261013-manada-offer"><script defer src="auction-admin.js?v=20261013-manada-offer"></script><script defer src="moment-admin.js?v=20261112-auto-photos"></script></head>
 <body>
@@ -32,6 +32,19 @@
           <div class="live-coupon-settings"><div class="live-coupon-heading"><label for="daily-coupon">Cupom do dia</label><span>10% OFF</span></div><input id="daily-coupon" autocomplete="off" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" required placeholder="Ex.: LIVEBG2511" aria-describedby="daily-coupon-help"><p id="daily-coupon-help">Exibido no rodapé flutuante com botão para copiar enquanto a live estiver ativa. Desconto de 10%. A página de agradecimento não exibe o cupom.</p></div>
           <button class="btn orange" type="submit">Salvar edição, cupom e data</button>
           <p id="content-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">SALDO DE CUPONS</div>
+        <h2>Quantidade inicial de cupons</h2>
+        <form id="coupon-stock-form" class="content-form">
+          <label for="coupon-stock-total">Quantidade disponível</label>
+          <input id="coupon-stock-total" type="number" min="0" max="1000000" step="1" inputmode="numeric" required aria-describedby="coupon-stock-help">
+          <p id="coupon-stock-help">Salvar inicia uma nova contagem com esta quantidade. Cada visitante que tocar em copiar cupom, em qualquer local da live, reduz o saldo uma vez. Cliques repetidos no mesmo navegador não descontam novamente.</p>
+          <p id="coupon-stock-status" role="status"></p>
+          <button class="btn orange" type="submit">Iniciar / reiniciar contagem</button>
+          <p id="coupon-stock-feedback" role="status" aria-live="polite"></p>
         </form>
       </article>
 

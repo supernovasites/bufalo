@@ -127,3 +127,11 @@ Validação de preços: `node --test tests/live-stacked-prices.test.mjs tests/li
 ## Boas Festas 2026
 
 `/campanhas/boasfestas26/` usa cabeçalho e rodapé compartilhados. O vídeo fornecido da Duo Flow inicia automaticamente, mudo, em loop e sem controles ou botões no topo, com a composição desktop em duas colunas e vídeo primeiro no celular, seguindo a chopeira. O MP4 foi convertido para 720 × 1280 com faststart (aproximadamente 3,5 MB). O card abaixo permite selecionar sete cores oficiais; foto, nome, seleção acessível e links da loja acompanham o SKU. Preço consultado em 30/11/2026: R$ 265,00. Os arquivos estão sincronizados em dist/campanhas/boasfestas26/. Ao alterar o comando de build, inclua campanhas/ no pacote publicado. Validação: sete variações em VM, paridade de arquivos e limite de tamanho do vídeo; prévia visual local indisponível no navegador deste ambiente.
+
+## Saldo de cupons e audiência da live
+
+Em `/live/admin`, **Quantidade inicial de cupons** permite iniciar ou reiniciar um lote. Cada navegador que tocar em copiar cupom na barra, nos produtos ou nas recompensas dos desafios reduz o saldo uma vez por lote. A deduplicação usa o mesmo identificador aleatório das estatísticas, armazenado como hash no D1. O saldo é compartilhado entre visitantes, nunca fica negativo e só reinicia ao salvar esse formulário; alterar edição, data ou código não reinicia o lote. Antes da configuração, o saldo fica oculto. Trata-se da contagem de visitantes que tocaram em copiar, sem verificar resgate na loja.
+
+A barra mostra o saldo por 3 segundos a cada 10 segundos, preservando o botão de cópia e o cronômetro. O botão ManadaCash mostra por 5 segundos a cada 15 segundos os visitantes únicos de `/live/` no dia, provenientes das estatísticas existentes (dia UTC-3); continua abrindo o ManadaCash durante a alternância. A página consulta os totais a cada 5 segundos enquanto visível. As tabelas de saldo e visitantes que copiaram são criadas automaticamente no primeiro salvamento/clique. A seta de retorno tem 36 px e fica a 24 px do ManadaCash, com posições calculadas pela altura real da barra inferior.
+
+Validação: `node --test tests/live-activity.test.mjs tests/live-daily-coupon.test.mjs tests/live-manadacash.test.mjs tests/live-product-challenges.test.mjs`.

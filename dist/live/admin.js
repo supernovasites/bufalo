@@ -238,3 +238,20 @@ $('photo-form')?.addEventListener('submit', async event => {
 api('state').then(render).catch(error => {
   if (!error.message.includes('Entre')) message(error.message, true);
 });
+
+function renderCouponStock(stock) {
+  const input=$('coupon-stock-total');
+  if(input && document.activeElement!==input) input.value=stock.total ?? '';
+  text('coupon-stock-status',stock.total===null ? 'Contagem ainda não iniciada.' : stock.remaining.toLocaleString('pt-BR')+' cupons restantes · '+stock.copied.toLocaleString('pt-BR')+' visitantes copiaram.');
+}
+$('coupon-stock-form')?.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button=event.submitter;
+  if(button) button.disabled=true;
+  try {
+    renderCouponStock(await api('coupon-stock',{total:$('coupon-stock-total').valueAsNumber}));
+    text('coupon-stock-feedback','Nova contagem iniciada. O saldo será atualizado na live.');
+  } catch(error) { text('coupon-stock-feedback',error.message); }
+  finally { if(button) button.disabled=false; }
+});
+api('coupon-stock').then(renderCouponStock).catch(error=>text('coupon-stock-feedback',error.message));

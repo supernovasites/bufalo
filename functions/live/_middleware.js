@@ -1,4 +1,5 @@
 import {validCpf} from '../../lib/cpf.js';
+import {couponStock, ensureStock, claimCoupon, liveActivity} from '../../lib/live-activity.js';
 import {backpackOfferTable, editionTable, moment, momentTable} from '../../lib/live-content.js';
 import {manadacashEnabled, manadacashTable, content, gallery, validDate, photoResponse, savePhoto, readLimited, challengeIds, challengeTable, challengeDiscountTable} from '../../lib/live-content.js';
 import {handleAuction} from '../../lib/live-auction.js';
@@ -26,6 +27,7 @@ async function handle(context) {
     if(gallerySlot && ['GET','HEAD'].includes(request.method))return photoResponse(db,request,noCache,Number(gallerySlot));
     if(path==='/live/api/photo' && ['GET','HEAD'].includes(request.method)) return photoResponse(db,request,noCache);
     if (!['GET','POST'].includes(request.method)) return json({error:'Método não permitido.'},405);
+    if(path==='/live/api/activity' && request.method==='GET') return json(await liveActivity(db));
     if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) return json({error:'Origem não permitida.'},403);
     if(gallerySlot && request.method==='POST') {
       if(!await authenticated(request,db))return json({error:'Entre no painel para continuar.'},401);
@@ -41,6 +43,11 @@ async function handle(context) {
       let raw; try{raw=new TextDecoder().decode(await readLimited(request,2048));}catch{return json({error:'Pedido muito grande.'},413);}
       try { body = JSON.parse(raw); } catch { return json({error:'Pedido inválido.'},400); }
       if(!body||typeof body!=='object'||Array.isArray(body))return json({error:'Pedido inválido.'},400);
+    }
+    if(path==='/live/api/activity' && request.method==='POST') {
+      if(typeof body.visitor!=='string'||! /^[a-f0-9-]{36}$/.test(body.visitor)) return json({error:'Visitante inválido.'},400);
+      await claimCoupon(db,body.visitor);
+      return json(await liveActivity(db));
     }
     if(path==='/live/api/gallery/select' && request.method==='POST') {
       if(!await authenticated(request,db))return json({error:'Entre no painel para continuar.'},401);
@@ -81,6 +88,14 @@ async function handle(context) {
     }
     if (path === '/live/api/login' && request.method === 'POST') return json({error:'Acesse pelo Painel administrativo.'},401);
     if (!await authenticated(request,db)) return json({error:'Entre no painel para continuar.'},401);
+    if(path==='/live/api/coupon-stock') {
+      if(request.method==='POST') {
+        if(!Number.isSafeInteger(body.total)||body.total<0||body.total>1000000) return json({error:'Informe uma quantidade inteira de 0 a 1.000.000.'},400);
+        await ensureStock(db);
+        await db.prepare('INSERT INTO live_coupon_stock (id,total,generation) VALUES (1,?,?) ON CONFLICT(id) DO UPDATE SET total=excluded.total,generation=excluded.generation').bind(body.total,crypto.randomUUID()).run();
+      }
+      return json(await couponStock(db));
+    }
     if(path==='/live/api/challenges' && request.method==='POST') {
       const coupons = challengeIds.map(id => typeof body[id] === 'string' ? body[id].trim().toUpperCase() : '');
       if(coupons.some(coupon => !/^[A-Z0-9_-]{3,24}$/.test(coupon)))return json({error:'Informe os cupons com 3 a 24 letras, números, hífen ou sublinhado.'},400);
