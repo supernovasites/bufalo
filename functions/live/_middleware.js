@@ -8,25 +8,42 @@ const encoder = new TextEncoder();
 const noCache = {'Cache-Control':'no-store, max-age=0','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'};
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {status, headers:{...noCache,'Content-Type':'application/json; charset=utf-8',...headers}});
 
-function liveShareMetadata(html, pageUrl) {
+function liveShareMetadata(html, pageUrl, config) {
   const readAttr = (tag, name) => {
     const match = tag.matchAll(/\b([\w:-]+)=(?:"([^"]*)"|'([^']*)')/g);
     for (const item of match) if (item[1].toLowerCase() === name.toLowerCase()) return item[2] ?? item[3] ?? '';
     return '';
   };
   const hero = html.match(/<section\b(?=[^>]*\bclass=["'][^"']*\blive-photo-hero\b[^"']*["'])[^>]*>([\s\S]*?)<\/section>/i)?.[1];
+  const mobileBanner = hero?.match(/<source\b[^>]*>/gi)?.find(tag => /max-width/i.test(readAttr(tag, 'media')));
   const imageTag = hero?.match(/<img\b[^>]*>/i)?.[0];
-  const source = imageTag && readAttr(imageTag, 'src');
+  const source = (mobileBanner && readAttr(mobileBanner, 'srcset')) || (imageTag && readAttr(imageTag, 'src'));
   if (!source) return html;
   let imageUrl;
   try {
     imageUrl = new URL(source.replaceAll('&amp;', '&'), new URL('/live/', pageUrl)).href;
   } catch { return html; }
+  const imageElement = mobileBanner || imageTag;
   const extension = new URL(imageUrl).pathname.split('.').pop()?.toLowerCase();
   const mime = ({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',avif:'image/avif'})[extension];
-  const width = imageTag && readAttr(imageTag, 'width');
-  const height = imageTag && readAttr(imageTag, 'height');
+  const width = imageElement && readAttr(imageElement, 'width');
+  const height = imageElement && readAttr(imageElement, 'height');
   const alt = imageTag && readAttr(imageTag, 'alt');
+  const date = config?.live_date || '';
+  const edition = config?.edition ? String(config.edition) : '';
+  let weekday = '';
+  const dateMatch = /^(\d{2})\/(\d{2})$/.exec(date);
+  if (dateMatch) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone:'America/Belem',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(part => [part.type,part.value]));
+    let year = Number(parts.year);
+    const month = Number(dateMatch[2]), day = Number(dateMatch[1]);
+    if (Date.UTC(year,month-1,day) < Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day))) year++;
+    weekday = new Intl.DateTimeFormat('pt-BR', {weekday:'long',timeZone:'UTC'}).format(new Date(Date.UTC(year,month-1,day)));
+  }
+  const editionLabel = edition ? 'LiveShow BG #'+edition : 'LiveShow Búfalo Growler';
+  const dayLabel = [weekday,date].filter(Boolean).join(', ');
+  const shareTitle = editionLabel+' · Búfalo Growler';
+  const shareDescription = [dayLabel, 'às 15h', 'Ofertas, sorteios e a Manada reunida.'].filter(Boolean).join(' · ');
   const values = {
     'og:image': imageUrl,
     'og:image:secure_url': imageUrl,
@@ -34,8 +51,12 @@ function liveShareMetadata(html, pageUrl) {
     'og:image:width': width,
     'og:image:height': height,
     'og:image:alt': alt,
+    'og:title': shareTitle,
+    'og:description': shareDescription,
     'twitter:image': imageUrl,
-    'twitter:image:alt': alt
+    'twitter:image:alt': alt,
+    'twitter:title': shareTitle,
+    'twitter:description': shareDescription
   };
   const escape = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   return html.replace(/<meta\b[^>]*>/gi, tag => {
@@ -204,7 +225,7 @@ async function handle(context) {
   if (['/live','/live/index','/live/index.html'].includes(path) && result.status===200 && headers.get('Content-Type')?.includes('text/html')) {
     const config=await content(env.LIVE_DB);
     let html=await result.text();
-    html=liveShareMetadata(html,request.url);
+    html=liveShareMetadata(html,request.url,config);
     html=renderChallengeProductOffers(html,config.challenge_discounts);
     if(!await manadacashEnabled(env.LIVE_DB)) html=html.replace(/<section\b[^>]*\bid="cadastro-live"[^>]*>[\s\S]*?<\/section>/, '');
     html=html.replaceAll('__LIVE_EDITION__', String(config.edition));
