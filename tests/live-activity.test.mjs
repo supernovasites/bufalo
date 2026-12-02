@@ -48,7 +48,7 @@ test('coupon display follows 10s/3s while audience stays visible at the top',asy
  const classes=()=>{const values=new Set();return {add:v=>values.add(v),remove:v=>values.delete(v),contains:v=>values.has(v)};};
  const stock={classList:classes(),append(node){this.label=node;}},cash={classList:classes(),label:{textContent:''}};cash.classList.add('is-visible');
  const document={hidden:false,querySelector:selector=>selector==='.daily-live-coupon'?stock:selector==='.live-cash-floating'?cash:selector==='.live-view-count'?cash.label:null,createElement:()=>({hidden:false,setAttribute(){}}),addEventListener:(type,fn)=>events[type]=fn};
- const context={document,localStorage:{getItem:()=>visitor(1),setItem(){}},crypto,fetch:async(url,options)=>{requests.push(options);return {ok:true,json:async()=>({stock:{remaining:8},views:42})};},setInterval:(fn,ms)=>intervals.set(ms,fn),setTimeout:(fn,ms)=>timeouts.set(ms,fn),clearTimeout(){}};
+ const context={document,localStorage:{getItem:()=>visitor(1),setItem(){}},crypto,fetch:async(url,options)=>{requests.push(options);return {ok:true,json:async()=>({stock:{remaining:options.method==='POST'?7:8},views:42})};},setInterval:(fn,ms)=>intervals.set(ms,fn),setTimeout:(fn,ms)=>timeouts.set(ms,fn),clearTimeout(){}};
  vm.runInNewContext(readFileSync(new URL('../live/activity.js',import.meta.url),'utf8'),context);
  await new Promise(resolve=>setImmediate(resolve));
  assert.equal(stock.label.hidden,true);
@@ -56,8 +56,12 @@ test('coupon display follows 10s/3s while audience stays visible at the top',asy
  timeouts.get(3000)();assert.equal(stock.classList.contains('show-stock'),false);assert.equal(stock.label.hidden,true);
  assert.equal(intervals.has(15000),false);assert.equal(timeouts.has(5000),false);assert.equal(cash.label.textContent,'42 pessoas hoje');
  for(const selector of ['#copy-daily-live-coupon','.selection .with-coupon','.reward-coupon button']){
+  timeouts.get(3000)();
   events.click({type:'click',target:{closest:matched=>matched.includes(selector)?{disabled:false}:null}});
+  assert.equal(stock.label.hidden,false);assert.equal(stock.classList.contains('show-stock'),true);
   await new Promise(resolve=>setImmediate(resolve));
+  assert.match(stock.label.textContent,/7 cupons restantes/);
+  timeouts.get(3000)();assert.equal(stock.label.hidden,true);
  }
  assert.equal(requests.filter(r=>r.method==='POST').length,3);
  document.hidden=true;events.visibilitychange();intervals.get(10000)();assert.equal(stock.classList.contains('show-stock'),false);assert.equal(cash.label.textContent,'42 pessoas hoje');
