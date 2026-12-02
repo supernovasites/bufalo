@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const data=JSON.parse(readFileSync(new URL('../live/catalog-data.json',import.meta.url),'utf8'));
 const html=readFileSync(new URL('../live/index.html',import.meta.url),'utf8');
-const categoryMarkup=html.slice(html.indexOf('<section class="live-category-group"'),html.indexOf('<section class="ai-personalize"'));
+const categoryMarkup=html.slice(html.indexOf('<section class="live-category-group"'),html.indexOf('</main>'));
 const available=option=>option.stock==='in_stock' && option.imageAvailable!==false && Boolean(option.image);
 const required=['chopeiras','nagpro','pandhar','cutelaria','mochilas','cadeiras','garrafas','carabinho-kids','copos-bg','camisas-shorts','souvenir-e-jogos','alcas-e-bags','tampas-e-acessorios','adesivos'];
 test('all 14 requested source categories render with valid unique anchor IDs',()=>{

@@ -1,0 +1,147 @@
+{
+  "checkedAt": "2026-12-01",
+  "destinationPages": 124,
+  "checkedImages": 342,
+  "excluded": [
+    {
+      "product": "Nag PRO 6 Cooler 42L com Rodinhas",
+      "variation": "Donkey Brown",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Alça Silicone Para Garrafa Garça",
+      "variation": "Areia",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Tampa Esporte com Bico",
+      "variation": "Areia",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Tampa Padrão Copos: Surtí, Tulipa, Banni, Ravi e Bhadawari",
+      "variation": "Electric Lime",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Tampa Padrão Copos: Surtí, Tulipa, Banni, Ravi e Bhadawari",
+      "variation": "Gorse",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Tampa Padrão Copos: Surtí, Tulipa, Banni, Ravi e Bhadawari",
+      "variation": "Irish Coffee",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Tampa Padrão Copos: Surtí, Tulipa, Banni, Ravi e Bhadawari",
+      "variation": "Rhino",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Tampa Padrão Copos: Surtí, Tulipa, Banni, Ravi e Bhadawari",
+      "variation": "Tawny Port",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Tampa Original Garrafas",
+      "variation": "Persian Pink",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Tampa Original Garrafas",
+      "variation": "Lilac",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Tampa Original Garrafas",
+      "variation": "Java",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Tampa Copo Niliravi e Pand 760",
+      "variation": "Electric Lime",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Adesivos Camping",
+      "variation": "Pack Camping 5",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Garrafa Jafarabadi 1L",
+      "variation": "Olive Green/Olive Green",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Garrafa Jafarabadi 1L",
+      "variation": "Olive Green/Preto",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Garrafa Jafarabadi 1L",
+      "variation": "Persian Pink/Persian Pink",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Garrafa Harpuri 750ml",
+      "variation": "Olive Green/Preto",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Garrafa Buba 355ml",
+      "variation": "Persian Pink/Persian Pink",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Growler Palitano 1,350L",
+      "variation": "Preto",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Garrafa Garça 500ml",
+      "variation": "Ash",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Copo Guará 1L",
+      "variation": "Tawny Port",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Garrafa Murrah 540ml",
+      "variation": "Olive Green/Olive Green",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Garrafa Murrah 540ml",
+      "variation": "Olive Green/Preto",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Copo Ravi 483ml",
+      "variation": "Olive Green",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Copo Ravi 483ml",
+      "variation": "Spindle",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Copo Ravi 483ml",
+      "variation": "Barley White",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Caneca Bhadawari 710ml",
+      "variation": "Chetwode Blue",
+      "reason": "not_available_at_destination"
+    },
+    {
+      "product": "Copo Pand 750ml",
+      "variation": "Chetwode Blue",
+      "reason": "not_available_at_destination"
+    }
+  ]
+}

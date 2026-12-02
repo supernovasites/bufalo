@@ -18,7 +18,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/400513057/gpt_acaimagenta-5a84a767-rrjjqg0agt.jpg",
           "price": 240.0,
           "oldPrice": null,
-          "url": "https://loja.bufalogrowler.com.br/acai-bowl-500ml"
+          "url": "https://loja.bufalogrowler.com.br/acai-bowl-500ml",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "acai-bowl-500ml--426425",
@@ -27,7 +30,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/400513057/gpt_acaicreme-e6e33e07-32ugjstvnw.jpg",
           "price": 240.0,
           "oldPrice": null,
-          "url": "https://loja.bufalogrowler.com.br/acai-bowl-500ml"
+          "url": "https://loja.bufalogrowler.com.br/acai-bowl-500ml",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "acai-bowl-500ml--37093",
@@ -36,7 +42,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/400513057/gpt_acaipreto-95cf5f55-qrn2yt833b.jpg",
           "price": 240.0,
           "oldPrice": null,
-          "url": "https://loja.bufalogrowler.com.br/acai-bowl-500ml"
+          "url": "https://loja.bufalogrowler.com.br/acai-bowl-500ml",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         }
       ]
     },
@@ -57,7 +66,9 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404548346/2-3bf7631c-23102v6im1.png",
           "price": 149.0,
           "oldPrice": 190.0,
-          "url": "https://loja.bufalogrowler.com.br/copo-tulipa-confraria-600ml"
+          "url": "https://loja.bufalogrowler.com.br/copo-tulipa-confraria-600ml",
+          "stock": "in_stock",
+          "imageAvailable": true
         },
         {
           "key": "copo-tulipa-confraria-600ml--426121",
@@ -66,7 +77,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404548346/3-65612e14-nwkrav5rtc.png",
           "price": 149.0,
           "oldPrice": 190.0,
-          "url": "https://loja.bufalogrowler.com.br/copo-tulipa-confraria-600ml"
+          "url": "https://loja.bufalogrowler.com.br/copo-tulipa-confraria-600ml",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "copo-tulipa-confraria-600ml--37095",
@@ -75,7 +89,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404548346/4-9f8ab0dd-vh93pttwkb.png",
           "price": 149.0,
           "oldPrice": 190.0,
-          "url": "https://loja.bufalogrowler.com.br/copo-tulipa-confraria-600ml"
+          "url": "https://loja.bufalogrowler.com.br/copo-tulipa-confraria-600ml",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "copo-tulipa-confraria-600ml--426614",
@@ -84,7 +101,9 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404548346/-editar-tulipa-6f78af0b-64io327t6y.png",
           "price": 149.0,
           "oldPrice": 190.0,
-          "url": "https://loja.bufalogrowler.com.br/copo-tulipa-confraria-600ml"
+          "url": "https://loja.bufalogrowler.com.br/copo-tulipa-confraria-600ml",
+          "stock": "in_stock",
+          "imageAvailable": true
         }
       ]
     },
@@ -102,28 +121,40 @@
           "label": "Preta",
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404795468/on-tap-3-5-l-preta-1-da6f65e6-fpy9epl7a0.png",
           "price": 1450.0,
-          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-35l-chopeira-termica-portatil-preta"
+          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-35l-chopeira-termica-portatil-preta",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "bufalo-growler-on-tap-35l-chopeira-termica-portatil-chocolate--404825140",
           "label": "Chocolate",
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404825140/-editar-growlers-chopeiras-1-b3037da2-wi89465we0.png",
           "price": 1450.0,
-          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-35l-chopeira-termica-portatil-chocolate"
+          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-35l-chopeira-termica-portatil-chocolate",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "bufalo-growler-on-tap-35l-chopeira-termica-portatil-laranja--404796101",
           "label": "Laranja",
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404796101/on-tap-3-5-l-laranja-2d1a5b31-wxuvod2ch6.png",
           "price": 1450.0,
-          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-35l-chopeira-termica-portatil-laranja"
+          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-35l-chopeira-termica-portatil-laranja",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "bufalo-growler-on-tap-35l-chopeira-termica-portatil-creme--404795783",
           "label": "Creme",
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404795783/on-tap-3-5-l-creme-1-356a493e-zop0haqopy.png",
           "price": 1450.0,
-          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-35l-chopeira-termica-portatil-creme"
+          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-35l-chopeira-termica-portatil-creme",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         }
       ]
     },
@@ -141,35 +172,50 @@
           "label": "Verde",
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404940799/keg-1-9l-1-14329367-xf23awztbe.png",
           "price": 1245.0,
-          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-2l-chopeira-termica-portatil-verde"
+          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-2l-chopeira-termica-portatil-verde",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "bufalo-growler-on-tap-2l-chopeira-termica-portatil-chiclete--404940708",
           "label": "Rosa Chiclete",
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404940708/keg-1-9l-5-09071b12-lfohirho0g.png",
           "price": 1245.0,
-          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-2l-chopeira-termica-portatil-chiclete"
+          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-2l-chopeira-termica-portatil-chiclete",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "bufalo-growler-on-tap-2l-chopeira-termica-portatil-royal--404940666",
           "label": "Royal",
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404940666/keg-1-9l-2-ee8406d8-296jmduax3.png",
           "price": 1245.0,
-          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-2l-chopeira-termica-portatil-royal"
+          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-2l-chopeira-termica-portatil-royal",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "bufalo-growler-on-tap-2l-chopeira-termica-portatil-urucum--404940886",
           "label": "Urucum",
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404940886/keg-1-9l-4-77c44d9d-9htnduwnpm.png",
           "price": 1245.0,
-          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-2l-chopeira-termica-portatil-urucum"
+          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-2l-chopeira-termica-portatil-urucum",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "bufalo-growler-on-tap-2l-chopeira-termica-portatil-mostarda--404940845",
           "label": "Mostarda",
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404940845/-editar-growlers-chopeiras-f538eb70-05gz8xcno8.png",
           "price": 1245.0,
-          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-2l-chopeira-termica-portatil-mostarda"
+          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-2l-chopeira-termica-portatil-mostarda",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         }
       ]
     },
@@ -188,7 +234,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/397365368/mestre-cervejeiro-black-15bux68m3s.png",
           "price": 1830.0,
           "url": "https://loja.bufalogrowler.com.br/mestrebufaloontap7l",
-          "sku": "ChopDuo-preto"
+          "sku": "ChopDuo-preto",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "mestrebufaloontap7l--481146",
@@ -196,7 +245,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/397365368/mestre-cervejeiro-98020ad5-1qhb9dxt6e.png",
           "price": 1830.0,
           "url": "https://loja.bufalogrowler.com.br/mestrebufaloontap7l",
-          "sku": "ChopDuo-creme"
+          "sku": "ChopDuo-creme",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "mestrebufaloontap7l--2973054",
@@ -204,7 +256,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/397365368/mestre-cervejeiro-4d1947f4-yc96el1bo4.png",
           "price": 1830.0,
           "url": "https://loja.bufalogrowler.com.br/mestrebufaloontap7l",
-          "sku": "ChopDuo-laranjapt"
+          "sku": "ChopDuo-laranjapt",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "mestrebufaloontap7l--2973974",
@@ -212,7 +267,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/397365368/barril-3-5l-choco-1-2114c9d3-28y79x9enm.png",
           "price": 1830.0,
           "url": "https://loja.bufalogrowler.com.br/mestrebufaloontap7l",
-          "sku": "ChopDuo-chocopt"
+          "sku": "ChopDuo-chocopt",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         }
       ]
     },
@@ -231,7 +289,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/400891545/mini-mestre-preto_preto-dc75f691-1gntedz5o6.png",
           "price": 1730.0,
           "url": "https://loja.bufalogrowler.com.br/mestre-bufalo-growler-spritz",
-          "sku": "Kit-Spritz-preto"
+          "sku": "Kit-Spritz-preto",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "mestre-bufalo-growler-spritz--2974322",
@@ -239,7 +300,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/400891545/mini-mestre-preto_verde-26233a47-x9zb5umgyw.png",
           "price": 1730.0,
           "url": "https://loja.bufalogrowler.com.br/mestre-bufalo-growler-spritz",
-          "sku": "Kit-Spritz-ptoverde"
+          "sku": "Kit-Spritz-ptoverde",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "mestre-bufalo-growler-spritz--2973210",
@@ -247,7 +311,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/400891545/mini-mestre-preto_mostarda-72cb984a-igd3imh6fn.png",
           "price": 1730.0,
           "url": "https://loja.bufalogrowler.com.br/mestre-bufalo-growler-spritz",
-          "sku": "Kit-Spritz-ptoamostard"
+          "sku": "Kit-Spritz-ptoamostard",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "mestre-bufalo-growler-spritz--2973715",
@@ -255,7 +322,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/400891545/mini-mestre-preto_laranja-0e710a3b-oo3k76qn96.png",
           "price": 1730.0,
           "url": "https://loja.bufalogrowler.com.br/mestre-bufalo-growler-spritz",
-          "sku": "Kit-Spritz-ptourucum"
+          "sku": "Kit-Spritz-ptourucum",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "mestre-bufalo-growler-spritz--2974426",
@@ -263,7 +333,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/400891545/mini-mestre-preto_rosa-81997525-0dfe4mjlhk.png",
           "price": 1730.0,
           "url": "https://loja.bufalogrowler.com.br/mestre-bufalo-growler-spritz",
-          "sku": "Kit-Spritz-ptochicle"
+          "sku": "Kit-Spritz-ptochicle",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "mestre-bufalo-growler-spritz--2974413",
@@ -271,7 +344,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/400891545/mini-mestre-preto_royal-8d3594ba-38yxrkm7jr.png",
           "price": 1730.0,
           "url": "https://loja.bufalogrowler.com.br/mestre-bufalo-growler-spritz",
-          "sku": "Kit-Spritz-ptoroayl"
+          "sku": "Kit-Spritz-ptoroayl",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         }
       ]
     },
@@ -289,7 +365,10 @@
           "label": "Modelo único",
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/206378858/15-uyosni.jpg",
           "price": 45.0,
-          "url": "https://loja.bufalogrowler.com.br/ampola-de-co2"
+          "url": "https://loja.bufalogrowler.com.br/ampola-de-co2",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         }
       ]
     },
@@ -308,7 +387,10 @@
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404585328/-editar-growlers-chopeiras-1-385f7138-1hzvf124g5.png",
           "price": 168.0,
           "url": "https://loja.bufalogrowler.com.br/bag-tiracolo-para-chopeira",
-          "sku": "BAGTAP-PTO"
+          "sku": "BAGTAP-PTO",
+          "stock": "in_stock",
+          "imageSource": "store_verified",
+          "imageAvailable": true
         },
         {
           "key": "bag-tiracolo-para-chopeira--426782",
@@ -317,7 +399,9 @@
           "price": 168.0,
           "url": "https://loja.bufalogrowler.com.br/bag-tiracolo-para-chopeira",
           "sku": "BAGTAP-CRE",
-          "illustrative": true
+          "illustrative": true,
+          "stock": "in_stock",
+          "imageAvailable": true
         }
       ]
     }
