@@ -137,6 +137,28 @@ test('discounts persist with coupons, render separately and preserve legacy save
   assert.equal(db.sql.prepare('SELECT tote FROM live_challenge_discounts').get().tote,25);
   db.sql.close();
 });
+
+test('saving challenge settings updates every linked card price and button on the next page load',async()=>{
+  const db=database(),cookie=await login(db);
+  const coupons=Object.fromEntries(ids.map(id=>[id,'ADMIN_'+id.toUpperCase()]));
+  for(const discounts of [{tote:11,nag:22,outdoor:33,mestre:44,mochila:55},{tote:47,nag:38,outdoor:29,mestre:16,mochila:12}]){
+    const saved=await call(db,'/live/api/challenges',{...coupons,mochila:'ADMIN_MOCHILA',discounts},cookie);
+    assert.equal(saved.status,200);
+    const html=await (await call(db,'/live/')).text();
+    const found=new Set();
+    for(const match of html.matchAll(/<article\b[^>]*\bdata-offer-challenge="(\w+)"[^>]*>[\s\S]*?<\/article>/g)){
+      const card=match[0],id=match[1],discount=discounts[id];
+      const base=Number(card.match(/data-base-price="([^"]+)"/)[1]);
+      found.add(id);
+      assert.ok(card.includes(`data-discount="${discount}"`),id);
+      assert.ok(card.includes(`Desbloquear ${discount}% no desafio`),id);
+      assert.ok(card.includes(`<p class="price">${(Math.round(base*(100-discount))/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</p>`),id);
+      assert.ok(!card.includes('ADMIN_'), 'Coupon must stay in puzzle reward, not on card');
+    }
+    assert.deepEqual([...found].sort(),[...ids,'mochila'].sort());
+  }
+  db.sql.close();
+});
 test('invalid or incomplete discounts cannot overwrite saved coupons or percentages',async()=>{
   const db=database(),cookie=await login(db);
   const coupons=Object.fromEntries(ids.map(id=>[id,'OLD25']));

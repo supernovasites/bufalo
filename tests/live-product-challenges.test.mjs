@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {modelCard} from '../scripts/grouped-live-products.mjs';
+import {renderChallengeProductOffers} from '../lib/live-product-offers.js';
 
 test('product families show their challenge price and route without revealing a coupon',()=>{
   for(const [name,discount,id] of [
@@ -11,14 +12,31 @@ test('product families show their challenge price and route without revealing a 
     ['Nag PRO 4 Cooler 18,9L',35,'nag'],
     ['Super Nag PRO 8 Cooler 71,5L com Rodinhas',35,'nag'],
     ['Wine Tote 14L Soft Cooler',30,'tote'],
-    ['Pandhar 20L Soft Cooler Petróleo',30,'tote']
+    ['Pandhar 20L Soft Cooler Petróleo',30,'tote'],
+    ['Combo Cutelaria Cimo Ax Machado + Facão Colosso + Faca',41,'outdoor'],
+    ['Machado Ax Carbono 90Mm CB Madeira',41,'outdoor'],
+    ['Mochila Marajó Dry 25L',17,'mochila']
   ]){
-    const html=modelCard({name,url:'https://example.com/product',cards:[{key:'one',price:100,image:'https://example.com/photo.png',label:'Preto'}]});
+    const template=modelCard({name,url:'https://example.com/product',cards:[{key:'one',price:100,image:'https://example.com/photo.png',label:'Preto'}]});
+    assert.ok(template.includes(`data-offer-challenge="${id}"`));
+    const html=renderChallengeProductOffers(template,{[id]:discount});
     assert.ok(html.includes(`data-discount="${discount}"`),name);
     assert.ok(html.includes((100-discount).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})),name);
     assert.ok(html.includes(`data-product-challenge="${id}"`),name);
     assert.ok(!html.includes('__LIVE_COUPON__'),name);
   }
+});
+
+test('all challenge card values are replaced by admin configuration, including boundaries and legacy defaults',()=>{
+  const template=modelCard({name:'Wine Tote 14L Soft Cooler',url:'https://example.com/product',cards:[{key:'one',price:950,image:'https://example.com/photo.png',label:'Preto'}]});
+  for(const discount of [1,19,47,100]){
+    const html=renderChallengeProductOffers(template,{tote:discount});
+    assert.ok(html.includes(`data-discount="${discount}"`));
+    assert.ok(html.includes(`Desbloquear ${discount}% no desafio`));
+    assert.ok(html.includes(`Preço com ${discount}% de desconto ao concluir o desafio.`));
+    assert.ok(html.includes((Math.round(950*(100-discount))/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})));
+  }
+  assert.ok(renderChallengeProductOffers(template,{}).includes('data-discount="20"'));
 });
 
 test('accessories keep the normal live coupon instead of receiving a challenge offer',()=>{
