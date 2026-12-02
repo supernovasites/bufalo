@@ -43,10 +43,10 @@ test('daily audience uses distinct real live visitors and the UTC-3 day boundary
 });
 
 import vm from 'node:vm';
-test('floating displays follow 10s/3s and 15s/5s cycles and clicks anywhere share one endpoint',async()=>{
+test('coupon display follows 10s/3s while audience stays visible at the top',async()=>{
  const intervals=new Map(),timeouts=new Map(),events={},requests=[];
  const classes=()=>{const values=new Set();return {add:v=>values.add(v),remove:v=>values.delete(v),contains:v=>values.has(v)};};
- const stock={classList:classes(),append(node){this.label=node;}},cash={classList:classes(),append(node){this.label=node;},querySelector(){return this.label;}};cash.classList.add('is-visible');
+ const stock={classList:classes(),append(node){this.label=node;}},cash={classList:classes(),label:{textContent:''}};cash.classList.add('is-visible');
  const document={hidden:false,querySelector:selector=>selector==='.daily-live-coupon'?stock:selector==='.live-cash-floating'?cash:selector==='.live-view-count'?cash.label:null,createElement:()=>({hidden:false,setAttribute(){}}),addEventListener:(type,fn)=>events[type]=fn};
  const context={document,localStorage:{getItem:()=>visitor(1),setItem(){}},crypto,fetch:async(url,options)=>{requests.push(options);return {ok:true,json:async()=>({stock:{remaining:8},views:42})};},setInterval:(fn,ms)=>intervals.set(ms,fn),setTimeout:(fn,ms)=>timeouts.set(ms,fn),clearTimeout(){}};
  vm.runInNewContext(readFileSync(new URL('../live/activity.js',import.meta.url),'utf8'),context);
@@ -54,12 +54,13 @@ test('floating displays follow 10s/3s and 15s/5s cycles and clicks anywhere shar
  assert.equal(stock.label.hidden,true);
  intervals.get(10000)();assert.equal(stock.classList.contains('show-stock'),true);assert.match(stock.label.textContent,/8 cupons restantes/);
  timeouts.get(3000)();assert.equal(stock.classList.contains('show-stock'),false);assert.equal(stock.label.hidden,true);
- intervals.get(15000)();assert.equal(cash.classList.contains('show-views'),true);assert.match(cash.label.textContent,/42 pessoas hoje/);
- timeouts.get(5000)();assert.equal(cash.classList.contains('show-views'),false);
+ assert.equal(intervals.has(15000),false);assert.equal(timeouts.has(5000),false);assert.equal(cash.label.textContent,'42 pessoas hoje');
  for(const selector of ['#copy-daily-live-coupon','.selection .with-coupon','.reward-coupon button']){
   events.click({type:'click',target:{closest:matched=>matched.includes(selector)?{disabled:false}:null}});
   await new Promise(resolve=>setImmediate(resolve));
  }
  assert.equal(requests.filter(r=>r.method==='POST').length,3);
- document.hidden=true;events.visibilitychange();intervals.get(10000)();intervals.get(15000)();assert.equal(stock.classList.contains('show-stock'),false);assert.equal(cash.classList.contains('show-views'),false);
+ document.hidden=true;events.visibilitychange();intervals.get(10000)();assert.equal(stock.classList.contains('show-stock'),false);assert.equal(cash.label.textContent,'42 pessoas hoje');
+ const html=readFileSync(new URL('../live/index.html',import.meta.url),'utf8');assert.match(html,/<p class="live-menu-label">Ache Fácil <span class="live-view-count"/);
+ const launcher=readFileSync(new URL('../live/manadacash-floating.js',import.meta.url),'utf8');assert.match(launcher,/button.className='live-cash-floating is-visible'/);assert.doesNotMatch(launcher,/scrollY>400/);
 });

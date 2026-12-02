@@ -39,28 +39,17 @@
   }
   document.addEventListener('click',record,true);
   document.addEventListener('keydown',record,true);
-  let couponTimer, viewsTimer;
+  let couponTimer;
   function clearDisplays() {
-    clearTimeout(couponTimer);clearTimeout(viewsTimer);
+    clearTimeout(couponTimer);
     stockHost?.classList.remove('show-stock'); stockLabel.hidden=true;
-    document.querySelector('.live-cash-floating')?.classList.remove('show-views');
   }
-  // Intervals measure the time between display starts: 10s/3s and 15s/5s.
+  // Show coupon balance for 3 seconds every 10 seconds.
   setInterval(()=>{
     if(document.hidden || !Number.isInteger(latest?.stock?.remaining)) return;
     stockLabel.hidden=false; stockHost?.classList.add('show-stock');
     couponTimer=setTimeout(()=>{stockHost?.classList.remove('show-stock');stockLabel.hidden=true;},3000);
   },10000);
-  setInterval(()=>{
-    if(document.hidden || !latest || latest.views<1) return;
-    const cash=document.querySelector('.live-cash-floating');
-    if(!cash?.classList.contains('is-visible')) return;
-    let label=cash.querySelector('.live-view-count');
-    if(!label) { label=document.createElement('span');label.className='live-view-count';label.setAttribute('aria-hidden','true');cash.append(label); }
-    label.textContent=latest.views.toLocaleString('pt-BR')+' pessoas hoje';
-    cash.classList.add('show-views');
-    viewsTimer=setTimeout(()=>cash.classList.remove('show-views'),5000);
-  },15000);
   setInterval(()=>{if(!document.hidden) { const claim=pending;pending=false;refresh(claim); }},5000);
   document.addEventListener('visibilitychange',()=>{clearDisplays();if(!document.hidden)refresh();});
   const bar=document.querySelector('.purchase-bar');
