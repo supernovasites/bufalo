@@ -22,14 +22,17 @@
       value.textContent = discount + '% de desconto';
       note.append(value, document.createTextNode(' ao concluir.'));
     }
-    if (places[id]) {
-      const scene = document.createElement('span');
+    const reward = panel.querySelector('.challenge-reward');
+    const board = panel.querySelector('.puzzle-board');
+    board?.setAttribute('aria-label', 'Quebra-cabeça do ' + tab.textContent.trim());
+    if (places[id] && reward) {
+      const scene = document.createElement('p');
       scene.className = 'challenge-scenery';
       scene.append(document.createTextNode('Cenário inspirado em '));
       const name = document.createElement('strong');
       name.textContent = places[id];
       scene.append(name, document.createTextNode('.'));
-      note.append(scene);
+      reward.prepend(scene);
     }
     if (note.childNodes.length) controls.before(note);
   }
