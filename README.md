@@ -141,7 +141,7 @@ A Mesa DJ inclui Jean Roch · Can You Feel It, California · The OC (abertura co
 
 ## Mundo Carabinho
 
-`/mundocarabinho` e `/mundocarabinho/` servem `produtos/mundocarabinho/index.html`. A página Carabinho Kids usa o cabeçalho e rodapé compartilhados, a ilustração fornecida em toda a largura do topo e como tema. Os sete produtos da categoria oficial estão organizados em seis cards, agrupando os dois bonés por cor. Fotos, preços, SKUs, disponibilidade e cores foram consultados em 03/12/2026 e registrados em `products.json`; são uma fotografia da consulta, sem sincronização automática. O preço e o estoque finais são os da loja. As miniaturas atualizam foto, cor, preço e link com SKU; filtros agrupam os modelos. Não é aplicado o cupom da campanha Boas Festas.
+`/mundocarabinho` e `/mundocarabinho/` servem `produtos/mundocarabinho/index.html`. A página Carabinho Kids usa o cabeçalho e rodapé compartilhados, a ilustração fornecida em toda a largura do topo e como tema. Os sete produtos da categoria oficial estão organizados em seis cards, agrupando os dois bonés por cor. Fotos, preços, SKUs, disponibilidade e cores foram consultados em 03/12/2026 e registrados em `products.json`; são uma fotografia da consulta, sem sincronização automática. O preço e o estoque finais são os da loja. Apenas cores disponíveis são exibidas. As miniaturas atualizam foto, cor, preço e link com SKU; filtros agrupam os modelos. Não é aplicado o cupom da campanha Boas Festas.
 
 Ao editar, sincronize `produtos/mundocarabinho/` com `dist/produtos/mundocarabinho/`, assim como `_redirects` e `sitemap.xml`. Referências de direção visual: OOLY (https://www.ooly.com/) e Meri Meri (https://merimeri.com/pages/toys), com identidade e materiais próprios da Carabinho Kids.
 
