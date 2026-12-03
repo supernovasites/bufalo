@@ -11,3 +11,5 @@
 
 /* Preço cheio e preço condicionado ao cupom, como em Boas Festas. */
 .price-stack{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.price-full{font-size:14px;color:#66776d;font-weight:400}.price-condition{font-size:12px;line-height:1.4;color:#52655b}.price-condition strong{font-weight:700}.kids-card .purchase{align-items:stretch;flex-direction:column;gap:14px}.kids-card .purchase .buy-link{width:100%}
+
+.joy-strip .joy-divider{display:none}@media(max-width:680px){.joy-strip .joy-divider{display:block;flex:0 0 auto;color:#a25361;font:400 24px/1 Arial,Helvetica,sans-serif}}
