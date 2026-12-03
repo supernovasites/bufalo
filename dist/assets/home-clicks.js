@@ -6,7 +6,7 @@
   window.bgHomeClicks = true;
   const page = location.pathname.replace(/index\.html$/, '').replace(/\/$/,'') || '/';
   const normalizedPath = page === '/' || /\.html$/.test(page) ? page : page + '/';
-  const pagePath = ({'/black26/':'/campanhas/black26/','/chopeira/':'/produtos/chopeira/'})[normalizedPath] || normalizedPath;
+  const pagePath = ({'/mundocarabinho/':'/produtos/mundocarabinho/','/black26/':'/campanhas/black26/','/chopeira/':'/produtos/chopeira/'})[normalizedPath] || normalizedPath;
   const endpoint = '/api/home-analytics';
   const device = innerWidth < 768 ? 'mobile' : innerWidth < 1100 ? 'tablet' : 'desktop';
   const slug = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60) || 'item';
@@ -82,7 +82,7 @@
 
   let layoutSignature = '';
   function reportScrollSections(distance) {
-    if (!['/','/produtos/chopeira/','/campanhas/black26/','/live/'].includes(pagePath) || typeof document.querySelectorAll !== 'function') return;
+    if (!['/','/produtos/chopeira/','/campanhas/black26/','/live/','/produtos/mundocarabinho/'].includes(pagePath) || typeof document.querySelectorAll !== 'function') return;
     const landmarks = [...document.querySelectorAll('main section,body > section,footer,[data-bg-footer]')].filter(el=>el.getBoundingClientRect().height>0);
     const mapping = [25,50,75,100].map(percent=>{
       const y = Math.min(distance + innerHeight - 1, distance * percent / 100 + innerHeight - 1);

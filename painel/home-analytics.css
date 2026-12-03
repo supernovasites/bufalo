@@ -58,3 +58,5 @@
 .home-metrics .faq-click-total strong{color:#142e32;font-size:24px;font-variant-numeric:tabular-nums}
 .home-metrics #faq-click-topics .metric-bar-row{grid-template-columns:minmax(0,1fr) auto}
 @media(max-width:740px){.home-metrics .faq-clicks-panel{padding:14px}}
+
+.home-metrics .page-ranking-button{border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.home-metrics .page-ranking-button:hover,.home-metrics .page-ranking-button[aria-pressed="true"]{font-weight:700}.home-metrics .page-ranking-button:focus-visible{outline:2px solid currentColor;outline-offset:3px}

@@ -51,10 +51,10 @@ assert.deepEqual(black.scroll.find(x=>x.percent===50).sections,['Ofertas Black B
 assert.equal((await homepageStats(db,7,'all','/')).views,1);
 assert.equal((await homepageStats(db,7,'all','/produtos/chopeira/')).views,1);
 const tracker=fs.readFileSync('assets/home-clicks.js','utf8');
-for(const path of ['/','/live/','/produtos/chopeira/','/campanhas/black26/','/black26/','/chopeira/','/catalogo/']){
+for(const path of ['/','/live/','/produtos/chopeira/','/campanhas/black26/','/black26/','/chopeira/','/catalogo/','/mundocarabinho/','/produtos/mundocarabinho/']){
  const events=[],listeners={},window={scrollY:0,addEventListener:(n,f)=>listeners[n]=f};
  vm.runInNewContext(tracker,{window,document:{documentElement:{scrollHeight:5000},body:{scrollHeight:5000},readyState:'complete',addEventListener(){}},location:{hostname:'bufalogrowler.com.br',pathname:path},innerWidth:400,innerHeight:1000,navigator:{sendBeacon:(u,b)=>{events.push(b.data);return true}},Blob:class{constructor(p){this.data=JSON.parse(p[0])}},localStorage:{getItem:()=>visitor,setItem(){}},requestAnimationFrame:f=>f(),URL});
- assert.equal(events[0].page,({'/black26/':'/campanhas/black26/','/chopeira/':'/produtos/chopeira/'})[path]||path);window.scrollY=3000;listeners.scroll();assert.equal(events[1].key,'scroll-75');assert.equal(events.length,2);
+ assert.equal(events[0].page,({'/mundocarabinho/':'/produtos/mundocarabinho/','/black26/':'/campanhas/black26/','/chopeira/':'/produtos/chopeira/'})[path]||path);window.scrollY=3000;listeners.scroll();assert.equal(events[1].key,'scroll-75');assert.equal(events.length,2);
 }
 for(const path of ['campanhas/black26/index.html','produtos/chopeira/index.html'])assert.ok(fs.readFileSync(path,'utf8').includes('/assets/home-clicks.js'));
 const report=fs.readFileSync('painel/index.html','utf8');
@@ -102,3 +102,22 @@ for (const page of ['/', '/produtos/chopeira/', '/campanhas/black26/', '/live/',
 assert.equal(belemDay(Date.parse('2026-11-07T02:59:59Z')),'2026-11-06');
 assert.equal(belemDay(Date.parse('2026-11-07T03:00:00Z')),'2026-11-07');
 console.log('PASS: daily unique access across all measured pages and Belém midnight boundary.');
+
+for(const page of ['/mundocarabinho','/mundocarabinho/','/produtos/mundocarabinho/'])assert.equal((await post({page,kind:'view'})).status,204);
+assert.equal((await post({page:'/mundocarabinho/',kind:'click',key:'collection',label:'Explorar coleção'})).status,204);
+assert.equal((await post({page:'/mundocarabinho/',kind:'product',key:'baby',label:'Garrafa Baby',target:'loja.bufalogrowler.com.br/baby'})).status,204);
+assert.equal((await post({page:'/mundocarabinho/',kind:'scroll',key:'scroll-50'})).status,204);
+assert.equal((await post({page:'/mundocarabinho/',kind:'scroll-section',key:'scroll-50',label:'Coleção Carabinho'})).status,204);
+const kids=await homepageStats(db,7,'mobile','/produtos/mundocarabinho/');assert.equal(kids.views,1);assert.equal(kids.clicks,1);assert.equal(kids.topProduct.label,'Garrafa Baby');assert.equal(kids.scroll.find(s=>s.percent===50).visits,1);assert.deepEqual(kids.scroll.find(s=>s.percent===50).sections,['Coleção Carabinho']);
+console.log('PASS: Mundo Carabinho aliases, unique views, clicks, products and scroll statistics.');
+const panelSource=fs.readFileSync('painel/home-analytics.js','utf8');
+const options=[...report.matchAll(/<option value="([^"]+)"[^>]*>([^<]+)<\/option>/g)].map(m=>({value:m[1],textContent:m[2]}));
+const select={options,value:'/',append(option){this.options.push(option)},dispatchEvent(){this.changed=true}};
+const nameSource=panelSource.slice(panelSource.indexOf('const pageName ='),panelSource.indexOf('let loaded ='));
+const names=vm.runInNewContext(nameSource+'pageName',{ $:()=>select });
+assert.equal(names('/produtos/mundocarabinho/'),'Mundo Carabinho');assert.equal(names('/campanhas/boasfestas26/'),'Boas Festas 26');assert.equal(names('/blog/artigo/'),'Artigo do blog');assert(!names('/pagina-nova/').includes('/'));
+const rows=[];const make=(tag,cls,text)=>({tag,textContent:text,setAttribute(){},append(...children){this.children=children}});
+const loop=panelSource.slice(panelSource.indexOf('pages.forEach((item,index)=>{'),panelSource.indexOf("$('click-total').textContent"));
+vm.runInNewContext(loop,{pages:[{page:'/produtos/mundocarabinho/',views:2,clicks:1}],pageList:{append:row=>rows.push(row)},make,pageName:names,number:String,data:{page:'/'},$:()=>select,Event:class{}});
+rows[0].children[0].onclick();assert.equal(select.value,'/produtos/mundocarabinho/');assert(select.changed);
+console.log('PASS: human page names and clickable page ranking selecting the report filter.');

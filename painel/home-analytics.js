@@ -24,7 +24,11 @@
     $('click-end-label').hidden = !custom;
   }
   dateControls();
-  const pageName = page => ({'/':'Homepage','/produtos/chopeira/':'Chopeira','/campanhas/black26/':'Black26','/live/':'Live'})[page] || page;
+  const pageName = page => {
+    const option = [...$('click-page').options].find(option=>option.value===page);
+    if(option)return option.textContent;
+    return ({'/mundocarabinho/':'Mundo Carabinho','/blog/artigo/':'Artigo do blog','/live/encerrada/':'Live encerrada','/manadaone/encerrada/':'Manada One encerrada'})[page] || page.split('/').filter(Boolean).at(-1)?.replace(/\.html$/,'').replace(/[-_]/g,' ').replace(/^./,letter=>letter.toUpperCase()) || 'Homepage';
+  };
   let loaded = false, currentData = null, currentRequest = 0;
   function make(tag,cls,text) {
     const el = document.createElement(tag);
@@ -147,7 +151,10 @@
     if (!pages.length) pageList.append(make('p','','Nenhum acesso registrado neste período.'));
     pages.forEach((item,index)=>{
       const row = make('div','metric-bar-row');
-      row.append(make('span','',(index+1) + '. ' + pageName(item.page)),make('strong','',number(item.views) + ' acessos · ' + number(item.clicks) + ' cliques'));
+      const button=make('button','page-ranking-button',(index+1) + '. ' + pageName(item.page));
+      button.type='button';button.setAttribute('aria-pressed',String(data.page===item.page));
+      button.onclick=()=>{const select=$('click-page');if(![...select.options].some(option=>option.value===item.page)){const option=make('option','',pageName(item.page));option.value=item.page;select.append(option);}select.value=item.page;select.dispatchEvent(new Event('change'));};
+      row.append(button,make('strong','',number(item.views) + ' acessos · ' + number(item.clicks) + ' cliques'));
       pageList.append(row);
     });
     $('click-total').textContent = number(data.clicks);
