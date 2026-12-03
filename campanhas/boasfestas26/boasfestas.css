@@ -221,3 +221,12 @@ html[data-page-type="boasfestas"] #bg-site-announcement{font-family:Arial,Helvet
 #boasfestas-coupon-bar [data-coupon-feedback]:empty{display:none}
 .boasfestas-page{padding-bottom:75px}#gift-inspiration-toast{bottom:80px}
 @media(max-width:600px){#boasfestas-coupon-bar{gap:7px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));font-size:10px}#boasfestas-coupon-bar>div{gap:3px}#boasfestas-coupon-bar [data-bar-copy]{padding:8px 6px;font-size:10px}#boasfestas-coupon-bar .coupon-bar-visits{padding:0}#boasfestas-coupon-bar .coupon-bar-visits span{font-size:9px}#boasfestas-coupon-bar .coupon-bar-visits strong,#boasfestas-coupon-bar .coupon-bar-clock strong{font-size:11px}#gift-inspiration-toast{bottom:70px}.boasfestas-page{padding-bottom:65px}}
+
+/* Cupom compacto por card; sem barra fixa ou sugestão flutuante. */
+.boasfestas-page .card-coupon-copy{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;width:auto;min-height:0;margin:0 0 9px;padding:0;border:0;background:transparent;color:#665133;text-align:left;font-size:11px;line-height:1.3;cursor:pointer}
+.boasfestas-page .card-coupon-copy span{font-size:11px;font-weight:500;text-decoration:underline}
+.boasfestas-page .card-coupon-copy strong{font-size:11px;font-weight:700;letter-spacing:.035em}
+.boasfestas-page .card-coupon-copy:hover{background:transparent;color:#142820}
+.boasfestas-page .product-grid .buy-link{margin-top:0}
+.boasfestas-page{padding-bottom:0!important}
+#boasfestas-coupon-bar,#gift-inspiration-toast{display:none!important}
