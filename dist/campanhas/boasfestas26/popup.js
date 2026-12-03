@@ -13,6 +13,7 @@
   };
 
   const copyText = async value => {
+    if(window.boasfestasCoupon)return window.boasfestasCoupon.copy();
     if (navigator.clipboard?.writeText && window.isSecureContext) {
       await navigator.clipboard.writeText(value);
       return;

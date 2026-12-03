@@ -17,6 +17,7 @@
   const couponStatus = card.querySelector('.card-coupon-status');
   const couponCode = 'BOASFESTAS10';
   const copyCoupon = async () => {
+    if(window.boasfestasCoupon)return window.boasfestasCoupon.copy();
     if (navigator.clipboard?.writeText && window.isSecureContext) {
       await navigator.clipboard.writeText(couponCode);
       return;
@@ -45,7 +46,7 @@
     } catch {
       purchasePending = false;
       couponButton.textContent = 'Tentar copiar novamente';
-      if (couponStatus) couponStatus.textContent = 'Não foi possível copiar. Cupom: BOASFESTAS10. Toque para tentar novamente.';
+      if (couponStatus) couponStatus.textContent = 'Não foi possível copiar ou os cupons acabaram. Confira o saldo na barra inferior.';
     }
   });
 

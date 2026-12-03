@@ -1,3 +1,4 @@
+import {couponState,updateCoupons} from '../_lib/boasfestas-coupons.js';
 import {adminNps} from '../_lib/chopeira-nps.js';
 import { surveyResults, saveAttendance } from '../_lib/chopeira-survey.js';
 import { nagproReport } from '../_lib/nagpro-performance.js';
@@ -44,6 +45,13 @@ async function handler(context) {
       const token = tokenFrom(request);
       const active = !!token && !!await db.prepare('SELECT token FROM live_sessions WHERE token = ? AND expires > ?').bind(await sha(token),Date.now()).first();
       return json({authenticated:active});
+    }
+    if(path==='/painel/api/boasfestas-coupons'){
+      const token=tokenFrom(request);if(!token||!await db.prepare('SELECT token FROM live_sessions WHERE token=? AND expires>?').bind(await sha(token),Date.now()).first())return json({error:'Entre no painel para gerenciar os cupons.'},401);
+      if(request.method==='GET')return json(await couponState(db));
+      if(request.method!=='POST')return json({error:'Método não permitido.'},405);
+      if(request.headers.get('Origin')!==url.origin)return json({error:'Origem não permitida.'},403);
+      const result=await updateCoupons(db,await body(request));return json(result,result.status||200);
     }
     if (path === '/painel/api/chopeira-surveys') {
       if (!['GET','POST'].includes(request.method)) return json({error:'Método não permitido.'},405);
