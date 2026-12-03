@@ -154,7 +154,7 @@
       const button=make('button','page-ranking-button',(index+1) + '. ' + pageName(item.page));
       button.type='button';button.setAttribute('aria-pressed',String(data.page===item.page));
       button.onclick=()=>{const select=$('click-page');if(![...select.options].some(option=>option.value===item.page)){const option=make('option','',pageName(item.page));option.value=item.page;select.append(option);}select.value=item.page;select.dispatchEvent(new Event('change'));};
-      row.append(button,make('strong','',number(item.views) + ' acessos · ' + number(item.clicks) + ' cliques'));
+      row.append(button,make('strong','',number(item.views) + ' acessos'));
       pageList.append(row);
     });
     $('click-total').textContent = number(data.clicks);
