@@ -1,0 +1,1372 @@
+[
+  {
+    "id": "312196614",
+    "name": "Garrafa Buba 355ml",
+    "url": "https://loja.bufalogrowler.com.br/garrafa-buba-355ml-",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/312196614/3-a7ig3sbmvb.png",
+    "categories": [
+      "garrafas"
+    ],
+    "sku": "Buba",
+    "variants": [
+      {
+        "id": "312203417",
+        "sku": "Buba-nuvem",
+        "option": "Melanie/Melanie",
+        "color": "Melanie/Melanie",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/312196614/buba-nuvem-h0qevwwndt.png",
+        "price_cents": 19000,
+        "online_available": true,
+        "swatch_colors": [
+          "#E4C2D5"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "338968778",
+        "sku": "Buba-pistache",
+        "option": "Olive Green/Olive Green",
+        "color": "Olive Green/Olive Green",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/312196614/buba-pistache-cubm6gat29.png",
+        "price_cents": 19000,
+        "online_available": true,
+        "swatch_colors": [
+          "#B5B35C"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "312203552",
+        "sku": "Buba-magent",
+        "option": "Tawny Port/Tawny Port",
+        "color": "Tawny Port/Tawny Port",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/312196614/buba-magenta-e5vet0a6xv.png",
+        "price_cents": 19000,
+        "online_available": true,
+        "swatch_colors": [
+          "#692545"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "312199716",
+        "sku": "Buba-citrus",
+        "option": "Electric Lime/Electric Lime",
+        "color": "Electric Lime/Electric Lime",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/312196614/buba-citrus-pc2sromwt6.png",
+        "price_cents": 19000,
+        "online_available": true,
+        "swatch_colors": [
+          "#CCFF00"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "312200168",
+        "sku": "Buba-laranja",
+        "option": "Coral/Coral",
+        "color": "Coral/Coral",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/312196614/bc7c31f77acf47d1841df6eb07d037cf-n7l4gc23mf.png",
+        "price_cents": 19000,
+        "online_available": true,
+        "swatch_colors": [
+          "#FF7F50"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "312200372",
+        "sku": "Buba-laranjapt",
+        "option": "Coral/Preto",
+        "color": "Coral/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/312196614/435060452db248ac98cc3c5d69586a2f-nksqwzxmhj.png",
+        "price_cents": 19000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000",
+          "#FF7F50"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "312199946",
+        "sku": "Buba-citruspt",
+        "option": "Electric Lime/Preto",
+        "color": "Electric Lime/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/312196614/buba-citruspt-fbx2dlai7n.png",
+        "price_cents": 19000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000",
+          "#CCFF00"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "312197159",
+        "sku": "Buba-preta",
+        "option": "Preto/Preto",
+        "color": "Preto/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/312196614/3-a7ig3sbmvb.png",
+        "price_cents": 19000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "312197888",
+        "sku": "Buba-creme",
+        "option": "Barley White/Barley White",
+        "color": "Barley White/Barley White",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/312196614/buba-creme-n2ggkym5xn.png",
+        "price_cents": 19000,
+        "online_available": true,
+        "swatch_colors": [
+          "#FFF4CE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "312198860",
+        "sku": "Buba-tiffany",
+        "option": "Java/Java",
+        "color": "Java/Java",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/312196614/buba-tiffany-uupdqbp7rh.png",
+        "price_cents": 19000,
+        "online_available": true,
+        "swatch_colors": [
+          "#1FC2C2"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "312201097",
+        "sku": "Buba-amarelopt",
+        "option": "Gorse/Preto",
+        "color": "Gorse/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/312196614/buba-amarelapt-t1t501rb7i.png",
+        "price_cents": 19000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000",
+          "#FFF14F"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "312204270",
+        "sku": "Buba-ceu",
+        "option": "Tropical Blue/Tropical Blue",
+        "color": "Tropical Blue/Tropical Blue",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/312196614/buba-c-u-y9lkzkbdf3.png",
+        "price_cents": 19000,
+        "online_available": true,
+        "swatch_colors": [
+          "#C3DDF9"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "312201023",
+        "sku": "Buba-amarelo",
+        "option": "Gorse/Gorse",
+        "color": "Gorse/Gorse",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/312196614/buba-amarela-aec5cbca-nrdz4d4hz5.png",
+        "price_cents": 19000,
+        "online_available": true,
+        "swatch_colors": [
+          "#FFF14F"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "311751043",
+    "name": "Garrafa Jafarabadi 1L",
+    "url": "https://loja.bufalogrowler.com.br/garrafa-jafarabadi-1l-",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/311751043/24166786bc9b4b49a5a1b2ecf37eaaab-j1kzlwcn6y.png",
+    "categories": [
+      "garrafas"
+    ],
+    "sku": "Jafa",
+    "variants": [
+      {
+        "id": "311751393",
+        "sku": "Jafa-nuvem",
+        "option": "Melanie/Melanie",
+        "color": "Melanie/Melanie",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-nuvem-o3sf3vuxfg.png",
+        "price_cents": 28000,
+        "online_available": true,
+        "swatch_colors": [
+          "#E4C2D5"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "311751112",
+        "sku": "Jafa-preto",
+        "option": "Preto/Preto",
+        "color": "Preto/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/24166786bc9b4b49a5a1b2ecf37eaaab-j1kzlwcn6y.png",
+        "price_cents": 28000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "311751586",
+        "sku": "Jafa-magenta",
+        "option": "Tawny Port/Tawny Port",
+        "color": "Tawny Port/Tawny Port",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-magenta-dlbayqw22e.png",
+        "price_cents": 28000,
+        "online_available": true,
+        "swatch_colors": [
+          "#692545"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "311752378",
+        "sku": "Jafa-choc",
+        "option": "Saddle/Saddle",
+        "color": "Saddle/Saddle",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-chocolate-6vhqrehin6.png",
+        "price_cents": 28000,
+        "online_available": true,
+        "swatch_colors": [
+          "#4C3024"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "311752436",
+        "sku": "Jafa-creme",
+        "option": "Barley White/Barley White",
+        "color": "Barley White/Barley White",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-creme-mffnvoqiln.png",
+        "price_cents": 28000,
+        "online_available": true,
+        "swatch_colors": [
+          "#FFF4CE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "343557869",
+        "sku": "Jafa-tiffany",
+        "option": "Java/Java",
+        "color": "Java/Java",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-tiffany-ogdfv9nb2b.png",
+        "price_cents": 28000,
+        "online_available": true,
+        "swatch_colors": [
+          "#1FC2C2"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "315218223",
+        "sku": "Jafa-ceu",
+        "option": "Tropical Blue/Tropical Blue",
+        "color": "Tropical Blue/Tropical Blue",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-c-u-0c3wryh9we.png",
+        "price_cents": 28000,
+        "online_available": true,
+        "swatch_colors": [
+          "#C3DDF9"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "277432251",
+    "name": "Growler Palitano 1,350L",
+    "url": "https://loja.bufalogrowler.com.br/growler-palitano-14l",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/277432251/growlers--3--u1w2a45pw7.png",
+    "categories": [
+      "garrafas"
+    ],
+    "sku": "Palitano",
+    "variants": [
+      {
+        "id": "339170974",
+        "sku": "Pali-mirtilo",
+        "option": "Cloud Burst",
+        "color": "Cloud Burst",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-mirtilo--1--eikrkprxfl.png",
+        "price_cents": 36000,
+        "online_available": true,
+        "swatch_colors": [
+          "#202E54"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "339170892",
+        "sku": "Pali-areia",
+        "option": "Ash",
+        "color": "Ash",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-areia-qiqz1xotoa.png",
+        "price_cents": 36000,
+        "online_available": true,
+        "swatch_colors": [
+          "#C6C3B5"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "339169537",
+        "sku": "Pali-nuvem",
+        "option": "Melanie",
+        "color": "Melanie",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-nuvem-op6rhodrpb.png",
+        "price_cents": 36000,
+        "online_available": true,
+        "swatch_colors": [
+          "#E4C2D5"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "339170711",
+        "sku": "Pali-pistache",
+        "option": "Olive Green",
+        "color": "Olive Green",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-pistache-bigtetffm8.png",
+        "price_cents": 36000,
+        "online_available": true,
+        "swatch_colors": [
+          "#B5B35C"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "277432861",
+        "sku": "Pali-tiffany",
+        "option": "Tiffany",
+        "color": "Tiffany",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-tiffany-i2kyqwgmzl.png",
+        "price_cents": 36000,
+        "online_available": true,
+        "swatch_colors": [
+          "#1FC2C2"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "277432954",
+        "sku": "Pali-petrol",
+        "option": "Blue Stone",
+        "color": "Blue Stone",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/growlers---chopeiras-mbdoku5x5n.png",
+        "price_cents": 36000,
+        "online_available": true,
+        "swatch_colors": [
+          "#016162"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "277432742",
+        "sku": "Pali-pitaya",
+        "option": "Pitaya",
+        "color": "Pitaya",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/growlers--6--s4zhsrtw13.png",
+        "price_cents": 36000,
+        "online_available": true,
+        "swatch_colors": [
+          "#F77FBE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "277432543",
+        "sku": "Pali-alfazema",
+        "option": "Chetwode Blue",
+        "color": "Chetwode Blue",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi13-alfazema-7902i67zg2.png",
+        "price_cents": 36000,
+        "online_available": true,
+        "swatch_colors": [
+          "#8581D9"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "392661218",
+        "sku": "Pali-magenta",
+        "option": "Tawny Port",
+        "color": "Tawny Port",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-magenta-kpx2hgak5d.png",
+        "price_cents": 36000,
+        "online_available": true,
+        "swatch_colors": [
+          "#692545"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "392656508",
+        "sku": "Pali-choc",
+        "option": "Saddle",
+        "color": "Saddle",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-marrom-pzqrpith3l.png",
+        "price_cents": 36000,
+        "online_available": true,
+        "swatch_colors": [
+          "#4C3024"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "392656359",
+        "sku": "Pali-creme",
+        "option": "Barley White",
+        "color": "Barley White",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-creme-2qv9c8whka.png",
+        "price_cents": 36000,
+        "online_available": true,
+        "swatch_colors": [
+          "#FFF4CE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "392657467",
+        "sku": "Pali-ceu",
+        "option": "Tropical Blue",
+        "color": "Tropical Blue",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-c-u-p99z1f25c0.png",
+        "price_cents": 36000,
+        "online_available": true,
+        "swatch_colors": [
+          "#C3DDF9"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "310401957",
+    "name": "Garrafa Harpuri 750ml",
+    "url": "https://loja.bufalogrowler.com.br/garrafa-harpuri-750ml-",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/310401957/2-s5nxjkcv2k.png",
+    "categories": [
+      "garrafas"
+    ],
+    "sku": "Harp",
+    "variants": [
+      {
+        "id": "310867813",
+        "sku": "Harp-magenta",
+        "option": "Tawny Port/Tawny Port",
+        "color": "Tawny Port/Tawny Port",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/harpuri-magenta-g5m0qh12s4.png",
+        "price_cents": 26000,
+        "online_available": true,
+        "swatch_colors": [
+          "#692545"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "310867445",
+        "sku": "Harp-nuvem",
+        "option": "Melanie/Melanie",
+        "color": "Melanie/Melanie",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/harpuri-nuvem-p368f26xa8.png",
+        "price_cents": 26000,
+        "online_available": true,
+        "swatch_colors": [
+          "#E4C2D5"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "310402701",
+        "sku": "Harp-preta",
+        "option": "Preto/Preto",
+        "color": "Preto/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/2-s5nxjkcv2k.png",
+        "price_cents": 26000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "311841511",
+        "sku": "Harp-Tiffany",
+        "option": "Java/Java",
+        "color": "Java/Java",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/harpuri-tiffany-j2l3szyyno.png",
+        "price_cents": 26000,
+        "online_available": true,
+        "swatch_colors": [
+          "#1FC2C2"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "310867741",
+        "sku": "Harp-ceu",
+        "option": "Tropical Blue/Tropical Blue",
+        "color": "Tropical Blue/Tropical Blue",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/harpuri-c-u-g8pfu7gj7c.png",
+        "price_cents": 26000,
+        "online_available": true,
+        "swatch_colors": [
+          "#C3DDF9"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "310867927",
+        "sku": "Harp-choc",
+        "option": "Saddle/Saddle",
+        "color": "Saddle/Saddle",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/harpuri-chocolate-6f2sngphou.png",
+        "price_cents": 26000,
+        "online_available": true,
+        "swatch_colors": [
+          "#4C3024"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "310868314",
+        "sku": "Harp-creme",
+        "option": "Barley White/Barley White",
+        "color": "Barley White/Barley White",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/harpuri-creme-81o90rxy9l.png",
+        "price_cents": 26000,
+        "online_available": true,
+        "swatch_colors": [
+          "#FFF4CE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "314184433",
+        "sku": "Harp-Tiffanypt",
+        "option": "Java/Preto",
+        "color": "Java/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/harpuri-tiffany-t-preta-ipb53mzhjq.png",
+        "price_cents": 26000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000",
+          "#1FC2C2"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "381739500",
+    "name": "Garrafa Buba Kids 355ml",
+    "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/381739500/buba-kids-c-u-i30jl4xier.png",
+    "categories": [
+      "garrafas"
+    ],
+    "sku": "BubaKids",
+    "variants": [
+      {
+        "id": "381857798",
+        "sku": "BubaKids-laranja",
+        "option": "Coral/Preto",
+        "color": "Coral/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/9d24c32f88b9445d90d599f97c79261e-3idaz4cwag.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000",
+          "#FF7F50"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "381739506",
+        "sku": "BubaKids-pistache",
+        "option": "Olive Green/Olive Green",
+        "color": "Olive Green/Olive Green",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/carabinho-pistache-kltrxalbn7.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#B5B35C"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "381739511",
+        "sku": "BubaKids-amarpto",
+        "option": "Gorse/Preto",
+        "color": "Gorse/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/540dc873b05f4cc78694095e7b5d132d-p12rco1dp9.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000",
+          "#FFF14F"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "381739505",
+        "sku": "BubaKids-preto",
+        "option": "Preto/Preto",
+        "color": "Preto/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/carabinho-preta-e95i12wcat.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "381739514",
+        "sku": "BubaKids-nuvem",
+        "option": "Melanie/Melanie",
+        "color": "Melanie/Melanie",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/carabinho-nuvem-gk2m9xisrk.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#E4C2D5"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "381741204",
+        "sku": "BubaKids-pitaya",
+        "option": "Persian Pink/Persian Pink",
+        "color": "Persian Pink/Persian Pink",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/carabinho-pitaya-qte48xtmsw.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#F77FBE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "399199124",
+        "sku": "BubaKids-ceu",
+        "option": "Tropical Blue/Tropical Blue",
+        "color": "Tropical Blue/Tropical Blue",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/buba-kids-c-u-i30jl4xier.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#C3DDF9"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "393290362",
+        "sku": "BubaKids-choc",
+        "option": "Saddle/Saddle",
+        "color": "Saddle/Saddle",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/buba-kids-chocolate-e1k1mz1q0z.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#4C3024"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "393290519",
+        "sku": "BubaKids-creme",
+        "option": "Barley White/Barley White",
+        "color": "Barley White/Barley White",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/buba-kids-creme-488bftva3g.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#FFF4CE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "400340564",
+        "sku": "BubaKids-Mag",
+        "option": "Tawny Port/Tawny Port",
+        "color": "Tawny Port/Tawny Port",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/buba-kids-magenta-0awefvc1ty.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#692545"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "401325594",
+    "name": "Surti Duo Flow 900ml",
+    "url": "https://loja.bufalogrowler.com.br/surti-duo-flow-900ml",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/401325594/duo-flow-aro-dourado-cc2ae2ed-ib9o71hgwp.png",
+    "categories": [
+      "garrafas"
+    ],
+    "sku": "SUR-DUO",
+    "variants": [
+      {
+        "id": "401325627",
+        "sku": "DUO-PTO",
+        "option": "Preto/Preto",
+        "color": "Preto/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/401325594/duo-flow-aro-dourado-cc2ae2ed-ib9o71hgwp.png",
+        "price_cents": 26500,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "401325743",
+        "sku": "DUO-CHOC",
+        "option": "Saddle/Preto",
+        "color": "Saddle/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/401325594/surti-duo-flow-chocol-20b27481-o13mnbx8vh.jpg",
+        "price_cents": 26500,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000",
+          "#4C3024"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "401325758",
+        "sku": "DUO-CREM",
+        "option": "Barley White/Preto",
+        "color": "Barley White/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/401325594/139cf2616adf471dbc488f4d6ab18371-momzy8wqvb.jpg",
+        "price_cents": 26500,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000",
+          "#FFF4CE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "401325800",
+        "sku": "DUO-MAG",
+        "option": "Tawny Port/Preto",
+        "color": "Tawny Port/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/401325594/surti-duo-flow-magenta-62327142-5h3q019020.jpg",
+        "price_cents": 26500,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000",
+          "#692545"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "401325816",
+        "sku": "DUO-CEU",
+        "option": "Tropical Blue/Preto",
+        "color": "Tropical Blue/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/401325594/6501b97ee61c4d009a49a3884d1f536f-halq4ildlo.jpg",
+        "price_cents": 26500,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000",
+          "#C3DDF9"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "401326437",
+        "sku": "DUO-NUVEM",
+        "option": "Melanie/Melanie",
+        "color": "Melanie/Melanie",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/401325594/6a49fabc55ba40a69814204e5b385aa4-r3nxicma8i.jpg",
+        "price_cents": 26500,
+        "online_available": true,
+        "swatch_colors": [
+          "#E4C2D5"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "401329591",
+        "sku": "DUO-BCO",
+        "option": "Pampas/Pampas",
+        "color": "Pampas/Pampas",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/401325594/ce5ff70ca4d64f978b83175d2998a02c-7wn8t6svjq.jpg",
+        "price_cents": 26500,
+        "online_available": true,
+        "swatch_colors": [
+          "#F4F2EE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "370867889",
+    "name": "Garrafa Murrah 540ml",
+    "url": "https://loja.bufalogrowler.com.br/garrafa-murrah-540ml",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/370867889/murrah--1--on6pjzst4o.png",
+    "categories": [
+      "garrafas"
+    ],
+    "sku": "Murrah",
+    "variants": [
+      {
+        "id": "370868853",
+        "sku": "Murrah-preto",
+        "option": "Preto/Preto",
+        "color": "Preto/Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/370867889/murrah--1--on6pjzst4o.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "370870607",
+        "sku": "Murrah-choc",
+        "option": "Saddle/Saddle",
+        "color": "Saddle/Saddle",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/370867889/murrah-chocolate-bad1u1t2le.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#4C3024"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "370870696",
+        "sku": "Murrah-creme",
+        "option": "Barley White/Barley White",
+        "color": "Barley White/Barley White",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/370867889/murrah-creme-hwit533ent.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#FFF4CE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "370870868",
+        "sku": "Murrah-nuvem",
+        "option": "Melanie/Melanie",
+        "color": "Melanie/Melanie",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/370867889/murrah-nuvem-zorqht9f4o.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#E4C2D5"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "370870973",
+        "sku": "Murrah-ceu",
+        "option": "Tropical Blue/Tropical Blue",
+        "color": "Tropical Blue/Tropical Blue",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/370867889/murrah--1--on6pjzst4o.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#C3DDF9"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "392997944",
+        "sku": "Murrah-tiffany",
+        "option": "Java/Java",
+        "color": "Java/Java",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/370867889/murrah-tiffany-hvq4icgm5v.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#1FC2C2"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "400336163",
+        "sku": "Murrah-mag",
+        "option": "Tawny Port/Tawny Port",
+        "color": "Tawny Port/Tawny Port",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/370867889/murrah-magenta-w05yeftwpv.png",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#692545"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "343937088",
+    "name": "Garrafa Garça 500ml",
+    "url": "https://loja.bufalogrowler.com.br/garrafa-garca-500ml",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/343937088/gar-a-magenta-1-ti9chmoymb.png",
+    "categories": [
+      "garrafas"
+    ],
+    "sku": "Garca",
+    "variants": [
+      {
+        "id": "343937635",
+        "sku": "Garca-nuvem",
+        "option": "Melanie",
+        "color": "Melanie",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-nuvemhoc-7itq6scezw.png",
+        "price_cents": 19500,
+        "online_available": true,
+        "swatch_colors": [
+          "#E4C2D5"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "399195770",
+        "sku": "Garca-ceu",
+        "option": "Tropical Blue",
+        "color": "Tropical Blue",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-c-u-better-0poueixvr4.png",
+        "price_cents": 19500,
+        "online_available": true,
+        "swatch_colors": [
+          "#C3DDF9"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "393394168",
+        "sku": "Garca-choc",
+        "option": "Saddle",
+        "color": "Saddle",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-chocolate-ixj0bph0so.png",
+        "price_cents": 19500,
+        "online_available": true,
+        "swatch_colors": [
+          "#4C3024"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "393394266",
+        "sku": "Garca-creme",
+        "option": "Barley White",
+        "color": "Barley White",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-creme-1i9nv1pz5a.png",
+        "price_cents": 19500,
+        "online_available": true,
+        "swatch_colors": [
+          "#FFF4CE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "393398024",
+        "sku": "Garca-tiffany",
+        "option": "Tiffany",
+        "color": "Tiffany",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-tiffany-daf830oo4i.png",
+        "price_cents": 19500,
+        "online_available": true,
+        "swatch_colors": [
+          "#1FC2C2"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "400379476",
+        "sku": "Garca-mag",
+        "option": "Tawny Port",
+        "color": "Tawny Port",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-magenta-1-ti9chmoymb.png",
+        "price_cents": 19500,
+        "online_available": true,
+        "swatch_colors": [
+          "#692545"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "106476470",
+    "name": "Growler Mediterrâneo 1,9L",
+    "url": "https://loja.bufalogrowler.com.br/growler-mediterraneo-2l",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/106476470/medi-19-preto--1--rrjciwd04v.png",
+    "categories": [
+      "garrafas"
+    ],
+    "sku": "Medi2L",
+    "variants": [
+      {
+        "id": "249954216",
+        "sku": "Medi2L-citrus",
+        "option": "Citrus",
+        "color": "Citrus",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/106476470/1f39520828d14abeaf64ec9d63891324-icw6ydl8bz.png",
+        "price_cents": 38000,
+        "online_available": true,
+        "swatch_colors": [
+          "#CCFF00"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "249954435",
+        "sku": "Medi2L-laranja",
+        "option": "Coral",
+        "color": "Coral",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/106476470/ef09201b1c424046a4b0515a6a2551a4-ilp1xvw5t8.png",
+        "price_cents": 38000,
+        "online_available": true,
+        "swatch_colors": [
+          "#FF7F50"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "387814408",
+    "name": "Copo Guará 1L",
+    "url": "https://loja.bufalogrowler.com.br/copo-guara-1l",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/387814408/guar-1l-preto-mjjvjob2ds.png",
+    "categories": [
+      "garrafas"
+    ],
+    "sku": "GUA1L",
+    "variants": [
+      {
+        "id": "399196680",
+        "sku": "GUA1L-CEU",
+        "option": "Tropical Blue",
+        "color": "Tropical Blue",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/387814408/guar-1l-c-u-x8pouucwqb.png",
+        "price_cents": 26500,
+        "online_available": true,
+        "swatch_colors": [
+          "#C3DDF9"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "390940148",
+        "sku": "GUA1L-TIF",
+        "option": "Tiffany",
+        "color": "Tiffany",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/387814408/guar-1l-tiffany-17dmpmjzf0.png",
+        "price_cents": 26500,
+        "online_available": true,
+        "swatch_colors": [
+          "#1FC2C2"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "399839761",
+    "name": "Growler Kundi 2L",
+    "url": "https://loja.bufalogrowler.com.br/growler-kundi-2l",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/399839761/kundi-preto-1-0e0435b7-ha8kmy72er.png",
+    "categories": [
+      "garrafas"
+    ],
+    "sku": "Kundi19",
+    "variants": [
+      {
+        "id": "404828857",
+        "sku": "Kundi19-royal",
+        "option": "Resolution Blue",
+        "color": "Resolution Blue",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/399839761/kundi-royal-ac72db8c-kuqzrr1s0x.png",
+        "price_cents": 38000,
+        "online_available": true,
+        "swatch_colors": [
+          "#002387"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "399839779",
+        "sku": "Kundi19-preto",
+        "option": "Preto",
+        "color": "Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/399839761/kundi-preto-1-0e0435b7-ha8kmy72er.png",
+        "price_cents": 38000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "399839836",
+        "sku": "Kundi19-creme",
+        "option": "Barley White",
+        "color": "Barley White",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/399839761/kundi-creme-86afoervo4.png",
+        "price_cents": 38000,
+        "online_available": true,
+        "swatch_colors": [
+          "#FFF4CE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "404828899",
+        "sku": "Kundi19-verde",
+        "option": "San Felix",
+        "color": "San Felix",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/399839761/kundi-verde-6e33d978-0z5ivtcywv.png",
+        "price_cents": 38000,
+        "online_available": true,
+        "swatch_colors": [
+          "#0B6207"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "404829017",
+        "sku": "Kundi19-mostar",
+        "option": "Cream Can",
+        "color": "Cream Can",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/399839761/kundi-mostarda-42514a36-ji22rnpd2s.png",
+        "price_cents": 38000,
+        "online_available": true,
+        "swatch_colors": [
+          "#F5C85C"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "404829603",
+        "sku": "Kundi19-chicle",
+        "option": "Kobi",
+        "color": "Kobi",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/399839761/kundi-rosa-c680aa62-gy09evxkn1.png",
+        "price_cents": 38000,
+        "online_available": true,
+        "swatch_colors": [
+          "#E79FC4"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "404829510",
+        "sku": "Kundi19-urucum",
+        "option": "Grenadier",
+        "color": "Grenadier",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/399839761/kundi-urucum-7bef68e7-fr894rqk5x.png",
+        "price_cents": 38000,
+        "online_available": true,
+        "swatch_colors": [
+          "#D54600"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "400011429",
+    "name": "Growler Kundi 3,5L",
+    "url": "https://loja.bufalogrowler.com.br/growler-kundi-35l",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/400011429/barril-3-5l-preto-itohoaq115.png",
+    "categories": [
+      "garrafas"
+    ],
+    "sku": "GROW35",
+    "variants": [
+      {
+        "id": "401096678",
+        "sku": "GROW35-laranja",
+        "option": "Coral",
+        "color": "Coral",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/400011429/barril-3-5l-laranja-1ce5f0c8-8dfgt8eky7.png",
+        "price_cents": 48000,
+        "online_available": true,
+        "swatch_colors": [
+          "#FF7F50"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "400011430",
+        "sku": "GROW35-creme",
+        "option": "Barley White",
+        "color": "Barley White",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/400011429/barril-3-5l-creme-02faa0cb-4i1djc9f7z.png",
+        "price_cents": 48000,
+        "online_available": true,
+        "swatch_colors": [
+          "#FFF4CE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "400011431",
+        "sku": "GROW35-preto",
+        "option": "Preto",
+        "color": "Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/400011429/barril-3-5l-preto-itohoaq115.png",
+        "price_cents": 48000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "404919646",
+        "sku": "GROW35-choco",
+        "option": "Saddle",
+        "color": "Saddle",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/400011429/barril-3-5l-choco-c081610a-45jze56lke.png",
+        "price_cents": 48000,
+        "online_available": true,
+        "swatch_colors": [
+          "#4C3024"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "153281328",
+    "name": "Growler Silo 128 3,8L",
+    "url": "https://loja.bufalogrowler.com.br/growler-silo128",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/153281328/growlers-d9dv7b7tpk.png",
+    "categories": [
+      "garrafas"
+    ],
+    "sku": "Silo38",
+    "variants": [
+      {
+        "id": "153281330",
+        "sku": "Silo38-preto",
+        "option": "Preto",
+        "color": "Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/153281328/growlers-d9dv7b7tpk.png",
+        "price_cents": 45000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  }
+]

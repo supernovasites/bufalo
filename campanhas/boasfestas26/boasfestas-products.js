@@ -118,9 +118,14 @@
         image.style.opacity = '1';
       };
       nextImage.onerror = () => { if (revision === imageRevision) image.style.opacity = '1'; };
-      nextImage.src = `media/${variant.image}`;
+      nextImage.src = /^https:\/\//.test(variant.image) ? variant.image : `media/${variant.image}`;
 
       selectedColor.textContent = variant.name;
+      if(Number.isInteger(variant.price_cents)){
+        const money=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+        card.querySelector('.price-original s').textContent=money(variant.price_cents);
+        card.querySelector('.duo-price-offer .price').textContent=money(Math.round(variant.price_cents*.9));
+      }
       photoLink.href = productUrl(variant.sku);
       buyLink.href = productUrl(variant.sku);
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
