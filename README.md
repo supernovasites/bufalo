@@ -137,3 +137,12 @@ A barra mostra o saldo imediatamente ao tocar em copiar cupom em qualquer ponto 
 Validação: `node --test tests/live-activity.test.mjs tests/live-daily-coupon.test.mjs tests/live-manadacash.test.mjs tests/live-product-challenges.test.mjs`.
 
 A Mesa DJ inclui Jean Roch · Can You Feel It, California · The OC (abertura completa) e Feliz Navidad em Sons de fundo, com volume inicial e máximo de 2% por faixa, antes do controle geral. Os atalhos 1–8 selecionam os sons de fundo, 9 e 0 as músicas de personalização, e Shift+1–8 os efeitos. As novas músicas usam os atalhos 6, 7 e 8. Os arquivos MP3 originais fornecidos foram preservados e sincronizados em dist/live/mesadj/sons/.
+
+
+## Mundo Carabinho
+
+`/mundocarabinho` e `/mundocarabinho/` servem `produtos/mundocarabinho/index.html`. A página Carabinho Kids usa o cabeçalho e rodapé compartilhados, o vídeo vertical fornecido no topo e a ilustração fornecida como tema. Os sete produtos da categoria oficial estão organizados em seis cards, agrupando os dois bonés por cor. Fotos, preços, SKUs, disponibilidade e cores foram consultados em 03/12/2026 e registrados em `products.json`; são uma fotografia da consulta, sem sincronização automática. O preço e o estoque finais são os da loja. As miniaturas atualizam foto, cor, preço e link com SKU; filtros agrupam os modelos. Não é aplicado o cupom da campanha Boas Festas. O vídeo respeita movimento reduzido e pausa em abas ocultas.
+
+Ao editar, sincronize `produtos/mundocarabinho/` com `dist/produtos/mundocarabinho/`, assim como `_redirects` e `sitemap.xml`. Referências de direção visual: OOLY (https://www.ooly.com/) e Meri Meri (https://merimeri.com/pages/toys), com identidade e materiais próprios da Carabinho Kids.
+
+O cabeçalho compartilhado carrega `assets/menu-search.css` automaticamente quando a página ainda não o inclui, mantendo a formatação de “Ache Fácil” igual à homepage sem depender dos estilos de cada página.

@@ -11,7 +11,7 @@ test('footer can mount in the store without replacing its header or menu',()=>{
  assert.ok(!html.includes('href="/bufalo"'));
 });
 
-const publicPages = ["index.html", "404.html", "catalogo/index.html", "blog/index.html", "blog/artigo.html", "manadacash/index.html", "live/index.html", "live/encerrada.html", "live/games/index.html", "manadaone/index.html", "manadaone/encerrada.html", "campanhas/cirio/index.html", "campanhas/black26/index.html", "reserva/acaibowl/index.html", "produtos/chopeira/index.html", "produtos/garrafas/index.html", "produtos/copos/index.html"];
+const publicPages = ["produtos/mundocarabinho/index.html", "index.html", "404.html", "catalogo/index.html", "blog/index.html", "blog/artigo.html", "manadacash/index.html", "live/index.html", "live/encerrada.html", "live/games/index.html", "manadaone/index.html", "manadaone/encerrada.html", "campanhas/cirio/index.html", "campanhas/black26/index.html", "reserva/acaibowl/index.html", "produtos/chopeira/index.html", "produtos/garrafas/index.html", "produtos/copos/index.html"];
 test('all public pages load the same revalidated shell and reserve both components',()=>{
  for(const path of publicPages){
   const html=readFileSync(new URL('../'+path,import.meta.url),'utf8');

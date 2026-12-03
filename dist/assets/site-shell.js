@@ -9,6 +9,10 @@ function mount(){
  const sharedStyle=document.querySelector('link[data-bg-shell-style]');if(sharedStyle)document.head.append(sharedStyle);
  if(footer)footer.outerHTML=templates.footer.replaceAll('href="/bufalo"','href="https://www.bufalogrowler.com.br/"');
  if(!header)return;
+ // Keep the search icon and label identical on every page using the shell.
+ if(!document.querySelector('link[href*="/assets/menu-search.css"]')){
+  const searchStyle=document.createElement('link');searchStyle.rel='stylesheet';searchStyle.href='/assets/menu-search.css?v=20261203-shared-header';document.head.append(searchStyle);
+ }
  header.outerHTML=templates.header;
 
  const announcementScript=document.createElement('script');announcementScript.src='https://www.bufalogrowler.com.br/assets/announcement.js?v=20261029-no-flash';announcementScript.defer=true;document.body.append(announcementScript);
