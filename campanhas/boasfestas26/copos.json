@@ -1,0 +1,582 @@
+[
+  {
+    "id": "106501781",
+    "name": "Copo Banni 350ml",
+    "url": "https://loja.bufalogrowler.com.br/copo-banni-350ml",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/106501781/banni--1--a3kir0fkam.png",
+    "categories": [
+      "copos-bg"
+    ],
+    "sku": "Banni",
+    "variants": [
+      {
+        "id": "165780996",
+        "sku": "Banni-laranja",
+        "option": "Coral",
+        "color": "Coral",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/106501781/16c64ad0630842ae8747c50dcdc76ba5-s2ayzwh8qr.png",
+        "price_cents": 9900,
+        "online_available": true,
+        "swatch_colors": [
+          "#FF7F50"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "153342503",
+    "name": "Caneca Bhadawari 710ml",
+    "url": "https://loja.bufalogrowler.com.br/caneca-bhadawari-710ml",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/153342503/bhada-2-bmjhcte07r.png",
+    "categories": [
+      "copos-bg"
+    ],
+    "sku": "Bhad",
+    "variants": [
+      {
+        "id": "197534273",
+        "sku": "Bhad-lavanda",
+        "option": "Lavanda",
+        "color": "Lavanda",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/153342503/bhad-lilac-8ygr2l9ojg.png",
+        "price_cents": 15200,
+        "online_available": true,
+        "swatch_colors": [
+          "#C8A2C8"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "191944528",
+        "sku": "Bhad-rose",
+        "option": "Rosa",
+        "color": "Rosa",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/153342503/5cfac809834948e8ae9cebbab0aff148-zk8yacgaqm.png",
+        "price_cents": 15200,
+        "online_available": true,
+        "swatch_colors": [
+          "#C08081"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "191945839",
+        "sku": "Bhad-citrus",
+        "option": "Citrus",
+        "color": "Citrus",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/153342503/b65b049ca3374f759015709ee4980478-ncowb06rqs.png",
+        "price_cents": 15200,
+        "online_available": true,
+        "swatch_colors": [
+          "#CCFF00"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "251262639",
+        "sku": "Bhad-laranja",
+        "option": "Coral",
+        "color": "Coral",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/153342503/72de97c693a4480687874986880a3a99-jr3xrkrs7a.png",
+        "price_cents": 15200,
+        "online_available": true,
+        "swatch_colors": [
+          "#FF7F50"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "47287212",
+    "name": "Copo Niliravi 900ml",
+    "url": "https://loja.bufalogrowler.com.br/copo-nilliravi-900ml",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/47287212/5041c8be73524280a95f582d253cb699-pdjy2nt6m9.png",
+    "categories": [
+      "copos-bg"
+    ],
+    "sku": "Nili",
+    "variants": [
+      {
+        "id": "153259702",
+        "sku": "Nili-citrus",
+        "option": "Citrus",
+        "color": "Citrus",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/47287212/24fa456712a24551b16be817e6a1f525-h9gbz1wlvb.png",
+        "price_cents": 15200,
+        "online_available": true,
+        "swatch_colors": [
+          "#CCFF00"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "48028167",
+        "sku": "Nili-rosa",
+        "option": "Rosa",
+        "color": "Rosa",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/47287212/fca1850e98704d15a5008af1355579c6-3meza0hhzr.png",
+        "price_cents": 15200,
+        "online_available": true,
+        "swatch_colors": [
+          "#C08081"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "118791768",
+        "sku": "Nili-lavanda",
+        "option": "Lavanda",
+        "color": "Lavanda",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/47287212/7025087dc6234762aa2b39395651530b-jze6jix260.png",
+        "price_cents": 15200,
+        "online_available": true,
+        "swatch_colors": [
+          "#C8A2C8"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "118791873",
+        "sku": "Nili-tiffany",
+        "option": "Tiffany",
+        "color": "Tiffany",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/47287212/8b4e821441ac4ef7aa973654ab4689d8-ypokd7u6ss.png",
+        "price_cents": 15200,
+        "online_available": true,
+        "swatch_colors": [
+          "#1FC2C2"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "186946123",
+    "name": "Copo Ravi 483ml",
+    "url": "https://loja.bufalogrowler.com.br/copo-ravi-483ml",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/186946123/ravi-2-as6u67ab6a.png",
+    "categories": [
+      "copos-bg"
+    ],
+    "sku": "Ravi",
+    "variants": [
+      {
+        "id": "186946138",
+        "sku": "Ravi-rosa",
+        "option": "Rosa",
+        "color": "Rosa",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-old-rose-kxkssgoequ.png",
+        "price_cents": 17500,
+        "online_available": true,
+        "swatch_colors": [
+          "#C08081"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "251251952",
+        "sku": "Ravi-laranja",
+        "option": "Coral",
+        "color": "Coral",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-laranja-u5khx1zljw.png",
+        "price_cents": 17500,
+        "online_available": true,
+        "swatch_colors": [
+          "#FF7F50"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "251252050",
+        "sku": "Ravi-citrus",
+        "option": "Citrus",
+        "color": "Citrus",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-citrus-dqtn4no7wi.png",
+        "price_cents": 17500,
+        "online_available": true,
+        "swatch_colors": [
+          "#CCFF00"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "276569970",
+        "sku": "Ravi-pitaya",
+        "option": "Pitaya",
+        "color": "Pitaya",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-pitaya-by13gtymye.png",
+        "price_cents": 17500,
+        "online_available": true,
+        "swatch_colors": [
+          "#F77FBE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "276570064",
+        "sku": "Ravi-tiffany",
+        "option": "Tiffany",
+        "color": "Tiffany",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-tiffany-m8afpqpxzn.png",
+        "price_cents": 17500,
+        "online_available": true,
+        "swatch_colors": [
+          "#1FC2C2"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "276569814",
+        "sku": "Ravi-alfazema",
+        "option": "Chetwode Blue",
+        "color": "Chetwode Blue",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/0ccd5aac1d884bedb2af7506a3e55318-zf46wt59j7.png",
+        "price_cents": 17500,
+        "online_available": true,
+        "swatch_colors": [
+          "#8581D9"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "402005036",
+    "name": "Copo Pand Torcida 600ml",
+    "url": "https://loja.bufalogrowler.com.br/copo-pand-torcida",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/402005036/531ff0fd2b55452288574f4adbedd02e-fbxv7xivbx.png",
+    "categories": [
+      "copos-bg"
+    ],
+    "sku": "PAND-TOR",
+    "variants": [
+      {
+        "id": "402005042",
+        "sku": "PANDTOR-PTO",
+        "option": "Preto",
+        "color": "Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/402005036/531ff0fd2b55452288574f4adbedd02e-fbxv7xivbx.png",
+        "price_cents": 19500,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "402005208",
+        "sku": "PANDTOR-CEL",
+        "option": "Lochmara",
+        "color": "Lochmara",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/402005036/32aca9f0b5ff4611b94663dec687be3a-7du9qjpx2p.png",
+        "price_cents": 19500,
+        "online_available": true,
+        "swatch_colors": [
+          "#007EC7"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "402005229",
+        "sku": "PANDTOR-MAR",
+        "option": "Tangaroa",
+        "color": "Tangaroa",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/402005036/a8c67c346e3b4daca6563a9ea71e2346-1iogi13p5d.png",
+        "price_cents": 19500,
+        "online_available": true,
+        "swatch_colors": [
+          "#03163C"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "402005392",
+    "name": "Caneca Bhadwari 710ml com Abridor na Base",
+    "url": "https://loja.bufalogrowler.com.br/caneca-bhadawari-710ml-open",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/402005392/9d05198387b248a48bd58d8d394c389d-06yq09fw2c.png",
+    "categories": [
+      "copos-bg"
+    ],
+    "sku": "BH-ABR",
+    "variants": [
+      {
+        "id": "402005401",
+        "sku": "BH-ABR-CEL",
+        "option": "Cerulean",
+        "color": "Cerulean",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/402005392/523981a770724fef80a9c720d503bf4e-nflyx38c8o.png",
+        "price_cents": 25000,
+        "online_available": true,
+        "swatch_colors": [
+          "#02A4D3"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "402005398",
+        "sku": "BH-ABR-PTO",
+        "option": "Preto",
+        "color": "Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/402005392/9d05198387b248a48bd58d8d394c389d-06yq09fw2c.png",
+        "price_cents": 25000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "402005529",
+        "sku": "BH-ABR-MAR",
+        "option": "Tangaroa",
+        "color": "Tangaroa",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/402005392/9ec8b1ae6a3c431ea373d4762c953a89-uo7nxbfud4.png",
+        "price_cents": 25000,
+        "online_available": true,
+        "swatch_colors": [
+          "#03163C"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "404548346",
+    "name": "Copo Tulipa Confraria 600ml",
+    "url": "https://loja.bufalogrowler.com.br/copo-tulipa-confraria-600ml",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/404548346/2-3bf7631c-23102v6im1.png",
+    "categories": [
+      "copos-bg"
+    ],
+    "sku": "TULI",
+    "variants": [
+      {
+        "id": "404548791",
+        "sku": "TULI-Grafit",
+        "option": "Cinza",
+        "color": "Cinza",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/404548346/4-9f8ab0dd-vh93pttwkb.png",
+        "price_cents": 14900,
+        "online_available": true,
+        "swatch_colors": [
+          "#666666"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "404549184",
+        "sku": "TULI-gold",
+        "option": "Sorrell Brown",
+        "color": "Sorrell Brown",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/404548346/2-3bf7631c-23102v6im1.png",
+        "price_cents": 14900,
+        "online_available": true,
+        "swatch_colors": [
+          "#CEB98F"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "404548376",
+        "sku": "TULI-roseglow",
+        "option": "Turkish Rose",
+        "color": "Turkish Rose",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/404548346/3-65612e14-nwkrav5rtc.png",
+        "price_cents": 14900,
+        "online_available": true,
+        "swatch_colors": [
+          "#B57281"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "404549205",
+        "sku": "TULI-branco",
+        "option": "Alabaster",
+        "color": "Alabaster",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/404548346/2-3bf7631c-23102v6im1.png",
+        "price_cents": 14900,
+        "online_available": true,
+        "swatch_colors": [
+          "#FAFAFA"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "400513057",
+    "name": "Açaí Bowl 500ml",
+    "url": "https://loja.bufalogrowler.com.br/acai-bowl-500ml",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/400513057/gpt_acaimagenta-5a84a767-rrjjqg0agt.jpg",
+    "categories": [
+      "copos-bg"
+    ],
+    "sku": "ACAIBW",
+    "variants": [
+      {
+        "id": "400513095",
+        "sku": "ACAIBW-PTO",
+        "option": "Preto",
+        "color": "Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/400513057/gpt_acaipreto-95cf5f55-qrn2yt833b.jpg",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "404527119",
+        "sku": "ACAIBW-MAG",
+        "option": "Tawny Port",
+        "color": "Tawny Port",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/400513057/gpt_acaimagenta-5a84a767-rrjjqg0agt.jpg",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#692545"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "404527130",
+        "sku": "ACAIBW-CRE",
+        "option": "Satin Linen",
+        "color": "Satin Linen",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/400513057/gpt_acaicreme-e6e33e07-32ugjstvnw.jpg",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [
+          "#E6E4D4"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "343244491",
+    "name": "Caneca Banni 350ml",
+    "url": "https://loja.bufalogrowler.com.br/caneca-banni-350ml",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/343244491/caneca-banni-preto-qa6h6aabj1.png",
+    "categories": [
+      "copos-bg"
+    ],
+    "sku": "CBanni",
+    "variants": [
+      {
+        "id": "343245154",
+        "sku": "CBanni-preto",
+        "option": "Preto",
+        "color": "Preto",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343244491/caneca-banni-preto-qa6h6aabj1.png",
+        "price_cents": 15500,
+        "online_available": true,
+        "swatch_colors": [
+          "#000000"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "391056686",
+        "sku": "CBanni-nuvem",
+        "option": "Melanie",
+        "color": "Melanie",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343244491/caneca-banni-nuvem-653oyi7bhu.png",
+        "price_cents": 15500,
+        "online_available": true,
+        "swatch_colors": [
+          "#E4C2D5"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "391060289",
+        "sku": "CBanni-choc",
+        "option": "Congo Brown",
+        "color": "Congo Brown",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343244491/caneca-banni-chocolate-2qc0gleoeu.png",
+        "price_cents": 15500,
+        "online_available": true,
+        "swatch_colors": [
+          "#593737"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      },
+      {
+        "id": "392974795",
+        "sku": "CBanni-creme",
+        "option": "Barley White",
+        "color": "Barley White",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343244491/caneca-banni-creme-kzxu5fz6fw.png",
+        "price_cents": 15500,
+        "online_available": true,
+        "swatch_colors": [
+          "#FFF4CE"
+        ],
+        "size_label": "",
+        "selection_type": "color"
+      }
+    ]
+  },
+  {
+    "id": "346610020",
+    "name": "Copo Niliravi 900ml com alça",
+    "url": "https://loja.bufalogrowler.com.br/niliravi_com_alca",
+    "image": "https://cdn.awsli.com.br/400x400/1237/1237589/produto/346610020/626e866faf82468789fff065cdc9f65b-iye753vb0j.jpeg",
+    "categories": [
+      "copos-bg"
+    ],
+    "sku": "NiliGRIP",
+    "variants": [
+      {
+        "id": "346610020",
+        "sku": "NiliGRIP",
+        "option": "Único",
+        "color": "Único",
+        "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/346610020/626e866faf82468789fff065cdc9f65b-iye753vb0j.jpeg",
+        "price_cents": 24000,
+        "online_available": true,
+        "swatch_colors": [],
+        "size_label": "",
+        "selection_type": "image"
+      }
+    ]
+  }
+]

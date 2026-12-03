@@ -1,6 +1,10 @@
 const fs=require('fs');
 const base='campanhas/boasfestas26/';
-const products=JSON.parse(fs.readFileSync(base+'garrafas.json','utf8')).filter(p=>!p.url.includes('/surti-duo-flow-900ml'));
+const existingHtml=fs.readFileSync(base+'index.html','utf8');
+const initialHtml=existingHtml.replace(/<!-- garrafas:start -->[\s\S]*?<!-- garrafas:end -->/,'');
+const existingUrls=new Set([...initialHtml.matchAll(/data-product-url="([^"]+)"/g)].map(m=>new URL(m[1]).pathname.replace(/\/$/,'')));
+const seen=new Set(existingUrls);
+const products=['garrafas.json','copos.json'].flatMap(file=>JSON.parse(fs.readFileSync(base+file,'utf8'))).filter(p=>{const key=new URL(p.url).pathname.replace(/\/$/,'');if(seen.has(key))return false;seen.add(key);return true;});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const cards=products.map(p=>{const id='gift-'+p.id,v=p.variants[0],url=new URL(p.url);url.searchParams.set('sku',v.sku);url.searchParams.set('utm_campaign','boasfestas26');const link=esc(url.href),variants=p.variants.map(v=>({name:v.option,sku:v.sku,image:v.image,price_cents:v.price_cents}));
