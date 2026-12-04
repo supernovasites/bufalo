@@ -73,8 +73,8 @@
     }
   });
 
-  const productUrl = sku => {
-    const url = new URL(card.dataset.productUrl);
+  const productUrl = (sku, sourceUrl = card.dataset.productUrl) => {
+    const url = new URL(sourceUrl);
     url.searchParams.set('sku', sku);
     url.searchParams.set('utm_campaign', 'boasfestas26');
     return url.href;
@@ -150,8 +150,8 @@
         card.querySelector('.price-original s').textContent=money(variant.price_cents);
         card.querySelector('.duo-price-offer .price').textContent=money(Math.round(variant.price_cents*.9));
       }
-      photoLink.href = productUrl(variant.sku);
-      buyLink.href = productUrl(variant.sku);
+      photoLink.href = productUrl(variant.sku, variant.url);
+      buyLink.href = productUrl(variant.sku, variant.url);
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     });
   });
