@@ -4,8 +4,35 @@ const bar=document.getElementById('boasfestas-coupon-bar');
 const remaining=bar?.querySelector('[data-coupon-remaining]');
 const timer=bar?.querySelector('[data-coupon-timer]');
 const feedback=bar?.querySelector('[data-coupon-feedback]');
+const activity=document.createElement('aside');
+activity.id='boasfestas-offer-activity';
+activity.hidden=true;
+activity.setAttribute('role','status');
+activity.setAttribute('aria-live','polite');
+const eye=document.createElementNS('http://www.w3.org/2000/svg','svg');
+eye.setAttribute('viewBox','0 0 24 24');
+eye.setAttribute('aria-hidden','true');
+eye.innerHTML='<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
+const activityText=document.createElement('span');
+activity.append(eye,activityText);
+document.body.append(activity);
+let visits=null,visitsUpdated=0,hideActivity;
+function showActivity(){
+  if(document.hidden||document.querySelector('dialog[open]')||!Number.isSafeInteger(visits)||visits<1||Date.now()-visitsUpdated>90000)return;
+  activityText.textContent=visits.toLocaleString('pt-BR')+' '+(visits===1?'pessoa viu':'pessoas viram')+' as ofertas hoje';
+  activity.hidden=false;
+  clearTimeout(hideActivity);
+  hideActivity=setTimeout(()=>{activity.hidden=true;},3000);
+}
+setInterval(showActivity,10000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){activity.hidden=true;clearTimeout(hideActivity);}});
 let state=null,offset=0,busy=false;
 function draw(data){
+  if(Object.hasOwn(data,'visits_today')){
+    visits=Number.isSafeInteger(data.visits_today)&&data.visits_today>=0?data.visits_today:null;
+    visitsUpdated=Date.now();
+    if(!visits)activity.hidden=true;
+  }
   state=data;
   offset=Date.parse(data.server_now)-Date.now();
   if(remaining) remaining.textContent=data.remaining+' cupons';
