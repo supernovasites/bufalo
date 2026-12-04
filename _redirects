@@ -4,8 +4,8 @@
 /categorias/ /catalogo/index.html 200
 /mc /mc/index.html 200
 /mc/ /mc/index.html 200
-/bufalo /boasfestas26 302
-/bufalo/ /boasfestas26 302
+/bufalo /index.html 200
+/bufalo/ /bufalo 301
 /manadacash /manadacash/index.html 200
 /manadacash/ /manadacash/index.html 200
 /manadaone/admin /manadaone/admin/index.html 200
