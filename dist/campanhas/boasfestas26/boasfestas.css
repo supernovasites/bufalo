@@ -232,7 +232,7 @@ html[data-page-type="boasfestas"] #bg-site-announcement{font-family:Arial,Helvet
 #boasfestas-coupon-bar,#gift-inspiration-toast{display:none!important}
 @media(max-width:760px){.boasfestas-page .product-grid .card-coupon-copy{min-height:38px;padding:8px 9px}.boasfestas-page .product-grid .card-coupon-copy span{font-size:clamp(6px,4.2cqi,14px)}.boasfestas-page .product-grid .card-coupon-copy strong{font-size:clamp(6px,4.2cqi,14px)}}
 
-/* Contagem real de visitantes das ofertas, exibida por três segundos. */
+/* Contagem real de visitantes das ofertas, sempre visível. */
 #boasfestas-offer-activity{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:850;display:flex;align-items:center;gap:7px;max-width:calc(100vw - 32px);padding:11px 14px;border:1px solid #665133;border-radius:5px;background:#fffaf0;color:#142e32;box-shadow:0 3px 12px #0002;font:700 12px/1.4 Arial,Helvetica,sans-serif;pointer-events:none}
 #boasfestas-offer-activity[hidden]{display:none}
 #boasfestas-offer-activity svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5}
