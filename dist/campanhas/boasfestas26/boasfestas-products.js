@@ -55,6 +55,24 @@
     }
   });
 
+  buyLink.addEventListener('click', async event => {
+    event.preventDefault();
+    if (copying) return;
+    copying = true;
+    const destination = buyLink.href;
+    buyLink.setAttribute('aria-busy', 'true');
+    try {
+      await copyCoupon();
+      if (couponStatus) couponStatus.textContent = 'BOASFESTAS10 copiado. Abrindo o produto…';
+      window.location.assign(destination);
+    } catch (error) {
+      if (couponStatus) couponStatus.textContent = error.message || 'Não foi possível copiar o cupom. Toque em Comprar com desconto para tentar novamente.';
+    } finally {
+      copying = false;
+      buyLink.removeAttribute('aria-busy');
+    }
+  });
+
   const productUrl = sku => {
     const url = new URL(card.dataset.productUrl);
     url.searchParams.set('sku', sku);
