@@ -32,5 +32,12 @@ console.log('PASS: initial 100, idempotent copies, no negative stock, addition/r
 const today=new Date(Date.now()-10800000).toISOString().slice(0,10);for(const page of ['/boasfestas26/','/campanhas/boasfestas26/'])sql.prepare('INSERT INTO site_unique_visits VALUES(?,?,?,?)').run(page,'same-person',today,'mobile');
 assert.equal((await (await publicApi(call('/api/boasfestas-coupons'))).json()).visits_today,1);
 const fs=await import('node:fs');const html=fs.readFileSync('campanhas/boasfestas26/index.html','utf8');
-const links=text=>[...text.matchAll(/<a class="buy-link" href="([^"]+)"/g)].map(m=>m[1]);for(const link of links(html)){const url=new URL(link.replaceAll('&amp;','&'));assert.equal(url.hostname,'loja.bufalogrowler.com.br');assert.equal(url.searchParams.get('utm_campaign'),'boasfestas26');assert(url.searchParams.get('sku'));}assert.equal((html.match(/>Comprar<\/a>/g)||[]).length,23);assert(html.includes('Pessoas Online'));assert(html.includes('visitas hoje'));
-console.log('PASS: visits deduplicate aliases and all 23 Comprar buttons preserve exact product links, SKUs and UTMs.');
+const links=text=>[...text.matchAll(/class="buy-link" href="([^"]+)"/g)].map(m=>m[1]);for(const link of links(html)){const url=new URL(link.replaceAll('&amp;','&'));assert.equal(url.hostname,'loja.bufalogrowler.com.br');assert.equal(url.searchParams.get('utm_campaign'),'boasfestas26');assert(url.searchParams.get('sku'));}assert(links(html).length>0);assert.equal((html.match(/>Comprar com desconto<\/a>/g)||[]).length,links(html).length);assert(html.includes('coupon-bar.js'));
+const pages=['duonatal','colecoes26','tulipaconfraria26'];
+for(const [index,page] of pages.entries()){
+ sql.prepare('INSERT INTO site_unique_visits VALUES(?,?,?,?)').run('/campanhas/boasfestas26/'+page+'/', 'landing-person-'+index,today,'mobile');
+ sql.prepare('INSERT INTO site_unique_visits VALUES(?,?,?,?)').run('/campanhas/boasfestas26/'+page+'/', 'same-person',today,'mobile');
+}
+sql.prepare('INSERT INTO site_unique_visits VALUES(?,?,?,?)').run('/live/','outside-campaign',today,'mobile');
+assert.equal((await (await publicApi(call('/api/boasfestas-coupons'))).json()).visits_today,4);
+console.log('PASS: real campaign visitors deduplicate across aliases and all three landing pages; purchase links preserve SKUs and UTMs.');

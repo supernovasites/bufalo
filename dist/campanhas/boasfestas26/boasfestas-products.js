@@ -8,10 +8,7 @@
   const photoLink = card.querySelector('.product-photo');
   const buyLink = card.querySelector('.buy-link');
   const buttons = [...card.querySelectorAll('.swatch[data-variant]')];
-  if (!data || !image || !selectedColor || !photoLink || !buyLink) return;
-
-  let variants;
-  try { variants = JSON.parse(data.textContent); } catch { return; }
+  if (!buyLink) return;
 
   const couponButton = card.querySelector('.card-coupon-copy');
   const couponStatus = card.querySelector('.card-coupon-status');
@@ -72,6 +69,11 @@
       buyLink.removeAttribute('aria-busy');
     }
   });
+
+  // Individual color cards share the same coupon flow without a variation picker.
+  if (!data || !image || !selectedColor || !photoLink) return;
+  let variants;
+  try { variants = JSON.parse(data.textContent); } catch { return; }
 
   const productUrl = (sku, sourceUrl = card.dataset.productUrl) => {
     const url = new URL(sourceUrl);

@@ -6,7 +6,7 @@ export async function onRequest({request,env}){
  if(!env.LIVE_DB)return json({error:'Cupons indisponíveis.'},503);
  if(request.method==='GET'){
  await ensureHomepageStats(env.LIVE_DB);
- const visits=await env.LIVE_DB.prepare("SELECT COUNT(DISTINCT visitor) AS total FROM site_unique_visits WHERE day=? AND page IN ('/campanhas/boasfestas26/','/boasfestas26/','/boasfestas26')").bind(belemDay()).first();
+ const visits=await env.LIVE_DB.prepare("SELECT COUNT(DISTINCT visitor) AS total FROM site_unique_visits WHERE day=? AND page IN ('/campanhas/boasfestas26/','/boasfestas26/','/boasfestas26','/campanhas/boasfestas26/duonatal/','/campanhas/boasfestas26/duonatal','/campanhas/boasfestas26/colecoes26/','/campanhas/boasfestas26/colecoes26','/campanhas/boasfestas26/tulipaconfraria26/','/campanhas/boasfestas26/tulipaconfraria26')").bind(belemDay()).first();
  return json({...await couponState(env.LIVE_DB),visits_today:visits.total});
  }
  if(request.method!=='POST')return json({error:'Método não permitido.'},405);
