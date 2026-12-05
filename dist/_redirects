@@ -66,3 +66,7 @@
 
 /boasfestas26 /campanhas/boasfestas26/ 302
 /boasfestas26/ /campanhas/boasfestas26/ 302
+
+/chamadas/boasfestas26/duonatal /campanhas/boasfestas26/duonatal/ 301
+/chamadas/boasfestas26/duonatal/ /campanhas/boasfestas26/duonatal/ 301
+/chamadas/boasfestas26/duonatal/* /campanhas/boasfestas26/duonatal/:splat 301
