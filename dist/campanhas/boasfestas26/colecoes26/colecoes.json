@@ -1,0 +1,435 @@
+{
+  "checked_at": "2026-12-05",
+  "collections": [
+    {
+      "id": "preto",
+      "name": "Preto",
+      "hex": "#000000",
+      "products": [
+        {
+          "name": "Buba Kids",
+          "capacity": "355 ml",
+          "product_index": 0,
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "sku": "BubaKids-preto",
+          "price": 240,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/carabinho-preta-e95i12wcat.png",
+          "image": "media/preto-0.webp",
+          "official_color": "Preto/Preto"
+        },
+        {
+          "name": "Murrah",
+          "capacity": "540 ml",
+          "product_index": 1,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-murrah-540ml",
+          "sku": "Murrah-preto",
+          "price": 240,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/370867889/murrah--1--on6pjzst4o.png",
+          "image": "media/preto-1.webp",
+          "official_color": "Preto/Preto"
+        },
+        {
+          "name": "Harpuri",
+          "capacity": "750 ml",
+          "product_index": 2,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-harpuri-750ml-",
+          "sku": "Harp-preta",
+          "price": 260,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/2-s5nxjkcv2k.png",
+          "image": "media/preto-2.webp",
+          "official_color": "Preto/Preto"
+        },
+        {
+          "name": "Jafarabadi",
+          "capacity": "1 L",
+          "product_index": 3,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-jafarabadi-1l-",
+          "sku": "Jafa-preto",
+          "price": 280,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/24166786bc9b4b49a5a1b2ecf37eaaab-j1kzlwcn6y.png",
+          "image": "media/preto-3.webp",
+          "official_color": "Preto/Preto"
+        },
+        {
+          "name": "Palitano",
+          "capacity": "1,350 L",
+          "product_index": 4,
+          "url": "https://loja.bufalogrowler.com.br/growler-palitano-14l",
+          "sku": "Pali-preto",
+          "price": 360,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/growlers--3--u1w2a45pw7.png",
+          "image": "media/preto-4.webp",
+          "official_color": "Preto"
+        }
+      ]
+    },
+    {
+      "id": "creme",
+      "name": "Creme",
+      "hex": "#fff3cd",
+      "products": [
+        {
+          "name": "Buba Kids",
+          "capacity": "355 ml",
+          "product_index": 0,
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "sku": "BubaKids-creme",
+          "price": 240,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/buba-kids-creme-488bftva3g.png",
+          "image": "media/creme-0.webp",
+          "official_color": "Barley White/Barley White"
+        },
+        {
+          "name": "Murrah",
+          "capacity": "540 ml",
+          "product_index": 1,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-murrah-540ml",
+          "sku": "Murrah-creme",
+          "price": 240,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/370867889/murrah-creme-hwit533ent.png",
+          "image": "media/creme-1.webp",
+          "official_color": "Barley White/Barley White"
+        },
+        {
+          "name": "Harpuri",
+          "capacity": "750 ml",
+          "product_index": 2,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-harpuri-750ml-",
+          "sku": "Harp-creme",
+          "price": 260,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/harpuri-creme-81o90rxy9l.png",
+          "image": "media/creme-2.webp",
+          "official_color": "Barley White/Barley White"
+        },
+        {
+          "name": "Jafarabadi",
+          "capacity": "1 L",
+          "product_index": 3,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-jafarabadi-1l-",
+          "sku": "Jafa-creme",
+          "price": 280,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-creme-mffnvoqiln.png",
+          "image": "media/creme-3.webp",
+          "official_color": "Barley White/Barley White"
+        },
+        {
+          "name": "Palitano",
+          "capacity": "1,350 L",
+          "product_index": 4,
+          "url": "https://loja.bufalogrowler.com.br/growler-palitano-14l",
+          "sku": "Pali-creme",
+          "price": 360,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-creme-2qv9c8whka.png",
+          "image": "media/creme-4.webp",
+          "official_color": "Barley White"
+        }
+      ]
+    },
+    {
+      "id": "turquesa",
+      "name": "Turquesa",
+      "hex": "#1cbec1",
+      "products": [
+        {
+          "name": "Buba Kids",
+          "capacity": "355 ml",
+          "product_index": 0,
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "missing": true
+        },
+        {
+          "name": "Murrah",
+          "capacity": "540 ml",
+          "product_index": 1,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-murrah-540ml",
+          "sku": "Murrah-tiffany",
+          "price": 240,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/370867889/murrah-tiffany-hvq4icgm5v.png",
+          "image": "media/turquesa-1.webp",
+          "official_color": "Java/Java"
+        },
+        {
+          "name": "Harpuri",
+          "capacity": "750 ml",
+          "product_index": 2,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-harpuri-750ml-",
+          "sku": "Harp-Tiffany",
+          "price": 260,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/harpuri-tiffany-j2l3szyyno.png",
+          "image": "media/turquesa-2.webp",
+          "official_color": "Java/Java"
+        },
+        {
+          "name": "Jafarabadi",
+          "capacity": "1 L",
+          "product_index": 3,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-jafarabadi-1l-",
+          "sku": "Jafa-tiffany",
+          "price": 280,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-tiffany-ogdfv9nb2b.png",
+          "image": "media/turquesa-3.webp",
+          "official_color": "Java/Java"
+        },
+        {
+          "name": "Palitano",
+          "capacity": "1,350 L",
+          "product_index": 4,
+          "url": "https://loja.bufalogrowler.com.br/growler-palitano-14l",
+          "sku": "Pali-tiffany",
+          "price": 360,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-tiffany-i2kyqwgmzl.png",
+          "image": "media/turquesa-4.webp",
+          "official_color": "Java"
+        }
+      ]
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa",
+      "hex": "#e4c2d5",
+      "products": [
+        {
+          "name": "Buba Kids",
+          "capacity": "355 ml",
+          "product_index": 0,
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "sku": "BubaKids-nuvem",
+          "price": 240,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/carabinho-nuvem-gk2m9xisrk.png",
+          "image": "media/rosa-0.webp",
+          "official_color": "Melanie/Melanie"
+        },
+        {
+          "name": "Murrah",
+          "capacity": "540 ml",
+          "product_index": 1,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-murrah-540ml",
+          "sku": "Murrah-nuvem",
+          "price": 240,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/370867889/murrah-nuvem-zorqht9f4o.png",
+          "image": "media/rosa-1.webp",
+          "official_color": "Melanie/Melanie"
+        },
+        {
+          "name": "Harpuri",
+          "capacity": "750 ml",
+          "product_index": 2,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-harpuri-750ml-",
+          "sku": "Harp-nuvem",
+          "price": 260,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/harpuri-nuvem-p368f26xa8.png",
+          "image": "media/rosa-2.webp",
+          "official_color": "Melanie/Melanie"
+        },
+        {
+          "name": "Jafarabadi",
+          "capacity": "1 L",
+          "product_index": 3,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-jafarabadi-1l-",
+          "sku": "Jafa-nuvem",
+          "price": 280,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-nuvem-o3sf3vuxfg.png",
+          "image": "media/rosa-3.webp",
+          "official_color": "Melanie/Melanie"
+        },
+        {
+          "name": "Palitano",
+          "capacity": "1,350 L",
+          "product_index": 4,
+          "url": "https://loja.bufalogrowler.com.br/growler-palitano-14l",
+          "sku": "Pali-nuvem",
+          "price": 360,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-nuvem-op6rhodrpb.png",
+          "image": "media/rosa-4.webp",
+          "official_color": "Melanie"
+        }
+      ]
+    },
+    {
+      "id": "chocolate",
+      "name": "Chocolate",
+      "hex": "#4f3124",
+      "products": [
+        {
+          "name": "Buba Kids",
+          "capacity": "355 ml",
+          "product_index": 0,
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "sku": "BubaKids-choc",
+          "price": 240,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/buba-kids-chocolate-e1k1mz1q0z.png",
+          "image": "media/chocolate-0.webp",
+          "official_color": "Saddle/Saddle"
+        },
+        {
+          "name": "Murrah",
+          "capacity": "540 ml",
+          "product_index": 1,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-murrah-540ml",
+          "sku": "Murrah-choc",
+          "price": 240,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/370867889/murrah-chocolate-bad1u1t2le.png",
+          "image": "media/chocolate-1.webp",
+          "official_color": "Saddle/Saddle"
+        },
+        {
+          "name": "Harpuri",
+          "capacity": "750 ml",
+          "product_index": 2,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-harpuri-750ml-",
+          "sku": "Harp-choc",
+          "price": 260,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/harpuri-chocolate-6f2sngphou.png",
+          "image": "media/chocolate-2.webp",
+          "official_color": "Saddle/Saddle"
+        },
+        {
+          "name": "Jafarabadi",
+          "capacity": "1 L",
+          "product_index": 3,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-jafarabadi-1l-",
+          "sku": "Jafa-choc",
+          "price": 280,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-chocolate-6vhqrehin6.png",
+          "image": "media/chocolate-3.webp",
+          "official_color": "Saddle/Saddle"
+        },
+        {
+          "name": "Palitano",
+          "capacity": "1,350 L",
+          "product_index": 4,
+          "url": "https://loja.bufalogrowler.com.br/growler-palitano-14l",
+          "sku": "Pali-choc",
+          "price": 360,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-marrom-pzqrpith3l.png",
+          "image": "media/chocolate-4.webp",
+          "official_color": "Saddle"
+        }
+      ]
+    },
+    {
+      "id": "magenta",
+      "name": "Magenta",
+      "hex": "#70213f",
+      "products": [
+        {
+          "name": "Buba Kids",
+          "capacity": "355 ml",
+          "product_index": 0,
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "sku": "BubaKids-Mag",
+          "price": 240,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/buba-kids-magenta-0awefvc1ty.png",
+          "image": "media/magenta-0.webp",
+          "official_color": "Tawny Port/Tawny Port"
+        },
+        {
+          "name": "Murrah",
+          "capacity": "540 ml",
+          "product_index": 1,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-murrah-540ml",
+          "sku": "Murrah-mag",
+          "price": 240,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/370867889/murrah-magenta-w05yeftwpv.png",
+          "image": "media/magenta-1.webp",
+          "official_color": "Tawny Port/Tawny Port"
+        },
+        {
+          "name": "Harpuri",
+          "capacity": "750 ml",
+          "product_index": 2,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-harpuri-750ml-",
+          "sku": "Harp-magenta",
+          "price": 260,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/harpuri-magenta-g5m0qh12s4.png",
+          "image": "media/magenta-2.webp",
+          "official_color": "Tawny Port/Tawny Port"
+        },
+        {
+          "name": "Jafarabadi",
+          "capacity": "1 L",
+          "product_index": 3,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-jafarabadi-1l-",
+          "sku": "Jafa-magenta",
+          "price": 280,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-magenta-dlbayqw22e.png",
+          "image": "media/magenta-3.webp",
+          "official_color": "Tawny Port/Tawny Port"
+        },
+        {
+          "name": "Palitano",
+          "capacity": "1,350 L",
+          "product_index": 4,
+          "url": "https://loja.bufalogrowler.com.br/growler-palitano-14l",
+          "sku": "Pali-magenta",
+          "price": 360,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-magenta-kpx2hgak5d.png",
+          "image": "media/magenta-4.webp",
+          "official_color": "Tawny Port"
+        }
+      ]
+    },
+    {
+      "id": "azul",
+      "name": "Azul Céu",
+      "hex": "#bfdcfc",
+      "products": [
+        {
+          "name": "Buba Kids",
+          "capacity": "355 ml",
+          "product_index": 0,
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "sku": "BubaKids-ceu",
+          "price": 240,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/381739500/buba-kids-c-u-i30jl4xier.png",
+          "image": "media/azul-0.webp",
+          "official_color": "Tropical Blue/Tropical Blue"
+        },
+        {
+          "name": "Murrah",
+          "capacity": "540 ml",
+          "product_index": 1,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-murrah-540ml",
+          "sku": "Murrah-ceu",
+          "price": 240,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/370867889/murrah-c-u-1wc8tcfya7.png",
+          "image": "media/azul-1.webp",
+          "official_color": "Tropical Blue/Tropical Blue"
+        },
+        {
+          "name": "Harpuri",
+          "capacity": "750 ml",
+          "product_index": 2,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-harpuri-750ml-",
+          "sku": "Harp-ceu",
+          "price": 260,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/310401957/harpuri-c-u-g8pfu7gj7c.png",
+          "image": "media/azul-2.webp",
+          "official_color": "Tropical Blue/Tropical Blue"
+        },
+        {
+          "name": "Jafarabadi",
+          "capacity": "1 L",
+          "product_index": 3,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-jafarabadi-1l-",
+          "sku": "Jafa-ceu",
+          "price": 280,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-c-u-0c3wryh9we.png",
+          "image": "media/azul-3.webp",
+          "official_color": "Tropical Blue/Tropical Blue"
+        },
+        {
+          "name": "Palitano",
+          "capacity": "1,350 L",
+          "product_index": 4,
+          "url": "https://loja.bufalogrowler.com.br/growler-palitano-14l",
+          "sku": "Pali-ceu",
+          "price": 360,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-c-u-p99z1f25c0.png",
+          "image": "media/azul-4.webp",
+          "official_color": "Tropical Blue"
+        }
+      ]
+    }
+  ]
+}
