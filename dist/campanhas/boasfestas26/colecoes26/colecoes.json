@@ -131,11 +131,15 @@
       "hex": "#1cbec1",
       "products": [
         {
-          "name": "Buba Kids",
+          "name": "Buba",
           "capacity": "355 ml",
           "product_index": 0,
-          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
-          "missing": true
+          "url": "https://loja.bufalogrowler.com.br/garrafa-buba-355ml-",
+          "sku": "Buba-tiffany",
+          "price": 190,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/312196614/buba-tiffany-uupdqbp7rh.png",
+          "image": "media/turquesa-0.webp",
+          "official_color": "Java/Java"
         },
         {
           "name": "Murrah",
