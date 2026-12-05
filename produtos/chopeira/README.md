@@ -86,3 +86,8 @@ Substitui Black20 em toda a página por ONTAP10, com 10% de desconto sobre os pr
 ## Cupom Black20 — 20% (30/11/2026)
 
 A página volta a usar Black20 com 20% sobre os preços base dos cards. Preços estáticos, seleção de cores dos kits, cópia do cupom e analytics atualizados e sincronizados com dist. O pop-up removido anteriormente permanece desativado. Validação: node --test tests/chopeira-black20.test.mjs.
+
+
+## Possibilidades OnTAP
+
+A seção `#ontap-possibilities`, imediatamente acima dos Kits Mestre Cervejeiro, apresenta Aperol Spritz, Negroni e Cerveja na OnTAP com Leandro Oliveira. Os MP4 em `media/possibilidades/` são versões H.264 720 × 1280 com áudio AAC e faststart, entre 14,8 e 18,3 MB cada; cada arquivo fica abaixo do limite de 25 MiB da hospedagem. Os posters são quadros dos próprios vídeos. Não há autoplay: o botão de cada miniatura inicia a reprodução com áudio e controles, pausando os outros vídeos da seção. No celular, a fileira mantém os três cards lado a lado com rolagem lateral. Fonte e cópias em `dist/produtos/chopeira/` devem permanecer sincronizadas.
