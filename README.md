@@ -1,5 +1,7 @@
 # Búfalo Growler
 
+`/campanhas/boasfestas26/colecoes26/` organiza Buba Kids 355 ml, Murrah 540 ml, Harpuri 750 ml, Jafarabadi 1 L e Palitano 1,350 L em sete coleções: preto, creme, turquesa, rosa, chocolate, magenta e azul, nessa ordem. Cada fileira mantém a ordem dos cinco modelos, com rolagem lateral no celular. São 34 variantes com fotos oficiais e links por SKU; a posição da Buba Kids turquesa indica que a cor não existe no catálogo. Banners recriados para desktop e mobile. Fotos e preços consultados em 05/12/2026, com dados em `colecoes.json`. Fonte e pacote em `dist/campanhas/boasfestas26/colecoes26/` devem permanecer sincronizados.
+
 `/campanhas/boasfestas26/duonatal/` apresenta a coleção Surti Duo Flow com dois banners natalinos recriados a partir da arte fornecida: horizontal para desktop e vertical para mobile, selecionados por `<picture>` a partir de 769 px, sempre preenchendo a largura sem cortes. Abaixo, sete cards individuais por cor direcionam à loja oficial por SKU. Os arquivos ficam em `campanhas/boasfestas26/duonatal/` e são espelhados em `dist/campanhas/boasfestas26/duonatal/`; as fotos dos cards são compartilhadas com a campanha Boas Festas. Preços conferidos em 05/12/2026.
 
 Site estático: https://bufalo.pages.dev/
