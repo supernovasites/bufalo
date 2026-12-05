@@ -1,5 +1,7 @@
 # Búfalo Growler
 
+`/campanhas/boasfestas26/tulipaconfraria26/` apresenta a coleção Tulipa Confraria 600 ml com banners natalinos recriados para desktop e mobile e quatro cards individuais: dourado, rosé, grafite e branco. Usa os componentes compartilhados do site e fotos oficiais da campanha Boas Festas, com links por SKU e preços consultados em 05/12/2026. O conteúdo é espelhado em `dist/campanhas/boasfestas26/tulipaconfraria26/`.
+
 `/campanhas/boasfestas26/duonatal/` apresenta a coleção Surti Duo Flow com dois banners natalinos recriados a partir da arte fornecida: horizontal para desktop e vertical para mobile, selecionados por `<picture>` a partir de 769 px, sempre preenchendo a largura sem cortes. Abaixo, sete cards individuais por cor direcionam à loja oficial por SKU. Os arquivos ficam em `campanhas/boasfestas26/duonatal/` e são espelhados em `dist/campanhas/boasfestas26/duonatal/`; as fotos dos cards são compartilhadas com a campanha Boas Festas. Preços conferidos em 05/12/2026.
 
 Site estático: https://bufalo.pages.dev/
