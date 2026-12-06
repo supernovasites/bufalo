@@ -154,9 +154,9 @@
       const row=make('button','metric-bar-row page-ranking-card');
       row.type='button';
       row.setAttribute('aria-pressed',String(data.page===item.page));
-      const clickRate=Number(item.views)>0?(Number(item.clicks)/Number(item.views)).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:2}):'—';
-      const clickRateLabel=clickRate==='—'?'—':clickRate+'x';
-      row.setAttribute('aria-label','Ver desempenho de '+title+': '+number(item.views)+' acessos únicos, '+number(item.clicks)+' cliques em cards de produtos e '+clickRateLabel+' cliques por acesso');
+      const clickRate=Number(item.views)>0?(Number(item.clicks)/Number(item.views)).toLocaleString('pt-BR',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1}):'—';
+      const clickRateLabel=clickRate;
+      row.setAttribute('aria-label','Ver desempenho de '+title+': '+number(item.views)+' acessos únicos, '+number(item.clicks)+' cliques em cards de produtos e taxa de cliques por acesso de '+clickRateLabel');
       const selectPage=()=>{
         const select=$('click-page');
         if(![...select.options].some(option=>option.value===item.page)){const option=make('option','',title);option.value=item.page;select.append(option);}
@@ -171,7 +171,7 @@
       const clicks=make('span','page-ranking-value page-ranking-clicks');
       clicks.append(make('strong','',number(item.clicks)),make('small','',Number(item.clicks)===1?'clique em card':'cliques em cards'));
       const rate=make('span','page-ranking-value page-ranking-rate');
-      rate.append(make('strong','',clickRateLabel),make('small','','cliques por acesso'));
+      rate.append(make('strong','',clickRateLabel),make('small','','taxa de cliques por acesso'));
       values.append(access,clicks,rate);
       row.append(heading,values);
       pageList.append(row);
