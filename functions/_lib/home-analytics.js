@@ -46,7 +46,7 @@ export async function homepageStats(db, days, device, page = '/', range = analyt
     query("SELECT device, SUM(CASE WHEN kind = 'click' THEN total ELSE 0 END) AS clicks, SUM(CASE WHEN kind = 'view' THEN total ELSE 0 END) AS views FROM " + source + " WHERE " + where + " GROUP BY device"),
     query("SELECT percent, COUNT(*) AS visits FROM site_scroll_users WHERE " + where + " GROUP BY percent"),
     query("SELECT target, MAX(label) AS label, SUM(total) AS clicks FROM " + source + " WHERE " + where + " AND kind = 'product' GROUP BY target ORDER BY clicks DESC, target LIMIT 5"),
-    db.prepare("SELECT page,SUM(CASE WHEN kind = 'view' THEN total ELSE 0 END) AS views,SUM(CASE WHEN kind = 'click' THEN total ELSE 0 END) AS clicks FROM " + source + " WHERE day >= ? AND day <= ? AND (? = 'all' OR device = ?) GROUP BY page ORDER BY views DESC,page").bind(start,end,device,device).all().then(out=>out.results || []),
+    db.prepare("SELECT page,SUM(CASE WHEN kind = 'view' THEN total ELSE 0 END) AS views,SUM(CASE WHEN kind = 'product' THEN total ELSE 0 END) AS clicks FROM " + source + " WHERE day >= ? AND day <= ? AND (? = 'all' OR device = ?) GROUP BY page ORDER BY views DESC,page").bind(start,end,device,device).all().then(out=>out.results || []),
     query("SELECT percent,label,device FROM site_scroll_sections WHERE " + where + " ORDER BY device")
   ]);
   // Legacy page-load aggregates cannot identify visitors and are excluded from unique counts.
