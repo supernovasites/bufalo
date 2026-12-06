@@ -156,7 +156,7 @@
       row.setAttribute('aria-pressed',String(data.page===item.page));
       const clickRate=Number(item.views)>0?(Number(item.clicks)/Number(item.views)).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:2}):'—';
       const clickRateLabel=clickRate==='—'?'—':clickRate+'x';
-      row.setAttribute('aria-label','Ver desempenho de '+title+': '+number(item.views)+' acessos únicos, '+number(item.clicks)+' cliques e '+clickRateLabel+' cliques por acesso);
+      row.setAttribute('aria-label','Ver desempenho de '+title+': '+number(item.views)+' acessos únicos, '+number(item.clicks)+' cliques e '+clickRateLabel+' cliques por acesso');
       const selectPage=()=>{
         const select=$('click-page');
         if(![...select.options].some(option=>option.value===item.page)){const option=make('option','',title);option.value=item.page;select.append(option);}
