@@ -154,7 +154,8 @@
       const row=make('button','metric-bar-row page-ranking-card');
       row.type='button';
       row.setAttribute('aria-pressed',String(data.page===item.page));
-      row.setAttribute('aria-label','Ver desempenho de '+title+': '+number(item.views)+' acessos únicos e '+number(item.clicks)+' cliques');
+      const clickRate=Number(item.views)>0?(Number(item.clicks)/Number(item.views)).toLocaleString('pt-BR',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1}):'—';
+      row.setAttribute('aria-label','Ver desempenho de '+title+': '+number(item.views)+' acessos únicos, '+number(item.clicks)+' cliques e taxa de cliques de '+clickRate);
       const selectPage=()=>{
         const select=$('click-page');
         if(![...select.options].some(option=>option.value===item.page)){const option=make('option','',title);option.value=item.page;select.append(option);}
@@ -168,7 +169,9 @@
       access.append(make('strong','',number(item.views)),make('small','',Number(item.views)===1?'acesso único':'acessos únicos'));
       const clicks=make('span','page-ranking-value page-ranking-clicks');
       clicks.append(make('strong','',number(item.clicks)),make('small','',Number(item.clicks)===1?'clique':'cliques'));
-      values.append(access,clicks);
+      const rate=make('span','page-ranking-value page-ranking-rate');
+      rate.append(make('strong','',clickRate),make('small','','taxa de cliques'));
+      values.append(access,clicks,rate);
       row.append(heading,values);
       pageList.append(row);
     });
