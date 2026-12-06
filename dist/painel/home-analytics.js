@@ -150,11 +150,29 @@
     const pages = [...data.pages].sort((a,b)=>Number(b.views)-Number(a.views)||a.page.localeCompare(b.page));
     if (!pages.length) pageList.append(make('p','','Nenhum acesso registrado neste período.'));
     pages.forEach((item,index)=>{
-      const row = make('div','metric-bar-row');
-      const button=make('button','page-ranking-button',(index+1) + '. ' + pageName(item.page));
-      button.type='button';button.setAttribute('aria-pressed',String(data.page===item.page));
-      button.onclick=()=>{const select=$('click-page');if(![...select.options].some(option=>option.value===item.page)){const option=make('option','',pageName(item.page));option.value=item.page;select.append(option);}select.value=item.page;select.dispatchEvent(new Event('change'));};
-      row.append(button,make('strong','',number(item.views) + ' acessos'));
+      const title=pageName(item.page);
+      const row=make('button','metric-bar-row page-ranking-card');
+      row.type='button';
+      row.setAttribute('aria-pressed',String(data.page===item.page));
+      const clickRate=Number(item.views)>0?(Number(item.clicks)/Number(item.views)).toLocaleString('pt-BR',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1}):'—';
+      row.setAttribute('aria-label','Ver desempenho de '+title+': '+number(item.views)+' acessos únicos, '+number(item.clicks)+' cliques e taxa de cliques de '+clickRate);
+      const selectPage=()=>{
+        const select=$('click-page');
+        if(![...select.options].some(option=>option.value===item.page)){const option=make('option','',title);option.value=item.page;select.append(option);}
+        select.value=item.page;
+        select.dispatchEvent(new Event('change'));
+      };
+      row.onclick=selectPage;
+      const heading=make('span','page-ranking-title',(index+1)+'. '+title);
+      const values=make('span','page-ranking-values');
+      const access=make('span','page-ranking-value page-ranking-access');
+      access.append(make('strong','',number(item.views)),make('small','',Number(item.views)===1?'acesso único':'acessos únicos'));
+      const clicks=make('span','page-ranking-value page-ranking-clicks');
+      clicks.append(make('strong','',number(item.clicks)),make('small','',Number(item.clicks)===1?'clique':'cliques'));
+      const rate=make('span','page-ranking-value page-ranking-rate');
+      rate.append(make('strong','',clickRate),make('small','','taxa de cliques'));
+      values.append(access,clicks,rate);
+      row.append(heading,values);
       pageList.append(row);
     });
     $('click-total').textContent = number(data.clicks);
