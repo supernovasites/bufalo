@@ -24,30 +24,26 @@ function showActivity(){
 
 }
 
-let state=null,offset=0,busy=false;
+let busy=false;
 function draw(data){
   if(Object.hasOwn(data,'visits_today')){
     visits=Number.isSafeInteger(data.visits_today)&&data.visits_today>=0?data.visits_today:null;
     showActivity();
   }
-  state=data;
-  offset=Date.parse(data.server_now)-Date.now();
-  if(remaining) remaining.textContent=data.remaining+' cupons';
-  if(timer){const seconds=Math.max(0,Math.ceil(Date.parse(data.expires_at)-Date.now()-offset));const days=Math.ceil(seconds/86400);timer.textContent=seconds?days+' '+(days===1?'dia':'dias'):'Ofertas encerradas';}
+  if(remaining) remaining.textContent='Cupons ilimitados';
+  if(timer) timer.textContent='Sem limite para copiar';
 }
 async function refresh(){
   try{
     const response=await fetch('/api/boasfestas-coupons',{cache:'no-store'});
     if(!response.ok)throw Error('Não foi possível atualizar o cupom.');
     draw(await response.json());
-  }catch(error){if(feedback)feedback.textContent=error.message;}
+  }catch{ /* Visitor statistics must not interfere with coupon copying. */ }
 }
 async function copy(){
   if(busy)throw Error('Aguarde a cópia atual.');
   busy=true;
   try{
-    if(!state)await refresh();
-    if(!state||state.remaining<=0||Date.parse(state.expires_at)<=Date.now()+offset)throw Error('Os cupons acabaram ou as ofertas expiraram.');
     if(navigator.clipboard?.writeText&&window.isSecureContext)await navigator.clipboard.writeText('BOASFESTAS10');
     else{
       const field=document.createElement('textarea');
@@ -56,11 +52,6 @@ async function copy(){
       const copied=document.execCommand('copy');field.remove();
       if(!copied)throw Error('Não foi possível copiar o cupom.');
     }
-    const id=crypto.randomUUID?.()||String(Date.now())+'-'+Math.random().toString(16).slice(2);
-    const response=await fetch('/api/boasfestas-coupons',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});
-    const data=await response.json();
-    if(!response.ok){if(data.remaining!==undefined)draw(data);throw Error(data.error||'Não foi possível registrar o cupom.');}
-    draw(data);
     if(feedback)feedback.textContent='Cupom BOASFESTAS10 copiado!';
   }finally{busy=false;}
 }
