@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="admin.css?v=20261201-coupon-layout">
   <script src="admin.js?v=20261202-stock" defer></script>
   <script src="puzzle-admin.js?v=20261118-mochila" defer></script>
-<link rel="stylesheet" href="auction-admin.css?v=20261013-manada-offer"><script defer src="auction-admin.js?v=20261013-manada-offer"></script><link rel="stylesheet" href="script-admin.css?v=20261207"><script defer src="script-admin.js?v=20261207"></script></head>
+<link rel="stylesheet" href="auction-admin.css?v=20261013-manada-offer"><script defer src="auction-admin.js?v=20261013-manada-offer"></script><script defer src="moment-admin.js?v=20261112-auto-photos"></script></head>
 <body>
   <header class="top">
     <a class="wordmark" href="https://bufalogrowler.com.br/">BÚFALO<small>GROWLER</small></a>
@@ -20,13 +20,7 @@
     <h1>Live Búfalo.</h1>
     <p class="intro">Prepare cada encontro, atualize as informações da live e escolha quando a experiência estará disponível para a manada.</p>
 
-    <section class="card script-editor" aria-labelledby="script-title">
-<div class="eyebrow">ROTEIRO DA LIVE</div><h2 id="script-title">Quadros, produtos e sorteios</h2>
-<p>A sequência dos quadros é fixa. Troque os produtos e as pautas a cada live. Os horários dos sorteios vêm da <a href="/live/sorteio/" target="_blank" rel="noopener">página de sorteio</a>.</p>
-<form id="live-script-form"><div id="script-blocks"></div><div class="script-actions"><button class="btn orange" id="script-save" disabled>Salvar roteiro</button><button class="btn" type="button" id="script-preview" disabled>Abrir texto para copiar</button></div></form><p id="script-feedback" role="status"></p>
-</section>
-<dialog id="script-dialog" aria-labelledby="script-dialog-title"><h2 id="script-dialog-title">Roteiro da live</h2><textarea id="script-text" rows="24" readonly aria-label="Roteiro organizado para copiar"></textarea><div class="script-actions"><button type="button" class="btn orange" id="script-copy">Copiar roteiro</button><button type="button" class="btn" id="script-close">Fechar</button></div><p id="script-copy-status" role="status"></p></dialog>
-<section id="content-editor" class="dashboard">
+    <section id="content-editor" class="dashboard">
       <article class="card">
         <div class="eyebrow">CONFIGURE O ENCONTRO</div>
         <h2>Edição, cupom e data da live</h2>
@@ -68,7 +62,14 @@
         </form>
       </article>
 
-
+      <article class="card gallery-editor">
+        <div class="eyebrow">MOMENTO BG</div>
+        <h2>Fotos da manada</h2>
+        <p>Carregue até três fotos, uma em cada espaço. As três fotos alternam automaticamente na live a cada 5 segundos. As fotos enviadas entram no slide automaticamente.</p>
+        <p>JPG, PNG ou WebP de até 10 MB. A proporção original será preservada.</p>
+        <div id="gallery-slots" class="gallery-slots"></div>
+        <p id="gallery-feedback" role="status" aria-live="polite"></p>
+      </article>
     </section>
 
     <section class="card" aria-labelledby="manadacash-title">

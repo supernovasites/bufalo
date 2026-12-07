@@ -86,7 +86,7 @@ test('public markup removes acai and hero purchase buttons and distributed files
  for(const file of ['live/index.html','live/homepage-shell.js','live/admin.html','live/raffle.css','live/raffle-public.js','live/sorteio/index.html','live/sorteio/sorteio.css','live/sorteio/sorteio.js','painel/index.html'])assert.equal(read(file),read('dist/'+file));
  assert.match(read('live/raffle-public.js'),/name.textContent=text/);
  assert.match(read('painel/index.html'),/href="\/live\/sorteio\/"/);
- assert.ok(read('live/admin.html').includes('id="live-script-form"'));
+ assert.ok(!read('live/admin.html').includes('href="/live/sorteio/"'));
  const raffleHtml=read('live/sorteio/index.html');assert.ok(!raffleHtml.includes('placeholder='));assert.ok(!raffleHtml.includes('id="clear-winners"'));
  for(const slot of [1,2,3])assert.ok(raffleHtml.includes(`data-clear-slot="${slot}"`));
 });

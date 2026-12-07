@@ -156,5 +156,3 @@ Ao editar, sincronize `produtos/mundocarabinho/` com `dist/produtos/mundocarabin
 O cabeçalho compartilhado carrega `assets/menu-search.css` automaticamente quando a página ainda não o inclui, mantendo a formatação de “Ache Fácil” igual à homepage sem depender dos estilos de cada página.
 
 Na página de sorteio, os horários e as fotos dos produtos ficam abaixo da área que revela o nome. Cada um dos três sorteios aceita uma foto JPG, PNG ou WebP de até 10 MB, otimizada no navegador e publicada automaticamente ao selecionar. As fotos dos sorteios são independentes da galeria da live e aparecem nos cards com fundo branco e enquadramento sem corte.
-
-A administração da live inclui **Roteiro da live**, com 16 quadros fixos baseados na apresentação de Cris e Alex. Produtos, pautas, apresentadores e horários opcionais dos quadros ficam salvos no D1 com revisão. Os três horários de sorteio são consultados da página de sorteio ao abrir o texto; os prêmios são editáveis no roteiro. **Abrir texto para copiar** mostra o roteiro organizado em um popup e **Copiar roteiro** copia o texto. O antigo gerenciador **Fotos da manada** foi removido da administração.

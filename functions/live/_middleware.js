@@ -3,7 +3,6 @@ import {couponStock, ensureStock, claimCoupon, liveActivity} from '../../lib/liv
 import {backpackOfferTable, editionTable, moment, momentTable} from '../../lib/live-content.js';
 import {manadacashEnabled, manadacashTable, content, gallery, validDate, photoResponse, savePhoto, readLimited, challengeIds, challengeTable, challengeDiscountTable} from '../../lib/live-content.js';
 import {handleAuction} from '../../lib/live-auction.js';
-import {handleLiveScript} from '../../lib/live-script.js';
 import {handleRaffle} from '../../lib/live-raffle.js';
 import {renderChallengeProductOffers} from '../../lib/live-product-offers.js';
 const encoder = new TextEncoder();
@@ -69,7 +68,6 @@ async function handle(context) {
   if (path.startsWith('/live/api/')) {
     if (!env.LIVE_DB) return json({error:'O painel ainda não foi configurado no servidor.'},503);
     const db = env.LIVE_DB;
-    if(path==='/live/api/script')return handleLiveScript(request,db,()=>authenticated(request,db));
     if(path==='/live/api/raffle'||path.startsWith('/live/api/raffle/'))return handleRaffle(request,db,()=>authenticated(request,db));
     if(path==='/live/api/auction'||path.startsWith('/live/api/auction/'))return handleAuction(request,db,()=>authenticated(request,db));
     const gallerySlot=path.match(/^\/live\/api\/gallery\/([1-3])$/)?.[1];
