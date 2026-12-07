@@ -11,6 +11,8 @@
       const data=await response.json();
       root.querySelectorAll('[data-winner-slot]').forEach(card=>{
         const winner=data.winners.find(item=>item.slot===Number(card.dataset.winnerSlot));
+        const time=data.schedule?.[Number(card.dataset.winnerSlot)-1];
+        if(time)card.querySelector('.winner-time').textContent=card.dataset.winnerSlot+'º sorteio · às '+time.replace(':','h').replace(/h00$/,'h');
         const name=card.querySelector('.winner-name');
         const text=winner?.name||'Quem será o próximo nome da Manada?';
         if(name.textContent!==text)name.textContent=text;

@@ -70,7 +70,7 @@ A trilha longa da mesa está em `live/mesadj/sons/trilha-live.m4a`, convertida p
 
 ## Sorteios da live
 
-Em `/painel/`, use **Abrir página de sorteio** para acessar `/live/sorteio/`, protegida pela mesma sessão administrativa. Cole até 5.000 nomes, um por linha, e clique em **Sortear**. **Sortear novamente** troca o candidato sem publicá-lo; **Confirmar sorteado** publica o nome e o troféu no primeiro espaço vazio: 1º às 15h15, 2º às 16h e 3º às 16h40. Os horários são informativos; a equipe conduz e confirma cada sorteio.
+Em `/painel/`, use **Abrir página de sorteio** para acessar `/live/sorteio/`, protegida pela mesma sessão administrativa. Cole até 5.000 nomes, um por linha, e clique em **Sortear**. **Sortear novamente** troca o candidato sem publicá-lo; **Confirmar sorteado** publica o nome e o troféu no primeiro espaço vazio: 1º às 15h15, 2º às 16h e 3º às 16h40. Em **Horários dos sorteios**, defina os três horários e clique em **Salvar horários**; a página de sorteio e os cards da live usam essa mesma configuração. Os valores iniciais são 15h15, 16h e 16h40. Os horários são informativos; a equipe conduz e confirma cada sorteio.
 
 A confirmação abre uma comemoração com fogos dourados e uma fanfarra sintetizada no navegador, com opção de desligar o som e respeito à preferência de movimento reduzido. Nomes repetidos contam uma vez e ganhadores confirmados ficam fora dos sorteios seguintes. **Limpar nomes** apaga participantes e candidato; Cada ganhador tem seu próprio botão **Limpar sorteado**, que remove apenas aquele resultado da administração e da live. Os outros ganhadores e a lista de participantes são preservados; o próximo sorteio preenche o primeiro espaço vazio.
 

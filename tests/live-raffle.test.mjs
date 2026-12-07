@@ -90,3 +90,24 @@ test('public markup removes acai and hero purchase buttons and distributed files
  const raffleHtml=read('live/sorteio/index.html');assert.ok(!raffleHtml.includes('placeholder='));assert.ok(!raffleHtml.includes('id="clear-winners"'));
  for(const slot of [1,2,3])assert.ok(raffleHtml.includes(`data-clear-slot="${slot}"`));
 });
+
+test('schedule updates publish all three times, validate input and preserve the draw',async()=>{
+ const db=database(),cookie=await admin(db);
+ let state=await(await call(db,'/live/api/raffle/admin',undefined,cookie)).json();
+ assert.deepEqual(state.schedule,['15:15','16:00','16:40']);
+ state=await action(db,cookie,state,'draw',{names:'Ana'});
+ const before=state;
+ state=await action(db,cookie,state,'schedule',{schedule:['17:05','18:00','23:59']});
+ assert.equal(state.candidate,before.candidate);assert.deepEqual(state.participants,before.participants);assert.deepEqual(state.winners,before.winners);
+ assert.deepEqual((await(await call(db)).json()).schedule,['17:05','18:00','23:59']);
+ for(const schedule of [[],['24:00','16:00','17:00'],['1:00','16:00','17:00'],['12:60','16:00','17:00'],[null,'16:00','17:00']])assert.equal((await call(db,'/live/api/raffle/admin',{action:'schedule',revision:state.revision,schedule},cookie)).status,400);
+ assert.equal((await call(db,'/live/api/raffle/admin',{action:'schedule',revision:before.revision,schedule:['12:00','13:00','14:00']},cookie)).status,409);
+ state=await action(db,cookie,state,'confirm');assert.deepEqual(state.schedule,['17:05','18:00','23:59']);
+ db.sql.close();
+});
+test('existing raffle database gains schedules without losing a winner',async()=>{
+ const db=database(),cookie=await admin(db);
+ db.sql.exec(`CREATE TABLE live_raffle(id INTEGER PRIMARY KEY,revision INTEGER DEFAULT 0,participants TEXT DEFAULT '[]',candidate TEXT,winners TEXT DEFAULT '[]');INSERT INTO live_raffle(id,winners) VALUES(1,'[{"slot":1,"name":"Ana"}]');`);
+ const state=await(await call(db,'/live/api/raffle/admin',undefined,cookie)).json();
+ assert.deepEqual(state.schedule,['15:15','16:00','16:40']);assert.equal(state.winners[0].name,'Ana');db.sql.close();
+});
