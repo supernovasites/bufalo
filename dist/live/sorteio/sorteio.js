@@ -1,7 +1,7 @@
 (() => {
   const $=id=>document.getElementById(id);
   let state, busy=true, audio, animation;
-  const controls=['draw','clear-names','confirm','names','schedule-1','schedule-2','schedule-3','save-schedule'];
+  const controls=['draw','clear-names','confirm','names','schedule-1','schedule-2','schedule-3','save-schedule','product-photo-1','product-photo-2','product-photo-3'];
   const feedback=(text,error=false)=>{ $('feedback').textContent=text; $('feedback').classList.toggle('error',error); };
   let inkKey=null,inkRevealed=false,lastInkPoint=null;
   let claimInterval=null,claimDeadline=0,claimKey=null;
@@ -88,6 +88,10 @@
   function render() {
     controls.forEach(id=>$(id).disabled=busy||!state);
     if(!state)return;
+    for(const slot of [1,2,3]){
+      const photo=state.photos?.find(photo=>photo.slot===slot),preview=$('product-preview-'+slot);
+      preview.hidden=!photo;if(photo&&preview.getAttribute('src')!==photo.url)preview.src=photo.url;
+    }
     const complete=state.winners.length===3;
     const edited=$('names').value!==state.participants.join('\n');
     $('draw').disabled=busy||complete||!$('names').value.trim();
@@ -252,6 +256,22 @@
       feedback(error.message,true);
     } finally {busy=false;render();}
   }
+  for(const slot of [1,2,3])$('product-photo-'+slot).addEventListener('change',async event=>{
+    const file=event.target.files?.[0],status=$('photo-status-'+slot);
+    if(!file||busy)return;
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024){status.textContent='Escolha JPG, PNG ou WebP de até 10 MB.';return;}
+    busy=true;render();status.textContent='Preparando e publicando foto…';
+    try{
+      const bitmap=await createImageBitmap(file),scale=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));
+      const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+      const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+      let blob;for(const quality of [.86,.72,.56,.4]){blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));if(blob&&blob.size<=800000)break;}
+      if(!blob||blob.size>800000)throw Error('Escolha uma foto menor.');
+      const response=await fetch('/live/api/raffle/photo/'+slot,{method:'POST',headers:{'Content-Type':'image/jpeg'},body:blob});
+      const result=await response.json();if(!response.ok)throw Error(result.error||'Não foi possível publicar a foto.');
+      await load(true);status.textContent='Foto publicada na live.';
+    }catch(error){status.textContent=error.message;}finally{busy=false;event.target.value='';render();}
+  });
   $('schedule-form').addEventListener('submit',event=>{event.preventDefault();act('schedule',{schedule:[1,2,3].map(slot=>$('schedule-'+slot).value)});});
   $('sound').addEventListener('change',()=>{if(!$('sound').checked){stopSound('countdown');stopSound('reveal');stopSound('celebration');stopSound('timeout');stopSound('waiting');}else {prepareSound();if(claimInterval)playSound('waiting');}});
   $('names').addEventListener('input',render);

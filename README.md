@@ -154,3 +154,5 @@ A Mesa DJ inclui Jean Roch · Can You Feel It, California · The OC (abertura co
 Ao editar, sincronize `produtos/mundocarabinho/` com `dist/produtos/mundocarabinho/`, assim como `_redirects` e `sitemap.xml`. Referências de direção visual: OOLY (https://www.ooly.com/) e Meri Meri (https://merimeri.com/pages/toys), com identidade e materiais próprios da Carabinho Kids.
 
 O cabeçalho compartilhado carrega `assets/menu-search.css` automaticamente quando a página ainda não o inclui, mantendo a formatação de “Ache Fácil” igual à homepage sem depender dos estilos de cada página.
+
+Na página de sorteio, os horários e as fotos dos produtos ficam abaixo da área que revela o nome. Cada um dos três sorteios aceita uma foto JPG, PNG ou WebP de até 10 MB, otimizada no navegador e publicada automaticamente ao selecionar. As fotos dos sorteios são independentes da galeria da live e aparecem nos cards com fundo branco e enquadramento sem corte.

@@ -111,3 +111,27 @@ test('existing raffle database gains schedules without losing a winner',async()=
  const state=await(await call(db,'/live/api/raffle/admin',undefined,cookie)).json();
  assert.deepEqual(state.schedule,['15:15','16:00','16:40']);assert.equal(state.winners[0].name,'Ana');db.sql.close();
 });
+
+test('raffle product photos require admin, validate images and publish independently per slot',async()=>{
+ const db=database(),cookie=await admin(db);
+ const upload=(slot,bytes,type='image/png',auth=cookie,source=origin)=>onRequest({request:new Request(origin+'/live/api/raffle/photo/'+slot,{method:'POST',headers:{Origin:source,Cookie:auth,'Content-Type':type},body:bytes}),env:{LIVE_DB:db},next:async()=>new Response('next')});
+ const png=new Uint8Array([137,80,78,71,13,10,26,10,0,0,0,0]);
+ assert.equal((await upload(1,png,'image/png','')).status,401);
+ assert.equal((await upload(1,png,'image/png',cookie,'https://other.test')).status,403);
+ assert.equal((await upload(1,png,'image/svg+xml')).status,415);
+ assert.equal((await upload(1,new Uint8Array(12))).status,400);
+ assert.equal((await upload(1,png)).status,200);assert.equal((await upload(2,png)).status,200);
+ const state=await(await call(db)).json();assert.equal(state.photos.length,2);assert.equal(state.photos[0].slot,1);assert.equal(state.photos[1].slot,2);
+ const photo=await call(db,'/live/api/raffle/photo/1');assert.equal(photo.status,200);assert.equal(photo.headers.get('Content-Type'),'image/png');assert.deepEqual(new Uint8Array(await photo.arrayBuffer()),png);
+ assert.equal((await call(db,'/live/api/raffle/photo/3')).status,404);
+ assert.ok(!JSON.stringify(state).includes('photo_type'));assert.deepEqual(state.winners,[]);
+ assert.equal((await upload(1,png)).status,200);assert.notEqual((await(await call(db)).json()).photos[0].url,state.photos[0].url);
+ db.sql.close();
+});
+
+test('schedule and product upload fields sit below the drawing stage and above results',()=>{
+ const html=readFileSync('live/sorteio/index.html','utf8');
+ assert(html.indexOf('id="schedule-form"')>html.indexOf('id="candidate"'));
+ assert(html.indexOf('id="schedule-form"')<html.indexOf('class="result-grid"'));
+ for(const slot of [1,2,3])for(const id of ['schedule-','product-photo-','product-preview-','photo-status-'])assert(html.includes('id="'+id+slot+'"'));
+});

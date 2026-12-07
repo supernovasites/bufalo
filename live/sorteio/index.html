@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Sorteios da Manada · Búfalo Growler</title>
-<link rel="stylesheet" href="/live/sorteio/sorteio.css?v=20261207-schedule">
-<script src="/live/sorteio/sorteio.js?v=20261207-schedule" defer></script>
+<link rel="stylesheet" href="/live/sorteio/sorteio.css?v=20261207-products">
+<script src="/live/sorteio/sorteio.js?v=20261207-products" defer></script>
 </head>
 <body>
 <header><a class="brand" href="/painel/">BÚFALO <small>GROWLER</small></a><nav aria-label="Administração"><a href="/painel/">Voltar ao painel</a><a href="/live/" target="_blank" rel="noopener">Abrir live ↗</a></nav></header>
@@ -40,17 +40,23 @@
 </div>
 </section>
 </div>
-<p id="feedback" role="status" aria-live="polite">Carregando sorteios…</p>
-<section class="results" aria-labelledby="results-title"><div class="results-heading"><div><span class="step">03 · GANHADORES DA LIVE</span><h2 id="results-title">A Manada celebra com vocês.</h2></div></div>
-<form id="schedule-form" class="panel">
-<h3>Horários dos sorteios</h3>
-<p>Salve os horários para atualizar os cards desta página e da live.</p>
+<form id="schedule-form" class="panel" aria-labelledby="schedule-title">
+<h3 id="schedule-title">Horários e produtos dos sorteios</h3>
+<p>Salve os horários para atualizar os cards da live. Ao selecionar uma foto, ela será publicada automaticamente.</p>
 <div class="actions">
 <label>1º sorteio <input id="schedule-1" type="time" required disabled></label>
 <label>2º sorteio <input id="schedule-2" type="time" required disabled></label>
 <label>3º sorteio <input id="schedule-3" type="time" required disabled></label>
 <button id="save-schedule" type="submit" disabled>Salvar horários</button>
+</div>
+<div class="raffle-photo-fields">
+<div><label for="product-photo-1">Foto do produto · 1º sorteio</label><input id="product-photo-1" type="file" accept="image/jpeg,image/png,image/webp" disabled><img id="product-preview-1" class="raffle-product-preview" alt="Produto do 1º sorteio" hidden><p id="photo-status-1" role="status"></p></div>
+<div><label for="product-photo-2">Foto do produto · 2º sorteio</label><input id="product-photo-2" type="file" accept="image/jpeg,image/png,image/webp" disabled><img id="product-preview-2" class="raffle-product-preview" alt="Produto do 2º sorteio" hidden><p id="photo-status-2" role="status"></p></div>
+<div><label for="product-photo-3">Foto do produto · 3º sorteio</label><input id="product-photo-3" type="file" accept="image/jpeg,image/png,image/webp" disabled><img id="product-preview-3" class="raffle-product-preview" alt="Produto do 3º sorteio" hidden><p id="photo-status-3" role="status"></p></div>
 </div></form>
+<p id="feedback" role="status" aria-live="polite">Carregando sorteios…</p>
+<section class="results" aria-labelledby="results-title"><div class="results-heading"><div><span class="step">03 · GANHADORES DA LIVE</span><h2 id="results-title">A Manada celebra com vocês.</h2></div></div>
+
 <div class="result-grid">
 <article data-slot="1"><p>1º sorteio · às 15h15</p><span aria-hidden="true">🏆</span><h3>Aguardando sorteio</h3><button type="button" class="secondary" data-clear-slot="1" disabled>Limpar 1º sorteado</button></article>
 <article data-slot="2"><p>2º sorteio · às 16h</p><span aria-hidden="true">🏆</span><h3>Aguardando sorteio</h3><button type="button" class="secondary" data-clear-slot="2" disabled>Limpar 2º sorteado</button></article>
