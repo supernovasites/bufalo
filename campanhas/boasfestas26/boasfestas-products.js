@@ -39,7 +39,7 @@
       await copyCoupon();
       const label = couponButton.querySelector('span');
       if (label) label.textContent = 'Cupom copiado';
-      if (couponStatus) couponStatus.textContent = 'BOASFESTAS10 copiado.';
+      if (couponStatus) couponStatus.textContent = 'Cupom copiado';
       window.setTimeout(() => {
         if (label) label.textContent = 'Copiar cupom';
         couponButton.disabled = false;

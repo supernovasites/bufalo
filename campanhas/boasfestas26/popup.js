@@ -35,8 +35,8 @@
   popupCopyButton?.addEventListener('click', async () => {
     try {
       await copyText(coupon);
-      if (popupCopyButton) popupCopyButton.textContent = coupon;
-      if (status) status.textContent = `Cupom ${coupon} copiado.`;
+      if (popupCopyButton) popupCopyButton.textContent = 'Cupom copiado';
+      if (status) status.textContent = 'Cupom copiado';
       window.setTimeout(closePopup, 1000);
     } catch {
       if (popupCopyButton) popupCopyButton.textContent = coupon;
