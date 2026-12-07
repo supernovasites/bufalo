@@ -4,3 +4,7 @@
 
 /* Center the draw details beneath the product photo. */
 .live-luxe .live-winners .winner-card{text-align:center;padding:22px 20px}.live-luxe .live-winners .winner-time{font-size:clamp(16px,1.4vw,19px);line-height:1.4}.live-luxe .live-winners .winner-trophy{display:block;float:none;margin:12px auto 8px;font-size:30px;line-height:1.2}.live-luxe .live-winners .winner-name{max-width:32ch;margin:10px auto 8px;font-size:clamp(21px,1.8vw,26px);line-height:1.3;text-wrap:balance}.live-luxe .live-winners .winner-status{display:block;font-size:clamp(14px,1.1vw,16px);line-height:1.5;text-wrap:balance}
+
+/* Compact prizes: photo beside centered details on desktop. */
+@media(min-width:681px){.live-luxe .live-winners .winner-card{display:flex;align-items:center;justify-content:center;gap:20px;padding:16px 20px}.live-luxe .live-winners .winner-product{flex:0 0 140px;width:140px;height:140px;padding:4px;margin:0}.live-luxe .live-winners .winner-details{flex:1;min-width:0;text-align:center}.live-luxe .live-winners .winner-trophy{font-size:24px;margin:7px auto 5px}.live-luxe .live-winners .winner-name{font-size:clamp(20px,1.6vw,24px);margin:6px auto}.live-luxe .live-winners .winner-status{font-size:14px}}
+@media(max-width:680px){.live-luxe .live-winners .winner-card{padding:14px 16px}.live-luxe .live-winners .winner-product{width:110px;height:100px;padding:3px;margin:0 auto 10px}.live-luxe .live-winners .winner-trophy{font-size:24px;margin:7px auto 5px}}
