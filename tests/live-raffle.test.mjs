@@ -129,9 +129,9 @@ test('raffle product photos require admin, validate images and publish independe
  db.sql.close();
 });
 
-test('schedule and product upload fields sit below the drawing stage and above results',()=>{
+test('schedule and product upload fields sit below the live winners',()=>{
  const html=readFileSync('live/sorteio/index.html','utf8');
  assert(html.indexOf('id="schedule-form"')>html.indexOf('id="candidate"'));
- assert(html.indexOf('id="schedule-form"')<html.indexOf('class="result-grid"'));
+ assert(html.indexOf('id="schedule-form"')>html.indexOf('class="result-grid"'));
  for(const slot of [1,2,3])for(const id of ['schedule-','product-photo-','product-preview-','photo-status-'])assert(html.includes('id="'+id+slot+'"'));
 });
