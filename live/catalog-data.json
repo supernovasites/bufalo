@@ -87,7 +87,13 @@
       "title": "Carabinho Kids",
       "url": "https://loja.bufalogrowler.com.br/carabinho-kids",
       "products": [
-        "https://loja.bufalogrowler.com.br/copo-carabinho-350ml"
+        "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+        "https://loja.bufalogrowler.com.br/copo-carabinho-350ml",
+        "https://loja.bufalogrowler.com.br/pote-termico-carabinho-473-ml-creme",
+        "https://loja.bufalogrowler.com.br/garrafa-carabinho-550ml",
+        "https://loja.bufalogrowler.com.br/garrafa-carabinho-baby350ml",
+        "https://loja.bufalogrowler.com.br/bone-americano-carabinho-verde",
+        "https://loja.bufalogrowler.com.br/bone-americano-carabinho-rosa"
       ]
     },
     {
@@ -9441,6 +9447,523 @@
           "imageAvailable": true
         }
       ]
+    },
+    {
+      "name": "Garrafa Buba Kids 355ml",
+      "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+      "cards": [
+        {
+          "name": "Garrafa Buba Kids 355ml",
+          "label": "Coral/Preto",
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/381739500/9d24c32f88b9445d90d599f97c79261e-3idaz4cwag.png",
+          "imageSource": "store_verified",
+          "sku": "BubaKids-laranja",
+          "skus": [
+            "BubaKids-laranja"
+          ],
+          "variationIds": [
+            "546664"
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "buba-kids-355ml--546664",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Buba Kids 355ml",
+          "label": "Olive Green/Olive Green",
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/381739500/carabinho-pistache-kltrxalbn7.png",
+          "imageSource": "store_verified",
+          "sku": "BubaKids-pistache",
+          "skus": [
+            "BubaKids-pistache"
+          ],
+          "variationIds": [
+            "1069625"
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "buba-kids-355ml--1069625",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Buba Kids 355ml",
+          "label": "Gorse/Preto",
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/381739500/540dc873b05f4cc78694095e7b5d132d-p12rco1dp9.png",
+          "imageSource": "store_verified",
+          "sku": "BubaKids-amarpto",
+          "skus": [
+            "BubaKids-amarpto"
+          ],
+          "variationIds": [
+            "493930"
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "buba-kids-355ml--493930",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Buba Kids 355ml",
+          "label": "Preto/Preto",
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/381739500/carabinho-preta-e95i12wcat.png",
+          "imageSource": "store_verified",
+          "sku": "BubaKids-preto",
+          "skus": [
+            "BubaKids-preto"
+          ],
+          "variationIds": [
+            "38301"
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "buba-kids-355ml--38301",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Buba Kids 355ml",
+          "label": "Melanie/Melanie",
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/381739500/carabinho-nuvem-gk2m9xisrk.png",
+          "imageSource": "store_verified",
+          "sku": "BubaKids-nuvem",
+          "skus": [
+            "BubaKids-nuvem"
+          ],
+          "variationIds": [
+            "1450222"
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "buba-kids-355ml--1450222",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Buba Kids 355ml",
+          "label": "Persian Pink/Persian Pink",
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/381739500/carabinho-pitaya-qte48xtmsw.png",
+          "imageSource": "store_verified",
+          "sku": "BubaKids-pitaya",
+          "skus": [
+            "BubaKids-pitaya"
+          ],
+          "variationIds": [
+            "762609"
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "buba-kids-355ml--762609",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Buba Kids 355ml",
+          "label": "Tropical Blue/Tropical Blue",
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/381739500/buba-kids-c-u-i30jl4xier.png",
+          "imageSource": "store_verified",
+          "sku": "BubaKids-ceu",
+          "skus": [
+            "BubaKids-ceu"
+          ],
+          "variationIds": [
+            "884136"
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "buba-kids-355ml--884136",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Buba Kids 355ml",
+          "label": "Saddle/Saddle",
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/381739500/buba-kids-chocolate-e1k1mz1q0z.png",
+          "imageSource": "store_verified",
+          "sku": "BubaKids-choc",
+          "skus": [
+            "BubaKids-choc"
+          ],
+          "variationIds": [
+            "2016280"
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "buba-kids-355ml--2016280",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Buba Kids 355ml",
+          "label": "Barley White/Barley White",
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/381739500/buba-kids-creme-488bftva3g.png",
+          "imageSource": "store_verified",
+          "sku": "BubaKids-creme",
+          "skus": [
+            "BubaKids-creme"
+          ],
+          "variationIds": [
+            "479585"
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "buba-kids-355ml--479585",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Buba Kids 355ml",
+          "label": "Tawny Port/Tawny Port",
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/381739500/buba-kids-magenta-0awefvc1ty.png",
+          "imageSource": "store_verified",
+          "sku": "BubaKids-Mag",
+          "skus": [
+            "BubaKids-Mag"
+          ],
+          "variationIds": [
+            "1824393"
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "buba-kids-355ml--1824393",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        }
+      ],
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "name": "Pote Térmico Carabinho 500ml Creme",
+      "url": "https://loja.bufalogrowler.com.br/pote-termico-carabinho-473-ml-creme",
+      "cards": [
+        {
+          "name": "Pote Térmico Carabinho 500ml Creme",
+          "label": "Modelo único",
+          "url": "https://loja.bufalogrowler.com.br/pote-termico-carabinho-473-ml-creme",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/405554542/pote-carabinho-c0364388-sw9pu76leh.png",
+          "imageSource": "store_verified",
+          "sku": "POTECAR",
+          "skus": [
+            "POTECAR"
+          ],
+          "variationIds": [
+            ""
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "pote-termico-carabinho-473-ml-creme--405554542",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        }
+      ],
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "name": "Garrafa Carabinho 550ml",
+      "url": "https://loja.bufalogrowler.com.br/garrafa-carabinho-550ml",
+      "cards": [
+        {
+          "name": "Garrafa Carabinho 550ml",
+          "label": "Persian Blue",
+          "url": "https://loja.bufalogrowler.com.br/garrafa-carabinho-550ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/405578358/-editar-carabinho-_-bubakids-4-674bf8f1-406oc1m7yn.png",
+          "imageSource": "store_verified",
+          "sku": "GCAR-ROYAL",
+          "skus": [
+            "GCAR-ROYAL"
+          ],
+          "variationIds": [
+            "425404"
+          ],
+          "sizes": [],
+          "prices": [
+            195
+          ],
+          "price": 195,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "garrafa-carabinho-550ml--425404",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Carabinho 550ml",
+          "label": "Pink Salmon",
+          "url": "https://loja.bufalogrowler.com.br/garrafa-carabinho-550ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/405578358/-editar-carabinho-_-bubakids-5-94193bd0-lro0mvt5zr.png",
+          "imageSource": "store_verified",
+          "sku": "GCAR-CHICLE",
+          "skus": [
+            "GCAR-CHICLE"
+          ],
+          "variationIds": [
+            "426713"
+          ],
+          "sizes": [],
+          "prices": [
+            195
+          ],
+          "price": 195,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "garrafa-carabinho-550ml--426713",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        }
+      ],
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "name": "Garrafa Carabinho Baby 350ml",
+      "url": "https://loja.bufalogrowler.com.br/garrafa-carabinho-baby350ml",
+      "cards": [
+        {
+          "name": "Garrafa Carabinho Baby 350ml",
+          "label": "Aqua Island",
+          "url": "https://loja.bufalogrowler.com.br/garrafa-carabinho-baby350ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404515005/3-6e46ebfe-zxhhoe7dp3.png",
+          "imageSource": "store_verified",
+          "sku": "GCARBB-verde",
+          "skus": [
+            "GCARBB-verde"
+          ],
+          "variationIds": [
+            "426015"
+          ],
+          "sizes": [],
+          "prices": [
+            220
+          ],
+          "price": 220,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "garrafa-carabinho-baby350ml--426015",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Carabinho Baby 350ml",
+          "label": "Malibu",
+          "url": "https://loja.bufalogrowler.com.br/garrafa-carabinho-baby350ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404515005/4-cbafd036-o8ifh525pf.png",
+          "imageSource": "store_verified",
+          "sku": "GCARBB-azul",
+          "skus": [
+            "GCARBB-azul"
+          ],
+          "variationIds": [
+            "425846"
+          ],
+          "sizes": [],
+          "prices": [
+            220
+          ],
+          "price": 220,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "garrafa-carabinho-baby350ml--425846",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Carabinho Baby 350ml",
+          "label": "Kobi",
+          "url": "https://loja.bufalogrowler.com.br/garrafa-carabinho-baby350ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404515005/2-01316f25-eywp48dwyq.png",
+          "imageSource": "store_verified",
+          "sku": "GCARBB-rosa",
+          "skus": [
+            "GCARBB-rosa"
+          ],
+          "variationIds": [
+            "426433"
+          ],
+          "sizes": [],
+          "prices": [
+            220
+          ],
+          "price": 220,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "garrafa-carabinho-baby350ml--426433",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Carabinho Baby 350ml",
+          "label": "Spindle",
+          "url": "https://loja.bufalogrowler.com.br/garrafa-carabinho-baby350ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404515005/5-a75f1cd9-j4l4e28y23.png",
+          "imageSource": "store_verified",
+          "sku": "GCARBB-azclar",
+          "skus": [
+            "GCARBB-azclar"
+          ],
+          "variationIds": [
+            "426131"
+          ],
+          "sizes": [],
+          "prices": [
+            220
+          ],
+          "price": 220,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "garrafa-carabinho-baby350ml--426131",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        }
+      ],
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "name": "Boné Carabinho Americano Verde",
+      "url": "https://loja.bufalogrowler.com.br/bone-americano-carabinho-verde",
+      "cards": [
+        {
+          "name": "Boné Carabinho Americano Verde",
+          "label": "Modelo único",
+          "url": "https://loja.bufalogrowler.com.br/bone-americano-carabinho-verde",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/234152115/carabinho-cdf7t1ocmn.png",
+          "imageSource": "store_verified",
+          "sku": "carabin-verde",
+          "skus": [
+            "carabin-verde"
+          ],
+          "variationIds": [
+            ""
+          ],
+          "sizes": [],
+          "prices": [
+            100
+          ],
+          "price": 100,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "bone-americano-carabinho-verde--234152115",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        }
+      ],
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "name": "Boné Carabinho Americano Rosa",
+      "url": "https://loja.bufalogrowler.com.br/bone-americano-carabinho-rosa",
+      "cards": [
+        {
+          "name": "Boné Carabinho Americano Rosa",
+          "label": "Modelo único",
+          "url": "https://loja.bufalogrowler.com.br/bone-americano-carabinho-rosa",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/234151904/carabinho-3-vtotkyb9fp.png",
+          "imageSource": "store_verified",
+          "sku": "carabin-rosa",
+          "skus": [
+            "carabin-rosa"
+          ],
+          "variationIds": [
+            ""
+          ],
+          "sizes": [],
+          "prices": [
+            100
+          ],
+          "price": 100,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "bone-americano-carabinho-rosa--234151904",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true
+        }
+      ],
+      "checkedAt": "2026-12-07"
     }
   ],
   "priceVerification": {
