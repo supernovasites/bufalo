@@ -4,3 +4,6 @@
 
 .live-luxe .challenge-reward .challenge-scenery{margin:0 0 16px;padding:12px 14px;border-left:4px solid #987020;border-radius:4px;background:#f4ebd8;color:#354839;font-size:13px;line-height:1.5}
 .live-luxe .challenge-reward .challenge-scenery strong{display:inline;margin:0;font-size:16px;font-weight:800;color:#765013}
+
+/* Let the puzzle fill its own challenge frame. */
+.live-luxe .manada-challenge{padding:20px 16px!important;align-items:stretch;justify-content:flex-start}.live-luxe .manada-challenge .challenge-panel{width:100%;max-width:none;min-width:0}.live-luxe .manada-challenge .puzzle-board{width:100%;max-width:none;box-sizing:border-box;margin-left:0;margin-right:0}.live-luxe .manada-challenge .challenge-heading{margin-bottom:12px}@media(max-width:740px){.live-luxe .manada-challenge{padding:16px 10px!important}}
