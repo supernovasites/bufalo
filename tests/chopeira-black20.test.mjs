@@ -7,7 +7,7 @@ const read=p=>readFileSync(new URL(p,root),'utf8');
 test('chopeira offers show regular and ONTAP10 prices without weekend overwrite',()=>{
  const html=read('produtos/chopeira/index.html');
  const offers=[...html.matchAll(/<div class="black20-offer" data-black20-original="([\d.]+)">([\s\S]*?)<\/div>/g)];
- assert.equal(offers.length,20);
+ assert.equal(offers.length,22);
  for(const [,original,body] of offers){
   const currency=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
   if(Number(original)!==1650)assert.ok(body.includes('<s>'+currency(Number(original))+'</s>'));
@@ -44,7 +44,7 @@ test('2L variants show 1245 regular and 1120.50 with coupon; removed campaign po
  const html=read('produtos/chopeira/index.html');
  assert.equal((html.match(/data-black20-original="1245"/g)||[]).length,6);
  assert.equal((html.match(/R\$\s*1\.120,50/g)||[]).length,6);
- assert.equal((html.match(/class="black20-condition"/g)||[]).length,18);
+ assert.equal((html.match(/class="black20-condition"/g)||[]).length,20);
  assert.doesNotMatch(html,/<dialog class="black20-popup"/);
  assert.doesNotMatch(html,/src="black20-popup.js/);
  for(const f of ['black20-popup.js','images/404795468.webp']){
@@ -83,4 +83,9 @@ test('kit color changes keep the ONTAP10 discount and cent rounding',()=>{
  const group={closest:s=>s==='.mestre-kit-sale'?card:null,querySelectorAll:()=>[button],querySelector:()=>label};
  vm.runInNewContext(source.slice(start,end),{Intl,URL,document:{querySelectorAll:()=>[group]}});
  click();assert.equal(discount.textContent,new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(1647));assert.equal(new URL(link.href).searchParams.get('sku'),'kit-preto');
+});
+
+test('glass growlers appear in the accessories rail with matching product links and coupon prices',()=>{
+ const html=read('produtos/chopeira/index.html');
+ for(const [id,slug,price] of [['vidro-1900','growler-de-vidro-1900ml',95],['vidro-1100','growler-de-vidro-1100ml',35]]){const card=html.match(new RegExp('<section[^>]*aria-labelledby="part-title-'+id+'"[\\s\\S]*?</section>'))?.[0];assert.ok(card);assert.ok(card.includes('href="https://loja.bufalogrowler.com.br/'+slug+'"'));assert.ok(card.includes('data-black20-original="'+price+'"'));assert.ok(card.includes('ONTAP10'));assert.ok(card.includes('cdn.awsli.com.br/800x800/'));}
 });
