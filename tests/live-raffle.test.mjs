@@ -126,6 +126,11 @@ test('raffle product photos require admin, validate images and publish independe
  assert.equal((await call(db,'/live/api/raffle/photo/3')).status,404);
  assert.ok(!JSON.stringify(state).includes('photo_type'));assert.deepEqual(state.winners,[]);
  assert.equal((await upload(1,png)).status,200);assert.notEqual((await(await call(db)).json()).photos[0].url,state.photos[0].url);
+ const remove=(auth=cookie,source=origin)=>upload(1,JSON.stringify({action:'remove'}),'application/json',auth,source);
+ assert.equal((await remove('')).status,401);assert.equal((await remove(cookie,'https://other.test')).status,403);
+ assert.equal((await remove()).status,200);assert.equal((await call(db,'/live/api/raffle/photo/1')).status,404);
+ assert.deepEqual((await(await call(db)).json()).photos.map(photo=>photo.slot),[2]);
+ assert.equal((await remove()).status,200);
  db.sql.close();
 });
 

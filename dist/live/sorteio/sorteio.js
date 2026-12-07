@@ -90,6 +90,7 @@
     if(!state)return;
     for(const slot of [1,2,3]){
       const photo=state.photos?.find(photo=>photo.slot===slot),preview=$('product-preview-'+slot);
+      $('remove-photo-'+slot).disabled=busy||!photo;
       preview.hidden=!photo;if(photo&&preview.getAttribute('src')!==photo.url)preview.src=photo.url;
     }
     const complete=state.winners.length===3;
@@ -256,6 +257,15 @@
       feedback(error.message,true);
     } finally {busy=false;render();}
   }
+  for(const slot of [1,2,3])$('remove-photo-'+slot).addEventListener('click',async()=>{
+    if(busy||!state)return;
+    busy=true;render();const status=$('photo-status-'+slot);status.textContent='Excluindo foto…';
+    try{
+      const response=await fetch('/live/api/raffle/photo/'+slot,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'remove'})});
+      const result=await response.json();if(!response.ok)throw Error(result.error||'Não foi possível excluir a foto.');
+      await load(true);status.textContent='Foto excluída da live.';
+    }catch(error){status.textContent=error.message;}finally{busy=false;render();}
+  });
   for(const slot of [1,2,3])$('product-photo-'+slot).addEventListener('change',async event=>{
     const file=event.target.files?.[0],status=$('photo-status-'+slot);
     if(!file||busy)return;
