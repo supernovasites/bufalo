@@ -39,7 +39,7 @@
       await copyCoupon();
       const label = couponButton.querySelector('span');
       if (label) label.textContent = 'Cupom copiado';
-      if (couponStatus) couponStatus.textContent = 'Cupom copiado';
+      if (couponStatus) couponStatus.textContent = '';
       window.setTimeout(() => {
         if (label) label.textContent = 'Copiar cupom';
         couponButton.disabled = false;
@@ -60,7 +60,7 @@
     buyLink.setAttribute('aria-busy', 'true');
     try {
       await copyCoupon();
-      if (couponStatus) couponStatus.textContent = 'BOASFESTAS10 copiado. Abrindo o produto…';
+      if (couponStatus) couponStatus.textContent = '';
       window.location.assign(destination);
     } catch (error) {
       if (couponStatus) couponStatus.textContent = error.message || 'Não foi possível copiar o cupom. Toque em Comprar com desconto para tentar novamente.';

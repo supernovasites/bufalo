@@ -36,7 +36,7 @@
     try {
       await copyText(coupon);
       if (popupCopyButton) popupCopyButton.textContent = 'Cupom copiado';
-      if (status) status.textContent = 'Cupom copiado';
+      if (status) status.textContent = '';
       window.setTimeout(closePopup, 1000);
     } catch {
       if (popupCopyButton) popupCopyButton.textContent = coupon;

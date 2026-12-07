@@ -20,13 +20,13 @@ for(const scenario of ['expired','offline','pending','fallback','clipboard-failu
  }else{
   for(let i=0;i<105;i++)await window.boasfestasCoupon.copy();
   assert.equal(writes.length,105);assert(writes.every(code=>code==='BOASFESTAS10'));
-  assert.equal(feedback.textContent,'Cupom copiado');
+  assert.equal(feedback.textContent,'');
  }
  assert.equal(requests.length,1);assert.equal(requests[0].method,undefined);
 }
 for(const page of ['index.html','duonatal/index.html','tulipaconfraria26/index.html','colecoes26/index.html']){
  const html=readFileSync('campanhas/boasfestas26/'+page,'utf8');
- assert(html.includes('coupon-bar.js?v=20261207-copied-message'));
+ assert(html.includes('coupon-bar.js?v=20261207-button-feedback'));
  assert(html.includes('card-coupon-copy'));assert(html.includes('boasfestas-products.js'));
 }
 console.log('PASS: unlimited repeated copies, expired/zero balance, offline/pending API, fallback, truthful failure feedback, and all four page integrations.');

@@ -52,7 +52,7 @@ async function copy(){
       const copied=document.execCommand('copy');field.remove();
       if(!copied)throw Error('Não foi possível copiar o cupom.');
     }
-    if(feedback)feedback.textContent='Cupom copiado';
+    if(feedback)feedback.textContent='';
   }finally{busy=false;}
 }
 window.boasfestasCoupon={copy};
