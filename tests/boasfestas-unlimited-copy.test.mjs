@@ -30,3 +30,6 @@ for(const page of ['index.html','duonatal/index.html','tulipaconfraria26/index.h
  assert(html.includes('card-coupon-copy'));assert(html.includes('boasfestas-products.js'));
 }
 console.log('PASS: unlimited repeated copies, expired/zero balance, offline/pending API, fallback, truthful failure feedback, and all four page integrations.');
+
+for(const rel of ['coupon-bar.js','boasfestas-products.js','popup.js','index.html','duonatal/index.html','tulipaconfraria26/index.html','colecoes26/index.html']) assert.equal(readFileSync('dist/campanhas/boasfestas26/'+rel,'utf8'),readFileSync('campanhas/boasfestas26/'+rel,'utf8'),'Published file differs: '+rel);
+console.log('PASS: published dist coupon scripts and all four pages match corrected sources.');

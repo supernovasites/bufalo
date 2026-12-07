@@ -36,3 +36,15 @@
 
 /assets/black26-popup.js
   Cache-Control: public, max-age=0, must-revalidate
+
+/campanhas/boasfestas26/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/campanhas/boasfestas26/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/boasfestas26
+  Cache-Control: public, max-age=0, must-revalidate
+
+/boasfestas26/
+  Cache-Control: public, max-age=0, must-revalidate
