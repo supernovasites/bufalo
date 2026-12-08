@@ -40,8 +40,8 @@ test('DJ can mix tracks, multiply individual and master levels, pause, restart a
   document:{getElementById:id=>({'master-volume':master,'master-level':level,feedback,'stop-all':stopAll}[id]),querySelectorAll:()=>cards,createTextNode:text=>text,createElement:()=>element(),addEventListener:(event,handler)=>{keys[event]=handler;}},window:{addEventListener:(event,handler)=>{windowEvents[event]=handler;}}
  });
  const control=(index,name)=>cards[index].controls.get(name),audio=index=>control(index,'audio');
- assert.ok(cards.every(card=>card.controls.get('audio').paused));assert.ok(Math.abs(audio(0).volume-.016)<1e-9);assert.ok(Math.abs(audio(2).volume-.016)<1e-9);assert.ok(cards.every((card,index)=>Math.abs(card.controls.get('audio').volume-(index<6?.016:.16))<1e-9));
- assert.equal(control(0,'.volume').max,'2');assert.equal(control(3,'.volume').max,'2');assert.equal(control(4,'.volume').max,'2');assert.equal(control(5,'.volume').max,'2');assert.equal(control(6,'.volume').max,'20');assert.equal(control(6,'.track-level').textContent,'20%');
+ assert.ok(cards.every(card=>card.controls.get('audio').paused));assert.ok(Math.abs(audio(0).volume-.008)<1e-9);assert.ok(Math.abs(audio(2).volume-.008)<1e-9);assert.ok(cards.every((card,index)=>Math.abs(card.controls.get('audio').volume-(index<6?.008:.16))<1e-9));
+ assert.equal(control(0,'.volume').max,'1');assert.equal(control(3,'.volume').max,'1');assert.equal(control(4,'.volume').max,'1');assert.equal(control(5,'.volume').max,'1');assert.equal(control(6,'.volume').max,'20');assert.equal(control(6,'.track-level').textContent,'20%');
  await control(0,'.play').listeners.click();await control(1,'.play').listeners.click();assert.equal(audio(0).paused,true);assert.equal(audio(1).paused,false); await control(6,'.play').listeners.click(); await control(7,'.play').listeners.click(); assert.equal(audio(1).paused,false);assert.equal(audio(6).paused,false);assert.equal(audio(6).paused,false); await control(0,'.play').listeners.click();assert.equal(audio(1).paused,true);assert.equal(audio(6).paused,false);
  control(0,'.play').listeners.click();assert.equal(audio(0).paused,true);
  audio(0).currentTime=20;await control(0,'.restart').listeners.click();assert.equal(audio(0).currentTime,0);assert.equal(audio(0).paused,false);
@@ -58,8 +58,8 @@ test('DJ can mix tracks, multiply individual and master levels, pause, restart a
  control(0,'.loop').checked=false;control(0,'.loop').listeners.change();
  audio(0).currentTime=31;audio(0).listeners.timeupdate();assert.equal(audio(0).currentTime,31);assert.equal(control(0,'.duration').textContent,'1:00');
  audio(1).currentTime=31;audio(1).listeners.timeupdate();assert.equal(audio(1).currentTime,31);
- master.value='50';master.listeners.input();assert.equal(audio(2).volume,.01);assert.equal(level.textContent,'50%');
- control(0,'.volume').value='40';control(0,'.volume').listeners.input();assert.equal(audio(0).volume,.01); control(0,'.volume').value='1';control(0,'.volume').listeners.input();assert.equal(audio(0).volume,.005);
+ master.value='50';master.listeners.input();assert.equal(audio(2).volume,.005);assert.equal(level.textContent,'50%');
+ control(0,'.volume').value='40';control(0,'.volume').listeners.input();assert.equal(audio(0).volume,.005); control(0,'.volume').value='1';control(0,'.volume').listeners.input();assert.equal(audio(0).volume,.005);
  control(6,'.volume').value='100';control(6,'.volume').listeners.input();assert.equal(audio(6).volume,.1);control(6,'.volume').value='10';control(6,'.volume').listeners.input();assert.equal(audio(6).volume,.05);control(6,'.volume').value='0';control(6,'.volume').listeners.input();assert.equal(audio(6).volume,0);control(0,'.seek').value='50';control(0,'.seek').listeners.input();assert.equal(audio(0).currentTime,30);
  control(0,'.loop').checked=true;control(0,'.loop').listeners.change();assert.equal(audio(0).loop,true);
  stopAll.listeners.click();assert.ok(cards.every((card,index)=>{const a=card.controls.get('audio');return a.paused&&a.currentTime===(0);}));
@@ -91,7 +91,7 @@ test('bundled DJ audio and distributed files match the source, with no automatic
  assert.match(panel,/iframe data-src="\/live\/mesadj\/" title="Mesa de DJ"/);
 });
 
-test('new background music uses the real deck configuration, 2% ceiling and shortcuts 6–8',async()=>{
+test('new background music uses the real deck configuration, 1% ceiling and shortcuts 6–8',async()=>{
  const html=read('live/mesadj/index.html').toString(),groups=[...html.matchAll(/<section class="sound-group" aria-labelledby="([^"]+)">([\s\S]*?)<\/section>/g)];
  const master=element({value:'100'}),feedback=element(),keys={};
  const cards=groups.flatMap(([,group,body])=>[...body.matchAll(/<article class="deck"([^>]*)>([\s\S]*?)<\/article>/g)].map(([,attrs,markup])=>{
@@ -103,8 +103,8 @@ test('new background music uses the real deck configuration, 2% ceiling and shor
  vm.runInNewContext(read('live/mesadj/mesadj.js').toString(),{document:{getElementById:id=>id==='master-volume'?master:feedback,querySelectorAll:()=>cards,createTextNode:t=>t,createElement:()=>element(),addEventListener:(name,fn)=>keys[name]=fn},window:{addEventListener(){}}});
  const press=async(key,shiftKey=false)=>{keys.keydown({key,code:'Digit'+key,shiftKey,target:{closest:()=>null},preventDefault(){}});await new Promise(setImmediate);};
  for(const [key,id]of [['6','jean-roch-can-you-feel-it'],['7','california-the-oc'],['8','feliz-navidad']]){
-  const card=cards.find(c=>c.track===id);assert.equal(card.group,'background-title');assert.equal(card.controls.get('.volume').max,'2');assert.equal(card.controls.get('audio').volume,.02);
-  card.controls.get('.volume').value='100';card.controls.get('.volume').listeners.input();assert.equal(card.controls.get('audio').volume,.02);
+  const card=cards.find(c=>c.track===id);assert.equal(card.group,'background-title');assert.equal(card.controls.get('.volume').max,'1');assert.equal(card.controls.get('audio').volume,.01);
+  card.controls.get('.volume').value='100';card.controls.get('.volume').listeners.input();assert.equal(card.controls.get('audio').volume,.01);
   await press(key);assert.equal(card.controls.get('audio').paused,false);assert.equal(cards.filter(c=>c.group!=='effects-title'&&!c.controls.get('audio').paused).length,1);
  }
  await press('9');assert.equal(cards.find(c=>c.track==='blink-182-i-miss-you').controls.get('audio').paused,false);
