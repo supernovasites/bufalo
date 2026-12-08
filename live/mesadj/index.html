@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Mesa de DJ · Live Búfalo</title>
   <link rel="stylesheet" href="/live/mesadj/mesadj.css?v=20261028-foguinho">
-  <script src="/live/mesadj/mesadj.js?v=20261208-background-1pct" defer></script>
+  <script src="/live/mesadj/mesadj.js?v=20261208-two-new-tracks" defer></script>
 </head>
 <body>
   <header class="top"><a class="brand" href="/painel/">BÚFALO <small>GROWLER</small></a><nav aria-label="Administração"><a href="/painel/">Voltar ao painel</a><a href="/live/sorteio/">Sorteios</a><a href="/live/" target="_blank" rel="noopener">Abrir live ↗</a></nav></header>
@@ -17,7 +17,7 @@
       <div class="master-volume"><label for="master-volume">Volume geral <output id="master-level" for="master-volume">80%</output></label><input id="master-volume" type="range" min="0" max="100" value="80"></div>
       <button id="stop-all" class="stop-all" type="button" aria-label="Parar todos os sons"><span aria-hidden="true">■</span> Parar tudo <kbd>Esc</kbd></button>
     </section>
-    <p class="hint">Combine os sons da live. <span class="keyboard-hint">Use <kbd>1</kbd> a <kbd>8</kbd> para os sons de fundo, <kbd>9</kbd> e <kbd>0</kbd> para as músicas de personalização e <kbd>Shift</kbd> + <kbd>1</kbd> a <kbd>8</kbd> para os efeitos sonoros. Cada atalho toca do início configurado. Use a barra de espaço para pausar todos os sons.</span> O áudio toca neste dispositivo.</p>
+    <p class="hint">Combine os sons da live. <span class="keyboard-hint">Use <kbd>1</kbd> a <kbd>8</kbd> para os sons de fundo, <kbd>M</kbd> para Mariah Carey, <kbd>T</kbd> para Tempo Perdido, <kbd>9</kbd> e <kbd>0</kbd> para as músicas de personalização e <kbd>Shift</kbd> + <kbd>1</kbd> a <kbd>8</kbd> para os efeitos sonoros. Cada atalho toca do início configurado. Use a barra de espaço para pausar todos os sons.</span> O áudio toca neste dispositivo.</p>
     <section class="sound-group" aria-labelledby="background-title">
       <div class="group-heading"><h2 id="background-title">Sons de fundo</h2><p>Uma trilha por vez. Volume limitado a 1%, com ajuste para reduzir.</p></div>
       <div class="decks">
@@ -84,6 +84,21 @@
         <div class="timeline"><input class="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posição do áudio Feliz Navidad" disabled><div><span class="elapsed">0:00</span><span class="duration">—:—</span></div></div>
         <div class="transport"><button class="play" type="button" disabled>Tocar <kbd>8</kbd></button><button class="restart secondary" type="button" aria-label="Tocar Feliz Navidad do início" disabled>Do início</button><button class="stop secondary" type="button" aria-label="Parar Feliz Navidad" disabled>■</button></div>
         <div class="mix-controls"><label class="volume-label">Volume <output class="track-level">1%</output><input class="volume" type="range" min="0" max="1" step="0.1" value="1" aria-label="Volume de Feliz Navidad"></label><label class="loop-label"><input class="loop" type="checkbox"> Repetir áudio</label></div>
+      </article>
+<article class="deck" data-track="mariah-carey-all-i-want-for-christmas-is-you" data-shortcut="m">
+        <div class="deck-top"><span class="track-number">09 / SOM DE FUNDO</span><span class="track-status">Carregando áudio…</span></div>
+        <h2>Mariah Carey · All I Want For Christmas Is You</h2>
+        <audio preload="metadata" src="/live/mesadj/sons/mariah-carey-all-i-want-for-christmas-is-you.mp3"></audio>
+        <div class="timeline"><input class="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posição do áudio Mariah Carey · All I Want For Christmas Is You" disabled><div><span class="elapsed">0:00</span><span class="duration">—:—</span></div></div>
+        <div class="transport"><button class="play" type="button" disabled>Tocar <kbd>M</kbd></button><button class="restart secondary" type="button" aria-label="Tocar Mariah Carey · All I Want For Christmas Is You do início" disabled>Do início</button><button class="stop secondary" type="button" aria-label="Parar Mariah Carey · All I Want For Christmas Is You" disabled>■</button></div>
+        <div class="mix-controls"><label class="volume-label">Volume <output class="track-level">1%</output><input class="volume" type="range" min="0" max="1" step="0.1" value="1" aria-label="Volume de Mariah Carey · All I Want For Christmas Is You"></label><label class="loop-label"><input class="loop" type="checkbox"> Repetir áudio</label></div>
+      </article><article class="deck" data-track="tempo-perdido" data-shortcut="t">
+        <div class="deck-top"><span class="track-number">10 / SOM DE FUNDO</span><span class="track-status">Carregando áudio…</span></div>
+        <h2>Legião Urbana · Tempo Perdido</h2>
+        <audio preload="metadata" src="/live/mesadj/sons/tempo-perdido.mp3"></audio>
+        <div class="timeline"><input class="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posição do áudio Legião Urbana · Tempo Perdido" disabled><div><span class="elapsed">0:00</span><span class="duration">—:—</span></div></div>
+        <div class="transport"><button class="play" type="button" disabled>Tocar <kbd>T</kbd></button><button class="restart secondary" type="button" aria-label="Tocar Legião Urbana · Tempo Perdido do início" disabled>Do início</button><button class="stop secondary" type="button" aria-label="Parar Legião Urbana · Tempo Perdido" disabled>■</button></div>
+        <div class="mix-controls"><label class="volume-label">Volume <output class="track-level">1%</output><input class="volume" type="range" min="0" max="1" step="0.1" value="1" aria-label="Volume de Legião Urbana · Tempo Perdido"></label><label class="loop-label"><input class="loop" type="checkbox"> Repetir áudio</label></div>
       </article>
       </div>
     </section>

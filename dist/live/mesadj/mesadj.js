@@ -4,7 +4,7 @@
   const time=value=>Number.isFinite(value)?`${Math.floor(value/60)}:${String(Math.floor(value%60)).padStart(2,'0')}`:'—:—';
   const message=(text,error=false)=>{feedback.textContent=text;feedback.classList.toggle('error',error);};
   const cards=[...document.querySelectorAll('[data-track]')];
-  const musicCount=cards.filter(card=>card.closest('.sound-group').getAttribute('aria-labelledby')!=='effects-title').length;
+  const musicCount=cards.filter(card=>!card.dataset?.shortcut&&card.closest('.sound-group').getAttribute('aria-labelledby')!=='effects-title').length;
   const tracks=cards.map((card,index)=>{
     const audio=card.querySelector('audio'),play=card.querySelector('.play'),restart=card.querySelector('.restart'),stop=card.querySelector('.stop'),seek=card.querySelector('.seek'),volume=card.querySelector('.volume'),loop=card.querySelector('.loop'),status=card.querySelector('.track-status'),name=card.querySelector('h2').textContent;
     let starting=false,playbackVersion=0;
@@ -49,7 +49,7 @@
     audio.addEventListener('timeupdate',()=>{if(startAt>0&&!audio.paused&&audio.currentTime<startAt)audio.currentTime=startAt;if(loop.checked&&loopEnd>0&&!audio.paused&&audio.currentTime>=duration())audio.currentTime=0;updateTime();});
     audio.addEventListener('error',()=>{render();message('Não foi possível carregar '+name+'. Atualize a página para tentar novamente.',true);});
     audio.loop=loop.checked;updateVolume();render();
-    return {halt,pause,toggle,restart:()=>start(true),updateVolume,music,audio};
+    return {shortcut:card.dataset?.shortcut,halt,pause,toggle,restart:()=>start(true),updateVolume,music,audio};
   });
   master.addEventListener('input',()=>{document.getElementById('master-level').textContent=master.value+'%';tracks.forEach(track=>track.updateVolume());});
   const stopAll=()=>{tracks.forEach(track=>track.halt());message('Todos os sons foram parados.');};
@@ -59,9 +59,11 @@
     if(event.key==='Escape'){event.preventDefault();stopAll();return;}
     if(event.target.closest('input,textarea,select,[contenteditable="true"]'))return;
     if(event.code==='Space'||event.key===' '){event.preventDefault();tracks.forEach(track=>track.pause());message('Todos os sons foram pausados.');return;}
+    const letter=tracks.find(track=>track.shortcut===event.key.toLowerCase());
+    if(letter&&!event.shiftKey){event.preventDefault();letter.restart();return;}
     const digit=/^Digit[0-9]$/.test(event.code)?Number(event.code.slice(-1))||10:/^[0-9]$/.test(event.key)?Number(event.key)||10:0;
     const index=digit>=1?(event.shiftKey?musicCount+digit-1:digit<=musicCount?digit-1:-1):-1;
-    const track=tracks[index];if(track){event.preventDefault();track.restart();}
+    const track=tracks.filter(track=>!track.shortcut)[index];if(track){event.preventDefault();track.restart();}
   });
   window.addEventListener('pagehide',()=>tracks.forEach(track=>track.halt()));
 })();
