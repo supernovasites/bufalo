@@ -2,11 +2,11 @@
   const root = document.querySelector('.photo-gallery');
   if (!root) return;
   const challenges = [
-    {id:'tote',label:'Desafio 1',price:1100.0,name:'Pandhar 20L Soft Cooler Petróleo',photo:'assets/desafio-alter-do-chao.webp',scene:'Pandhar Soft Cooler em Alter do Chão, Pará',url:'https://loja.bufalogrowler.com.br/pandhar',productImage:'pandhar-20l-petroleo-product.png'},
-    {id:'nag',label:'Desafio 2',price:2950.0,name:'Nag PRO 6 Cooler 42L com Rodinhas',photo:'assets/desafio-lencois-maranhenses.webp',scene:'Nag PRO 6 nos Lençóis Maranhenses, Maranhão',url:'https://loja.bufalogrowler.com.br/nagpro',productImage:'nagpro6-product.png'},
-    {id:'outdoor',label:'Desafio 3',photo:'assets/desafio-itaimbezinho-cimo.webp',scene:'Kit Cimo Búfalo no cânion Itaimbezinho, Aparados da Serra',price:null,name:'Kit Cimo Trio de Força AX',url:'https://loja.bufalogrowler.com.br/cutelaria',productImage:'trio-cimo-product.png'},
-    {id:'mestre',label:'Desafio 4',photo:'assets/desafio-vila-germanica.webp',scene:'Mestre Búfalo na Vila Germânica, Blumenau',price:1830.0,name:'Kit Mestre Búfalo Growler On TAP 7L',url:'https://loja.bufalogrowler.com.br/chopeiras',productImage:'mestre-product.png'},
-    {id:'mochila',label:'Desafio 5',price:341,name:'Mochila Marajó Dry 25L · Verde',photo:'assets/desafio-cataratas-iguacu.webp',scene:'Mochila Marajó Dry nas Cataratas do Iguaçu, Paraná',url:'https://loja.bufalogrowler.com.br/mochilas',productImage:'mochila-marajo-verde.webp'}
+    {id:'tote',label:'Desafio 1',price:1100.0,name:'Pandhar 20L Soft Cooler Petróleo',photo:'desafio-tote-atalaia-20261027.png',scene:'Pandhar Soft Cooler em Atalaia do Sal, Pará',url:'https://loja.bufalogrowler.com.br/pandhar',productImage:'pandhar-20l-petroleo-product.png'},
+    {id:'nag',label:'Desafio 2',price:2950.0,name:'Nag PRO 6 Cooler 42L com Rodinhas',photo:'desafio-nagpro6-tucurui-20261105.png',scene:'Nag PRO 6 em Tucuruí, Pará',url:'https://loja.bufalogrowler.com.br/nagpro',productImage:'nagpro6-product.png'},
+    {id:'outdoor',label:'Desafio 3',photo:'desafio-cimo-ver-o-peso-20261027.png',scene:'Kit Cimo Búfalo no Ver-o-Peso, Belém, Pará',price:null,name:'Kit Cimo Trio de Força AX',url:'https://loja.bufalogrowler.com.br/cutelaria',productImage:'trio-cimo-product.png'},
+    {id:'mestre',label:'Desafio 4',photo:'desafio-mestre-docas-20261027.png',scene:'Mestre Búfalo na Estação das Docas, Belém, Pará',price:1830.0,name:'Kit Mestre Búfalo Growler On TAP 7L',url:'https://loja.bufalogrowler.com.br/chopeiras',productImage:'mestre-product.png'},
+    {id:'mochila',label:'Desafio 5',price:341,name:'Mochila Marajó Dry 25L · Verde',photo:'desafio-mochila-neblina.webp',scene:'Mochila Marajó Dry em cenário de neblina amazônica',url:'https://loja.bufalogrowler.com.br/mochilas',productImage:'mochila-marajo-verde.webp'}
   ];
   root.classList.add('manada-challenge');
   root.innerHTML = '<div class="challenge-tabs" role="tablist" aria-label="Escolha seu desafio">'+challenges.map((c,i)=>'<button type="button" role="tab" id="tab-'+c.id+'" aria-controls="puzzle-'+c.id+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'">'+c.label+'</button>').join('')+'</div>'+challenges.map((c,i)=>'<div role="tabpanel" id="puzzle-'+c.id+'" aria-labelledby="tab-'+c.id+'"'+(i?' hidden':'')+'></div>').join('');
