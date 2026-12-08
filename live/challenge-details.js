@@ -2,11 +2,11 @@
   const root = document.querySelector('.manada-challenge');
   if (!root) return;
   const places = {
-    tote: 'Alter do Chão · Pará',
-    nag: 'Lençóis Maranhenses · Maranhão',
-    outdoor: 'Cânion Itaimbezinho · Aparados da Serra',
-    mestre: 'Vila Germânica · Blumenau, Santa Catarina',
-    mochila: 'Cataratas do Iguaçu · Paraná'
+    tote: 'Atalaia do Sal · Pará',
+    nag: 'Tucuruí · Pará',
+    outdoor: 'Ver-o-Peso · Belém, Pará',
+    mestre: 'Estação das Docas · Belém, Pará',
+    mochila: 'Neblina amazônica · Pará'
   };
   for (const panel of root.querySelectorAll('.challenge-panel')) {
     const id = panel.id.replace(/^puzzle-/, '');
