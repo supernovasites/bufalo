@@ -13,9 +13,9 @@ test('green and royal blue precede black in data, navigation and sections',()=>{
 });
 test('each new color has unique official models with matching SKUs, photos, prices and coupon actions',()=>{
  for(const c of data.collections.slice(0,2)){
-  assert.deepEqual(c.products.map(p=>p.name),['Murrah','Harpuri','Jafarabadi']);
+  assert.deepEqual(c.products.slice(0,3).map(p=>p.name),['Murrah','Harpuri','Jafarabadi']);
   const block=html.match(new RegExp(`<section class="color-collection" id="colecao-${c.id}"[\\s\\S]*?</section>`))[0];
-  const cards=[...block.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>m[0]);assert.equal(cards.length,3);
+  const cards=[...block.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>m[0]);assert.equal(cards.length,c.products.length);
   c.products.forEach((p,i)=>{const card=cards[i];assert.ok(card.includes(p.image));assert.equal(p.source_image,p.image);assert.ok(p.official_color.startsWith(c.id==='verde'?'San Felix':'Resolution Blue'));
    const hrefs=[...card.matchAll(/href="([^"]+)"/g)].map(m=>new URL(m[1].replaceAll('&amp;','&')));assert.equal(hrefs.length,2);
    for(const href of hrefs){assert.equal(href.searchParams.get('sku'),p.sku);assert.equal(href.searchParams.get('utm_campaign'),'boasfestas26');}
@@ -26,5 +26,6 @@ test('each new color has unique official models with matching SKUs, photos, pric
 });
 test('published files match sources and rails adapt to the model count',()=>{
  for(const name of ['index.html','colecoes.json','colecoes26.css'])assert.equal(read(base+name),read('dist/'+base+name));
- const css=read(base+'colecoes26.css');assert.ok(css.includes('repeat(var(--product-count,5),minmax(0,1fr))'));assert.ok(css.includes('repeat(var(--product-count,5),230px)'));
+ const css=read(base+'colecoes26.css');assert.ok(css.includes('repeat(var(--desktop-columns,5),minmax(0,1fr))'));assert.ok(css.includes('repeat(var(--product-count,5),230px)'));
 });
+

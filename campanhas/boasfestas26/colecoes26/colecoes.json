@@ -39,6 +39,19 @@
           "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-verde-bed6c1f2-qlk4p4cm6n.png",
           "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-verde-bed6c1f2-qlk4p4cm6n.png",
           "official_color": "San Felix/San Felix"
+        },
+        {
+          "name": "Guará",
+          "capacity": "1 L",
+          "product_index": 5,
+          "url": "https://loja.bufalogrowler.com.br/copo-guara-1l",
+          "sku": "GUA1L-VERD",
+          "price": 265,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/387814408/guar-1l-verde-b6ab2a5b-29cooghd39.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/387814408/guar-1l-verde-b6ab2a5b-29cooghd39.png",
+          "official_color": "San Felix",
+          "available": true,
+          "checked_at": "2026-12-14"
         }
       ]
     },
@@ -80,6 +93,19 @@
           "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-royal-0562f495-hd5mmbup60.png",
           "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-royal-0562f495-hd5mmbup60.png",
           "official_color": "Resolution Blue/Resolution Blue"
+        },
+        {
+          "name": "Guará",
+          "capacity": "1 L",
+          "product_index": 5,
+          "url": "https://loja.bufalogrowler.com.br/copo-guara-1l",
+          "sku": "GUA1L-ROYAL",
+          "price": 265,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/387814408/guar-1l-royal-9456a457-8xkl8k8ere.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/387814408/guar-1l-royal-9456a457-8xkl8k8ere.png",
+          "official_color": "Resolution Blue",
+          "available": true,
+          "checked_at": "2026-12-14"
         }
       ]
     },
@@ -142,6 +168,32 @@
           "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/growlers--3--u1w2a45pw7.png",
           "image": "media/preto-4.webp",
           "official_color": "Preto"
+        },
+        {
+          "name": "Guará",
+          "capacity": "1 L",
+          "product_index": 5,
+          "url": "https://loja.bufalogrowler.com.br/copo-guara-1l",
+          "sku": null,
+          "price": null,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/387814408/guar-1l-preto-2-98i0vz1zpm.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/387814408/guar-1l-preto-2-98i0vz1zpm.png",
+          "official_color": "Preto",
+          "available": false,
+          "checked_at": "2026-12-14"
+        },
+        {
+          "name": "Ravi",
+          "capacity": "483 ml",
+          "product_index": 6,
+          "url": "https://loja.bufalogrowler.com.br/copo-ravi-483ml",
+          "sku": null,
+          "price": null,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-2-as6u67ab6a.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-2-as6u67ab6a.png",
+          "official_color": "Preto",
+          "available": false,
+          "checked_at": "2026-12-14"
         }
       ]
     },
@@ -204,6 +256,19 @@
           "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-creme-2qv9c8whka.png",
           "image": "media/creme-4.webp",
           "official_color": "Barley White"
+        },
+        {
+          "name": "Ravi",
+          "capacity": "483 ml",
+          "product_index": 6,
+          "url": "https://loja.bufalogrowler.com.br/copo-ravi-483ml",
+          "sku": "Ravi-creme",
+          "price": null,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-creme-rlsbrhf3gj.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-creme-rlsbrhf3gj.png",
+          "official_color": "Barley White",
+          "available": false,
+          "checked_at": "2026-12-14"
         }
       ]
     },
@@ -266,6 +331,32 @@
           "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-tiffany-i2kyqwgmzl.png",
           "image": "media/turquesa-4.webp",
           "official_color": "Java"
+        },
+        {
+          "name": "Guará",
+          "capacity": "1 L",
+          "product_index": 5,
+          "url": "https://loja.bufalogrowler.com.br/copo-guara-1l",
+          "sku": "GUA1L-TIF",
+          "price": 265,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/387814408/guar-1l-tiffany-17dmpmjzf0.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/387814408/guar-1l-tiffany-17dmpmjzf0.png",
+          "official_color": "Java",
+          "available": true,
+          "checked_at": "2026-12-14"
+        },
+        {
+          "name": "Ravi",
+          "capacity": "483 ml",
+          "product_index": 6,
+          "url": "https://loja.bufalogrowler.com.br/copo-ravi-483ml",
+          "sku": "Ravi-tiffany",
+          "price": 175,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-tiffany-m8afpqpxzn.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-tiffany-m8afpqpxzn.png",
+          "official_color": "Java",
+          "available": true,
+          "checked_at": "2026-12-14"
         }
       ]
     },
@@ -328,6 +419,32 @@
           "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-nuvem-op6rhodrpb.png",
           "image": "media/rosa-4.webp",
           "official_color": "Melanie"
+        },
+        {
+          "name": "Guará",
+          "capacity": "1 L",
+          "product_index": 5,
+          "url": "https://loja.bufalogrowler.com.br/copo-guara-1l",
+          "sku": "GUA1L-CHIC",
+          "price": 265,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/387814408/guar-1l-chicle-7d8979cb-dr9ql8c117.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/387814408/guar-1l-chicle-7d8979cb-dr9ql8c117.png",
+          "official_color": "Kobi",
+          "available": true,
+          "checked_at": "2026-12-14"
+        },
+        {
+          "name": "Ravi",
+          "capacity": "483 ml",
+          "product_index": 6,
+          "url": "https://loja.bufalogrowler.com.br/copo-ravi-483ml",
+          "sku": "Ravi-rosa",
+          "price": 175,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-old-rose-kxkssgoequ.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-old-rose-kxkssgoequ.png",
+          "official_color": "Old Rose",
+          "available": true,
+          "checked_at": "2026-12-14"
         }
       ]
     },
@@ -514,6 +631,19 @@
           "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/medi-135-c-u-p99z1f25c0.png",
           "image": "media/azul-4.webp",
           "official_color": "Tropical Blue"
+        },
+        {
+          "name": "Guará",
+          "capacity": "1 L",
+          "product_index": 5,
+          "url": "https://loja.bufalogrowler.com.br/copo-guara-1l",
+          "sku": "GUA1L-CEU",
+          "price": 265,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/387814408/guar-1l-c-u-x8pouucwqb.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/387814408/guar-1l-c-u-x8pouucwqb.png",
+          "official_color": "Tropical Blue",
+          "available": true,
+          "checked_at": "2026-12-14"
         }
       ]
     }
