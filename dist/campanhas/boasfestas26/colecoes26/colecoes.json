@@ -379,12 +379,13 @@
           "product_index": 6,
           "url": "https://loja.bufalogrowler.com.br/copo-ravi-483ml",
           "sku": "Ravi-creme",
-          "price": null,
+          "price": 175,
           "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-creme-rlsbrhf3gj.png",
           "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-creme-rlsbrhf3gj.png",
           "official_color": "Barley White",
           "available": false,
-          "checked_at": "2026-12-14"
+          "checked_at": "2026-12-14",
+          "show_offer": true
         },
         {
           "name": "Garça",
