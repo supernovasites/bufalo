@@ -41,6 +41,21 @@
           "official_color": "San Felix/San Felix"
         },
         {
+          "name": "Palitano",
+          "capacity": "1,350 L",
+          "product_index": 4,
+          "url": "https://loja.bufalogrowler.com.br/growler-palitano-14l",
+          "sku": null,
+          "price": 360,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/growlers--3--u1w2a45pw7.png",
+          "image": "media/palitano-verde-illustrative.jpg",
+          "official_color": null,
+          "collection_color": "#0b6207",
+          "available": null,
+          "illustrative": true,
+          "checked_at": "2026-12-14"
+        },
+        {
           "name": "Guará",
           "capacity": "1 L",
           "product_index": 5,
@@ -108,6 +123,21 @@
           "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-royal-0562f495-hd5mmbup60.png",
           "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/311751043/jafa-royal-0562f495-hd5mmbup60.png",
           "official_color": "Resolution Blue/Resolution Blue"
+        },
+        {
+          "name": "Palitano",
+          "capacity": "1,350 L",
+          "product_index": 4,
+          "url": "https://loja.bufalogrowler.com.br/growler-palitano-14l",
+          "sku": null,
+          "price": 360,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/277432251/growlers--3--u1w2a45pw7.png",
+          "image": "media/palitano-azul-royal-illustrative.jpg",
+          "official_color": null,
+          "collection_color": "#002387",
+          "available": null,
+          "illustrative": true,
+          "checked_at": "2026-12-14"
         },
         {
           "name": "Guará",
