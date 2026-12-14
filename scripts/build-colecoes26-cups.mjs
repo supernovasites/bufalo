@@ -18,7 +18,7 @@ function render(p,c){
 }
 let html=read(base+'index.html');
 for(const c of data.collections){
- const cups=c.products.filter(p=>p.product_index>=5);
+ const cups=c.products.filter(p=>[5,6].includes(p.product_index));
  if(cups.length!==2)throw Error(`Expected Guará and Ravi in ${c.id}`);
  for(const p of cups){if(p.illustrative&&!fs.existsSync(path.join(root,base,p.image)))throw Error(`Missing generated image ${p.image}`);}
  const re=new RegExp(`<section class="color-collection" id="colecao-${c.id}"[\\s\\S]*?</section>`);

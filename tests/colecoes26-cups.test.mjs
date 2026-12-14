@@ -7,7 +7,7 @@ const data=JSON.parse(read(dir+'colecoes.json')),html=read(dir+'index.html').toS
 test('all collections contain Guará and Ravi, with precise illustrative colors and product links',()=>{
  let illustrative=0;
  for(const c of data.collections){
-  const cups=c.products.filter(p=>p.product_index>=5);assert.deepEqual(cups.map(p=>p.name),['Guará','Ravi']);
+  const cups=c.products.filter(p=>[5,6].includes(p.product_index));assert.deepEqual(cups.map(p=>p.name),['Guará','Ravi']);
   const section=html.match(new RegExp(`<section class="color-collection" id="colecao-${c.id}"[\\s\\S]*?</section>`))[0];
   assert.equal((section.match(/<article /g)||[]).length,c.products.length);
   for(const p of cups){

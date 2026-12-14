@@ -82,6 +82,19 @@
           "available": null,
           "illustrative": true,
           "checked_at": "2026-12-14"
+        },
+        {
+          "name": "Garça",
+          "capacity": "500 ml",
+          "product_index": 7,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-garca-500ml",
+          "sku": "Garca-verde",
+          "price": 195,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-verde-0030a21b-na29gyllow.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-verde-0030a21b-na29gyllow.png",
+          "official_color": "San Felix",
+          "available": true,
+          "checked_at": "2026-12-14"
         }
       ]
     },
@@ -165,6 +178,19 @@
           "collection_color": "#002387",
           "available": null,
           "illustrative": true,
+          "checked_at": "2026-12-14"
+        },
+        {
+          "name": "Garça",
+          "capacity": "500 ml",
+          "product_index": 7,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-garca-500ml",
+          "sku": "Garca-roayl",
+          "price": 195,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-royal-0575492c-ti0jloxnyw.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-royal-0575492c-ti0jloxnyw.png",
+          "official_color": "Resolution Blue",
+          "available": true,
           "checked_at": "2026-12-14"
         }
       ]
@@ -253,6 +279,21 @@
           "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-2-as6u67ab6a.png",
           "official_color": "Preto",
           "available": false,
+          "checked_at": "2026-12-14"
+        },
+        {
+          "name": "Garça",
+          "capacity": "500 ml",
+          "product_index": 7,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-garca-500ml",
+          "sku": null,
+          "price": 195,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-verde-0030a21b-na29gyllow.png",
+          "image": "media/garca-preto-illustrative.jpg",
+          "official_color": null,
+          "collection_color": "#000000",
+          "available": null,
+          "illustrative": true,
           "checked_at": "2026-12-14"
         }
       ]
@@ -344,6 +385,19 @@
           "official_color": "Barley White",
           "available": false,
           "checked_at": "2026-12-14"
+        },
+        {
+          "name": "Garça",
+          "capacity": "500 ml",
+          "product_index": 7,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-garca-500ml",
+          "sku": "Garca-creme",
+          "price": 195,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-creme-1i9nv1pz5a.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-creme-1i9nv1pz5a.png",
+          "official_color": "Barley White",
+          "available": true,
+          "checked_at": "2026-12-14"
         }
       ]
     },
@@ -429,6 +483,19 @@
           "price": 175,
           "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-tiffany-m8afpqpxzn.png",
           "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/186946123/ravi-tiffany-m8afpqpxzn.png",
+          "official_color": "Java",
+          "available": true,
+          "checked_at": "2026-12-14"
+        },
+        {
+          "name": "Garça",
+          "capacity": "500 ml",
+          "product_index": 7,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-garca-500ml",
+          "sku": "Garca-tiffany",
+          "price": 195,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-tiffany-daf830oo4i.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-tiffany-daf830oo4i.png",
           "official_color": "Java",
           "available": true,
           "checked_at": "2026-12-14"
@@ -524,6 +591,19 @@
           "checked_at": "2026-12-14",
           "collection_color": "#E4C2D5",
           "illustrative": true
+        },
+        {
+          "name": "Garça",
+          "capacity": "500 ml",
+          "product_index": 7,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-garca-500ml",
+          "sku": "Garca-nuvem",
+          "price": 195,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-nuvemhoc-7itq6scezw.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-nuvemhoc-7itq6scezw.png",
+          "official_color": "Melanie",
+          "available": true,
+          "checked_at": "2026-12-14"
         }
       ]
     },
@@ -615,6 +695,19 @@
           "collection_color": "#4F3124",
           "available": null,
           "illustrative": true,
+          "checked_at": "2026-12-14"
+        },
+        {
+          "name": "Garça",
+          "capacity": "500 ml",
+          "product_index": 7,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-garca-500ml",
+          "sku": "Garca-choc",
+          "price": 195,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-chocolate-ixj0bph0so.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-chocolate-ixj0bph0so.png",
+          "official_color": "Saddle",
+          "available": true,
           "checked_at": "2026-12-14"
         }
       ]
@@ -708,6 +801,19 @@
           "available": null,
           "illustrative": true,
           "checked_at": "2026-12-14"
+        },
+        {
+          "name": "Garça",
+          "capacity": "500 ml",
+          "product_index": 7,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-garca-500ml",
+          "sku": "Garca-mag",
+          "price": 195,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-magenta-1-ti9chmoymb.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-magenta-1-ti9chmoymb.png",
+          "official_color": "Tawny Port",
+          "available": true,
+          "checked_at": "2026-12-14"
         }
       ]
     },
@@ -797,6 +903,19 @@
           "collection_color": "#BFDCFC",
           "available": null,
           "illustrative": true,
+          "checked_at": "2026-12-14"
+        },
+        {
+          "name": "Garça",
+          "capacity": "500 ml",
+          "product_index": 7,
+          "url": "https://loja.bufalogrowler.com.br/garrafa-garca-500ml",
+          "sku": "Garca-ceu",
+          "price": 195,
+          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-c-u-better-0poueixvr4.png",
+          "image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-c-u-better-0poueixvr4.png",
+          "official_color": "Tropical Blue",
+          "available": true,
           "checked_at": "2026-12-14"
         }
       ]
