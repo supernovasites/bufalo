@@ -280,21 +280,6 @@
           "official_color": "Preto",
           "available": false,
           "checked_at": "2026-12-14"
-        },
-        {
-          "name": "Garça",
-          "capacity": "500 ml",
-          "product_index": 7,
-          "url": "https://loja.bufalogrowler.com.br/garrafa-garca-500ml",
-          "sku": null,
-          "price": 195,
-          "source_image": "https://cdn.awsli.com.br/600x600/1237/1237589/produto/343937088/gar-a-verde-0030a21b-na29gyllow.png",
-          "image": "media/garca-preto-illustrative.jpg",
-          "official_color": null,
-          "collection_color": "#000000",
-          "available": null,
-          "illustrative": true,
-          "checked_at": "2026-12-14"
         }
       ]
     },
