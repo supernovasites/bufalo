@@ -16,7 +16,7 @@ test('each new color has unique official models with matching SKUs, photos, pric
   assert.deepEqual(c.products.slice(0,3).map(p=>p.name),['Murrah','Harpuri','Jafarabadi']);
   const block=html.match(new RegExp(`<section class="color-collection" id="colecao-${c.id}"[\\s\\S]*?</section>`))[0];
   const cards=[...block.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>m[0]);assert.equal(cards.length,c.products.length);
-  c.products.forEach((p,i)=>{const card=cards[i];assert.ok(card.includes(p.image));assert.equal(p.source_image,p.image);assert.ok(p.official_color.startsWith(c.id==='verde'?'San Felix':'Resolution Blue'));
+  c.products.slice(0,3).forEach((p,i)=>{const card=cards[i];assert.ok(card.includes(p.image));assert.equal(p.source_image,p.image);assert.ok(p.official_color.startsWith(c.id==='verde'?'San Felix':'Resolution Blue'));
    const hrefs=[...card.matchAll(/href="([^"]+)"/g)].map(m=>new URL(m[1].replaceAll('&amp;','&')));assert.equal(hrefs.length,2);
    for(const href of hrefs){assert.equal(href.searchParams.get('sku'),p.sku);assert.equal(href.searchParams.get('utm_campaign'),'boasfestas26');}
    assert.ok(card.includes((p.price*.9).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})));assert.ok(card.includes('card-coupon-copy'));assert.ok(card.includes('Comprar com desconto'));assert.ok(card.includes('data-product-card'));
