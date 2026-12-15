@@ -61,3 +61,21 @@ for(const [category,next,challenge] of [['live-cutelaria','live-mochilas','outdo
     assert.ok(!card.includes('__LIVE_COUPON__'));
   }
 });
+
+// Cutelaria has a 15% static fallback, while the admin configuration remains authoritative.
+test('all cutelaria cards render the 15% challenge price in source and deployment',()=>{
+ for(const file of ['../live/index.html','../dist/live/index.html']){
+  const html=readFileSync(new URL(file,import.meta.url),'utf8');
+  const section=html.slice(html.indexOf('<section class="live-category-group" id="live-cutelaria"'),html.indexOf('<section class="live-category-group" id="live-mochilas"'));
+  const cards=[...section.matchAll(/<article\b[\s\S]*?<\/article>/g)];assert.ok(cards.length>0);
+  for(const [card] of cards){
+   const base=Number(card.match(/data-base-price="([^"]+)"/)[1]);
+   assert.ok(card.includes('data-discount="15"'));
+   assert.ok(card.includes('<p class="price">'+(Math.round(base*85)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+'</p>'));
+   assert.ok(card.includes('Desbloquear 15% no desafio'));
+  }
+ }
+ const card=modelCard({name:'Produto da cutelaria',challengeId:'outdoor',url:'https://example.com/product',cards:[{key:'one',price:100,image:'https://example.com/image.png',label:'Único'}]});
+ assert.ok(card.includes('data-discount="15"'));
+ assert.ok(renderChallengeProductOffers(card,{outdoor:25}).includes('data-discount="25"'));
+});
