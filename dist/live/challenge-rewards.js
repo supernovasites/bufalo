@@ -3,8 +3,8 @@
   if (!root) return;
   const challenges = [
     {id:'tote',label:'Desafio 1',price:1100.0,name:'Pandhar 20L Soft Cooler Petróleo',photo:'desafio-tote-atalaia-20261027.png',scene:'Pandhar Soft Cooler em Atalaia do Sal, Pará',url:'https://loja.bufalogrowler.com.br/pandhar',productImage:'pandhar-20l-petroleo-product.png'},
-    {id:'nag',label:'Desafio 2',price:2950.0,name:'Nag PRO 6 Cooler 42L com Rodinhas',photo:'desafio-nagpro6-tucurui-20261105.png',scene:'Nag PRO 6 em Tucuruí, Pará',url:'https://loja.bufalogrowler.com.br/nagpro',productImage:'nagpro6-product.png'},
-    {id:'outdoor',label:'Desafio 3',photo:'desafio-cimo-ver-o-peso-20261027.png',scene:'Kit Cimo Búfalo no Ver-o-Peso, Belém, Pará',price:null,name:'Kit Cimo Trio de Força AX',url:'https://loja.bufalogrowler.com.br/cutelaria',productImage:'trio-cimo-product.png'},
+    {id:'nag',label:'Desafio 2',unavailable:true,price:2950.0,name:'Nag PRO 6 Cooler 42L com Rodinhas',photo:'desafio-nagpro6-tucurui-20261105.png',scene:'Nag PRO 6 em Tucuruí, Pará',url:'https://loja.bufalogrowler.com.br/nagpro',productImage:'nagpro6-product.png'},
+    {id:'outdoor',label:'Desafio 3',unavailable:true,photo:'desafio-cimo-ver-o-peso-20261027.png',scene:'Kit Cimo Búfalo no Ver-o-Peso, Belém, Pará',price:null,name:'Kit Cimo Trio de Força AX',url:'https://loja.bufalogrowler.com.br/cutelaria',productImage:'trio-cimo-product.png'},
     {id:'mestre',label:'Desafio 4',photo:'desafio-mestre-docas-20261027.png',scene:'Mestre Búfalo na Estação das Docas, Belém, Pará',price:1830.0,name:'Kit Mestre Búfalo Growler On TAP 7L',url:'https://loja.bufalogrowler.com.br/chopeiras',productImage:'mestre-product.png'},
     {id:'mochila',label:'Desafio 5',price:341,name:'Mochila Marajó Dry 25L · Verde',photo:'desafio-mochila-neblina.webp',scene:'Mochila Marajó Dry em cenário de neblina amazônica',url:'https://loja.bufalogrowler.com.br/mochilas',productImage:'mochila-marajo-verde.webp'}
   ];
@@ -60,6 +60,7 @@
     <div class="challenge-reward reward-highlight" hidden>
       <span class="reward-label">DESAFIO CONCLUÍDO</span>
       <strong class="reward-headline"><span class="reward-discount">${discount ? discount + '% OFF' : 'Desafio concluído'}</span></strong>
+      ${config.unavailable ? `<div class="product-info"><p>Use o cupom nos produtos disponíveis desta categoria.</p>${coupon ? `<div class="reward-coupon"><code>${coupon}</code><button type="button">Copiar cupom</button></div>` : ''}<a class="product-cta growler-cta reward-buy" href="${config.url}" target="_blank" rel="noopener noreferrer">Ver produtos disponíveis</a></div>` : `
       <article class="product growler-card reward-product" data-discount="${discount}" data-base-price="${config.price ?? ''}" data-product-name="${config.name}">
         <a class="growler-photo-link" href="${config.url}" target="_blank" rel="noopener noreferrer">
           <div class="product-image"><img src="${config.productImage}" alt="${config.name}" width="400" height="400" loading="lazy"></div>
@@ -72,6 +73,7 @@
           <a class="product-cta growler-cta reward-buy" href="${config.url}" target="_blank" rel="noopener noreferrer">Comprar agora</a>
         </div>
       </article>
+      `}
       <small>Preços e disponibilidade da loja.</small>
     </div>
   `;

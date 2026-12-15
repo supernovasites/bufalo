@@ -402,7 +402,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "growler-kundi-2l--426782",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": null,
           "imageAvailable": true
         }
@@ -539,7 +539,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "nagpro4--37096",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": null,
           "imageAvailable": true
         }
@@ -623,7 +623,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "nagpro6--37096",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": null,
           "imageAvailable": true
         },
@@ -1100,7 +1100,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "bolsa-transversal-estanque-bufalo-2l--2973974",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": null,
           "imageAvailable": true
         }
@@ -2175,7 +2175,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "alca-copo-niliravi---37093",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": 50,
           "imageAvailable": true
         },
@@ -2199,7 +2199,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "alca-copo-niliravi---426721",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": 40,
           "imageAvailable": true
         }
@@ -2846,7 +2846,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "tampa-esporte-com-bico--14167360",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": null,
           "imageAvailable": true
         },
@@ -3668,7 +3668,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "tampa-padrao-copos--425313",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": null,
           "imageAvailable": true
         },
@@ -4006,7 +4006,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "tampa-original-garrafas--425418",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": null,
           "imageAvailable": true
         },
@@ -4504,7 +4504,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "base-protetora-de-silicone-p--5502361",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": null,
           "imageAvailable": true
         }
@@ -7198,7 +7198,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "garrafa-harpuri-750ml---2467539",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": null,
           "imageAvailable": true
         }
@@ -7348,7 +7348,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "garrafa-buba-355ml---546664",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": 190,
           "imageAvailable": true
         },
@@ -7372,7 +7372,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "garrafa-buba-355ml---1673300",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": 190,
           "imageAvailable": true
         },
@@ -7491,7 +7491,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "garrafa-buba-355ml---493930",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": 190,
           "imageAvailable": true
         },
@@ -7988,7 +7988,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "surti-duo-flow-900ml--1825113",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "imageAvailable": true,
           "oldPrice": null
         },
@@ -8036,7 +8036,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "surti-duo-flow-900ml--1450222",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": null,
           "imageAvailable": true
         },
@@ -9035,7 +9035,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "caneca-bhadawari-710ml--426236",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": 190,
           "imageAvailable": true
         },
@@ -9160,7 +9160,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "copo-pand-750ml--425416",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": 175,
           "imageAvailable": true
         },
@@ -9208,7 +9208,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "copo-pand-750ml--426573",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": 175,
           "imageAvailable": true
         }
@@ -9473,7 +9473,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "buba-kids-355ml--546664",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": null,
           "imageAvailable": true
         },
@@ -9523,7 +9523,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "buba-kids-355ml--493930",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": null,
           "imageAvailable": true
         },
@@ -9598,7 +9598,7 @@
           "priceFrom": false,
           "illustrative": false,
           "key": "buba-kids-355ml--762609",
-          "stock": "in_stock",
+          "stock": "out_of_stock",
           "oldPrice": null,
           "imageAvailable": true
         },
@@ -10110,7 +10110,7 @@
     ]
   },
   "stockVerification": {
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-12-15",
     "source": "destination_product_sku_availability",
     "unavailableKeys": [
       "adesivos-cringe--12503193",
@@ -10123,11 +10123,29 @@
       "mestre-bufalo-growler-spritz--481146",
       "surti-duo-flow-900ml--38301",
       "tampa-original-garrafas--425418",
-      "tampa-padrao-copos--426365"
+      "tampa-padrao-copos--426365",
+      "growler-kundi-2l--426782",
+      "nagpro4--37096",
+      "nagpro6--37096",
+      "bolsa-transversal-estanque-bufalo-2l--2973974",
+      "garrafa-harpuri-750ml---2467539",
+      "garrafa-buba-355ml---546664",
+      "garrafa-buba-355ml---1673300",
+      "garrafa-buba-355ml---493930",
+      "surti-duo-flow-900ml--1825113",
+      "surti-duo-flow-900ml--1450222",
+      "buba-kids-355ml--546664",
+      "buba-kids-355ml--493930",
+      "buba-kids-355ml--762609",
+      "caneca-bhadawari-710ml--426236",
+      "copo-pand-750ml--425416",
+      "copo-pand-750ml--426573",
+      "alca-copo-niliravi---37093",
+      "alca-copo-niliravi---426721",
+      "tampa-esporte-com-bico--14167360",
+      "base-protetora-de-silicone-p--5502361",
+      "tampa-padrao-copos--425313"
     ],
-    "unverifiedKeys": [
-      "tampa-padrao-copos--426774",
-      "surti-duo-flow-900ml--1825113"
-    ]
+    "unverifiedKeys": []
   }
 }

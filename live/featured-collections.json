@@ -117,41 +117,11 @@
       "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-35l-chopeira-termica-portatil-preta",
       "cards": [
         {
-          "key": "bufalo-growler-on-tap-35l-chopeira-termica-portatil-preta--404795468",
-          "label": "Preta",
-          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404795468/on-tap-3-5-l-preta-1-da6f65e6-fpy9epl7a0.png",
-          "price": 1450,
-          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-35l-chopeira-termica-portatil-preta",
-          "stock": "in_stock",
-          "imageSource": "store_verified",
-          "imageAvailable": true
-        },
-        {
-          "key": "bufalo-growler-on-tap-35l-chopeira-termica-portatil-chocolate--404825140",
-          "label": "Chocolate",
-          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404825140/-editar-growlers-chopeiras-1-b3037da2-wi89465we0.png",
-          "price": 1450,
-          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-35l-chopeira-termica-portatil-chocolate",
-          "stock": "in_stock",
-          "imageSource": "store_verified",
-          "imageAvailable": true
-        },
-        {
           "key": "bufalo-growler-on-tap-35l-chopeira-termica-portatil-laranja--404796101",
           "label": "Laranja",
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404796101/on-tap-3-5-l-laranja-2d1a5b31-wxuvod2ch6.png",
           "price": 1450,
           "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-35l-chopeira-termica-portatil-laranja",
-          "stock": "in_stock",
-          "imageSource": "store_verified",
-          "imageAvailable": true
-        },
-        {
-          "key": "bufalo-growler-on-tap-35l-chopeira-termica-portatil-creme--404795783",
-          "label": "Creme",
-          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/404795783/on-tap-3-5-l-creme-1-356a493e-zop0haqopy.png",
-          "price": 1450,
-          "url": "https://loja.bufalogrowler.com.br/bufalo-growler-on-tap-35l-chopeira-termica-portatil-creme",
           "stock": "in_stock",
           "imageSource": "store_verified",
           "imageAvailable": true
@@ -229,45 +199,12 @@
       "url": "https://loja.bufalogrowler.com.br/mestrebufaloontap7l",
       "cards": [
         {
-          "key": "mestrebufaloontap7l--38301",
-          "label": "Preto/Preto",
-          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/397365368/mestre-cervejeiro-black-15bux68m3s.png",
-          "price": 1830,
-          "url": "https://loja.bufalogrowler.com.br/mestrebufaloontap7l",
-          "sku": "ChopDuo-preto",
-          "stock": "in_stock",
-          "imageSource": "store_verified",
-          "imageAvailable": true
-        },
-        {
-          "key": "mestrebufaloontap7l--481146",
-          "label": "Barley White/Preto",
-          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/397365368/mestre-cervejeiro-98020ad5-1qhb9dxt6e.png",
-          "price": 1830,
-          "url": "https://loja.bufalogrowler.com.br/mestrebufaloontap7l",
-          "sku": "ChopDuo-creme",
-          "stock": "in_stock",
-          "imageSource": "store_verified",
-          "imageAvailable": true
-        },
-        {
           "key": "mestrebufaloontap7l--2973054",
           "label": "Preto/Coral",
           "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/397365368/mestre-cervejeiro-4d1947f4-yc96el1bo4.png",
           "price": 1830,
           "url": "https://loja.bufalogrowler.com.br/mestrebufaloontap7l",
           "sku": "ChopDuo-laranjapt",
-          "stock": "in_stock",
-          "imageSource": "store_verified",
-          "imageAvailable": true
-        },
-        {
-          "key": "mestrebufaloontap7l--2973974",
-          "label": "Preto/Saddle",
-          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/397365368/barril-3-5l-choco-1-2114c9d3-28y79x9enm.png",
-          "price": 1930,
-          "url": "https://loja.bufalogrowler.com.br/mestrebufaloontap7l",
-          "sku": "ChopDuo-chocopt",
           "stock": "in_stock",
           "imageSource": "store_verified",
           "imageAvailable": true
@@ -283,17 +220,6 @@
       "name": "Mestre Búfalo On Tap · Combo 5,5 L",
       "url": "https://loja.bufalogrowler.com.br/mestre-bufalo-growler-spritz",
       "cards": [
-        {
-          "key": "mestre-bufalo-growler-spritz--38301",
-          "label": "Preto/Preto",
-          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/400891545/mini-mestre-preto_preto-dc75f691-1gntedz5o6.png",
-          "price": 1830,
-          "url": "https://loja.bufalogrowler.com.br/mestre-bufalo-growler-spritz",
-          "sku": "Kit-Spritz-preto",
-          "stock": "in_stock",
-          "imageSource": "store_verified",
-          "imageAvailable": true
-        },
         {
           "key": "mestre-bufalo-growler-spritz--2974322",
           "label": "Preto/San Felix",
@@ -423,6 +349,19 @@
         "mestrebufaloontap7l--481146",
         "not matched"
       ]
+    ]
+  },
+  "stockVerification": {
+    "checkedAt": "2026-12-15",
+    "source": "destination_product_sku_availability",
+    "removedKeys": [
+      "bufalo-growler-on-tap-35l-chopeira-termica-portatil-preta--404795468",
+      "bufalo-growler-on-tap-35l-chopeira-termica-portatil-chocolate--404825140",
+      "bufalo-growler-on-tap-35l-chopeira-termica-portatil-creme--404795783",
+      "mestrebufaloontap7l--38301",
+      "mestrebufaloontap7l--481146",
+      "mestrebufaloontap7l--2973974",
+      "mestre-bufalo-growler-spritz--38301"
     ]
   }
 }
