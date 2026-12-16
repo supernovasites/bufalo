@@ -6,7 +6,7 @@ Página canônica: `/produtos/cooler/`. Os atalhos `/cooler` e `/cooler/` servem
 
 O popup segue a estrutura da homepage: imagem, oferta, código, botão de copiar e fechar; abre após 600 ms, respeita outro diálogo aberto e restaura a rolagem ao fechar. A mesma arte original de campanha ilustra o hero e o popup. O arquivo foi gerado com a ferramenta integrada de imagens e convertido para JPEG de 346 KB para publicação.
 
-O atalho flutuante alterna “Tira dúvidas” com visitantes únicos do dia e aponta sempre para `#duvidas`. O endpoint `/api/cooler-activity` usa tabelas próprias, identificadores com hash, janela online de 90 segundos, datas no fuso de Belém e expiração dos registros antigos. Em indisponibilidade, mostra apenas “Tira dúvidas”; não há números simulados. O WhatsApp da seção usa o mesmo contato da chopeira: `(91) 98497-3370`, com mensagem sobre NagPRO, Pandhar e COOLER20. Os eventos anteriores de NagPRO continuam em `/api/nagpro-performance`.
+O atalho flutuante alterna “Tirar dúvidas!” com visitantes únicos do dia e aponta sempre para `#duvidas`. O endpoint `/api/cooler-activity` usa tabelas próprias, identificadores com hash, janela online de 90 segundos, datas no fuso de Belém e expiração dos registros antigos. Em indisponibilidade, mostra apenas “Tirar dúvidas!”; não há números simulados. O WhatsApp da seção usa o mesmo contato da chopeira: `(91) 98497-3370`, com mensagem sobre NagPRO, Pandhar e COOLER20. Os eventos anteriores de NagPRO continuam em `/api/nagpro-performance`.
 
 ## Fontes consultadas
 
@@ -36,3 +36,5 @@ Execute `node scripts/build-cooler-nautico.mjs` após alterar dados ou template.
 O popup usa a arte quadrada `media/cooler20-oferta-v2.jpg`, com o desconto e o cupom dentro da imagem. A área abaixo contém apenas o botão Copiar cupom e o aviso acessível. O nome acessível do diálogo informa a oferta. O hero continua usando a foto náutica original.
 
 O build gera arquivos CSS e JS com hash do conteúdo no nome para evitar o reaproveitamento de seletores antigos pelo navegador, mesmo quando parâmetros de versão são mantidos por edições de layout. Os dois cards continuam isolados: Wine Tote troca foto, nome, especificações, preço e destino sem alterar o NagPRO.
+
+O atalho flutuante usa ícones no final à direita: interrogação para Tirar dúvidas! e olho para o total de visitantes.
