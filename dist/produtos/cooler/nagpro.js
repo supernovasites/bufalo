@@ -17,7 +17,7 @@
   const specs=product.specs.map(text=>{const li=document.createElement('li');li.textContent=text;return li;});card.querySelector('[data-product-specs]').replaceChildren(...specs);
   card.querySelector('[data-product-note]').textContent='Medidas externas: '+product.dimensions+'. Confira o espaço para abrir a tampa.';
   card.querySelector('[data-full-price]').textContent=money(product.priceCents);card.querySelector('[data-discount-price]').textContent=money(Math.round(product.priceCents*(100-data.discountPercent)/100));
-  const link=card.querySelector('[data-product-link]');link.href=product.url;link.textContent='Quero meu '+product.name+' ↗';
+  const link=card.querySelector('[data-product-link]');link.href=product.url;link.textContent='Quero meu '+product.name;
   const video=card.querySelector('video');video.pause();video.poster='/produtos/cooler/media/'+product.video+'.webp';video.querySelector('source').src='/produtos/cooler/media/'+product.video+'.mp4';video.dataset.changed='true';if(card.querySelector('.nag-video').open){video.load();video.dataset.changed='false';}
  }
  card.querySelectorAll('[data-model]').forEach(button=>button.addEventListener('click',()=>selectModel(button.dataset.model)));
