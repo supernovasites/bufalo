@@ -460,7 +460,7 @@ const thermalCaptions={acai:'Seu açaí na temperatura certa.',chopeira:'Para se
 const thermalTabs=[...document.querySelectorAll('#mais-vendidos .thermal-tabs [role="tab"]')];
 function selectThermal(tab){const hasProducts=item=>item&&(officialGroups[item.dataset.thermal]||[]).some(url=>officialProducts.some(p=>(p.key||p.url)===url));if(!hasProducts(tab))tab=thermalTabs.find(item=>item.dataset.thermal==='garrafas'&&hasProducts(item))||thermalTabs.find(hasProducts);thermalTabs.forEach(item=>{const active=item===tab;item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1});document.getElementById('thermal-panel').setAttribute('aria-labelledby',tab.id);document.getElementById('thermal-caption').textContent=thermalCaptions[tab.dataset.thermal];rail.setAttribute('aria-label',tab.textContent);renderThermal(tab.dataset.thermal)}
 thermalTabs.forEach((tab,index)=>{tab.addEventListener('click',()=>selectThermal(tab));tab.addEventListener('keydown',event=>{let next=index;if(event.key==='ArrowRight')next=(index+1)%thermalTabs.length;else if(event.key==='ArrowLeft')next=(index-1+thermalTabs.length)%thermalTabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=thermalTabs.length-1;else return;event.preventDefault();selectThermal(thermalTabs[next]);thermalTabs[next].focus()})});
-selectThermal(thermalTabs[nextInitialTabIndex('mais-vendidos',thermalTabs.length,2)]);
+selectThermal(thermalTabs.find(tab=>tab.dataset.thermal==='garrafas'));
 rail.addEventListener('click',event=>{
  const button=event.target.closest('.color-swatch');if(!button)return;
  const card=button.closest('.card'),p=visibleProducts[Number(card.dataset.product)],color=(productColors[p.url]||[]).find(c=>c.id===button.dataset.color);
