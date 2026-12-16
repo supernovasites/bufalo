@@ -1,0 +1,14 @@
+{
+  "coupon": "COOLER20",
+  "discountPercent": 20,
+  "checkedAt": "2026-12-16",
+  "hard": [
+    {"id":"348351397","slug":"nagpro4","name":"NagPRO 4","capacity":"18,9 L","priceCents":151800,"image":"https://cdn.awsli.com.br/800x800/1237/1237589/produto/348351397/cooler-18--5--g3n64xfqia.png","url":"https://loja.bufalogrowler.com.br/nagpro4","description":"O tamanho compacto para bebidas e lanches no seu passeio.","specs":["Caixa em polietileno","Travas de borracha","Alça de transporte"],"dimensions":"48,5 × 34,7 × 36,7 cm","wheels":false,"video":"nag4"},
+    {"id":"348094223","slug":"nagpro6","name":"NagPRO 6","capacity":"42 L","priceCents":295000,"image":"https://cdn.awsli.com.br/800x800/1237/1237589/produto/348094223/nagpuri-42l-frseyomzqq.png","url":"https://loja.bufalogrowler.com.br/nagpro6","description":"Mais espaço e rodinhas para o trajeto do carro até o píer.","specs":["Rodinhas e alça retrátil","Dreno para escoamento","Abridor embutido"],"dimensions":"51 × 48 × 53 cm","wheels":true,"video":"nag6"},
+    {"id":"348363232","slug":"nagpro8","name":"Super NagPRO 8","capacity":"71,5 L","priceCents":330000,"image":"https://cdn.awsli.com.br/800x800/1237/1237589/produto/348363232/-----editar---camping--14--03bj6qu4vx.png","url":"https://loja.bufalogrowler.com.br/nagpro8","description":"O maior da linha para abastecer os encontros de toda a tripulação.","specs":["71,5 L de capacidade","Transporte com rodinhas","Travas de borracha"],"dimensions":"67 × 50 × 50 cm","wheels":true,"video":"nag8"}
+  ],
+  "soft": [
+    {"id":"341482470","slug":"pandhar20","name":"Pandhar","capacity":"20 L","priceCents":110000,"image":"https://cdn.awsli.com.br/800x800/1237/1237589/produto/341482470/-----editar---camping-p8635djpyl.png","url":"https://loja.bufalogrowler.com.br/bolsa-termica-nagpuri-20l-petroleo","description":"Sua pausa depois da remada vai de carona no ombro.","specs":["Revestimento interno em TPU","Alça de ombro","Abridor embutido"],"color":"Petróleo"},
+    {"id":"341476470","slug":"pandhar14","name":"Wine Tote","capacity":"14 L","priceCents":95000,"image":"https://cdn.awsli.com.br/800x800/1237/1237589/produto/341476470/-----editar---camping--2--3fkyfprwai.png","url":"https://loja.bufalogrowler.com.br/bolsa-tote-termica-nagpuri-14l","description":"Uma companhia compacta para o clube, a marina e a beira d’água.","specs":["Formato flexível","Revestimento interno em TPU","Alça de ombro"],"color":"Petróleo"}
+  ]
+}
