@@ -30,3 +30,9 @@ O atalho flutuante alterna “Tira dúvidas” com visitantes únicos do dia e a
 ## Manutenção e verificação
 
 Execute `node scripts/build-cooler-nautico.mjs` após alterar dados ou template. As versões publicadas em `dist/produtos/cooler/` e `dist/_redirects` acompanham as fontes. `node --test tests/cooler-activity.test.mjs` verifica contagens, deduplicação, expiração, fuso, hashing e validação. A revisão em navegador verificou desktop de 1440 px e celular de 390 px, dois cartões, preços e links das miniaturas, cópia de cupom, fechamento do popup, rolagem, indicador e contato de WhatsApp.
+
+## Atualização do popup e dos seletores
+
+O popup usa a arte quadrada `media/cooler20-oferta-v2.jpg`, com o desconto e o cupom dentro da imagem. A área abaixo contém apenas o botão Copiar cupom e o aviso acessível. O nome acessível do diálogo informa a oferta. O hero continua usando a foto náutica original.
+
+O build gera arquivos CSS e JS com hash do conteúdo no nome para evitar o reaproveitamento de seletores antigos pelo navegador, mesmo quando parâmetros de versão são mantidos por edições de layout. Os dois cards continuam isolados: Wine Tote troca foto, nome, especificações, preço e destino sem alterar o NagPRO.

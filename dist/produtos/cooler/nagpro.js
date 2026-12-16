@@ -22,17 +22,10 @@
  }
  document.querySelectorAll('.cooler-card').forEach(card=>card.querySelectorAll('[data-model]').forEach(button=>button.addEventListener('click',()=>selectModel(card,button.dataset.model))));
  document.querySelectorAll('.nag-video').forEach(details=>details.addEventListener('toggle',()=>{const video=details.querySelector('video');if(!details.open)video.pause();else if(video.dataset.changed==='true'){video.load();video.dataset.changed='false';}}));
- const hero=document.querySelector('#hero-video'),heroToggle=document.querySelector('#hero-toggle');
- let pausedByUser=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(pausedByUser){hero.autoplay=false;hero.pause();}
- async function playHero(){if(pausedByUser||document.hidden||!hero.paused)return;hero.muted=true;try{await hero.play();}catch{heroToggle.textContent='Reproduzir vídeo';}}
- hero.addEventListener('playing',()=>{heroToggle.textContent='Pausar vídeo';});
- hero.addEventListener('pause',()=>{heroToggle.textContent='Reproduzir vídeo';});
- heroToggle.hidden=false;heroToggle.textContent=hero.paused?'Reproduzir vídeo':'Pausar vídeo';
- heroToggle.addEventListener('click',()=>{pausedByUser=!hero.paused;if(pausedByUser)hero.pause();else playHero();});
- hero.addEventListener('canplay',playHero);window.addEventListener('pageshow',playHero);
+ const hero=document.querySelector('#hero-video'),reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ async function playHero(){if(!hero||reducedMotion||document.hidden||!hero.paused)return;hero.muted=true;try{await hero.play();}catch{}}
+ if(hero){if(reducedMotion){hero.autoplay=false;hero.pause();}hero.addEventListener('canplay',playHero);window.addEventListener('pageshow',playHero);playHero();}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(video=>video.pause());else playHero();});
- playHero();
  let savedOverflow='',savedScroll={left:0,top:0};
  function openOffer(){if(!popup||typeof popup.showModal!=='function'||document.querySelector('dialog[open]'))return;savedOverflow=document.body.style.overflow;savedScroll={left:window.scrollX,top:window.scrollY};popup.showModal();document.body.style.overflow='hidden';window.scrollTo(savedScroll.left,savedScroll.top);}
  function closeOffer(){if(popup?.open)popup.close();}
