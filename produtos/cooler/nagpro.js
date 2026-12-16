@@ -1,26 +1,26 @@
 (()=>{
  'use strict';
- const data=JSON.parse(document.querySelector('#cooler-products').textContent),card=document.querySelector('.hard-card'),money=cents=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(cents/100),popup=document.querySelector('#cooler-popup');
+ const data=JSON.parse(document.querySelector('#cooler-products').textContent),money=cents=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(cents/100),popup=document.querySelector('#cooler-popup');
  const endpoint='/api/nagpro-performance';
  const record=event=>fetch(endpoint,{method:'POST',keepalive:true,body:event}).then(r=>r.ok).catch(()=>false),visit=record('visit');
  const track=event=>visit.then(ok=>{if(ok)record(event);});
  document.querySelectorAll('[data-event]').forEach(link=>link.addEventListener('click',()=>track(link.dataset.event)));
  document.querySelectorAll('#duvidas details').forEach(details=>details.addEventListener('toggle',()=>{if(details.open)track('faq');}));
- function selectModel(slug){
-  const product=data.hard.find(p=>p.slug===slug);if(!product)return;
+ function selectModel(card,slug){
+  const hard=card.classList.contains('hard-card'),product=(hard?data.hard:data.soft).find(p=>p.slug===slug);if(!product)return;
   card.dataset.productId=product.id;
   const img=card.querySelector('[data-product-image] img');img.src=product.image;img.alt=product.name+' '+product.capacity;
   card.querySelector('[data-product-title]').textContent=product.name+' '+product.capacity;
   card.querySelector('[data-product-description]').textContent=product.description;
-  card.querySelector('[data-model-label]').textContent=product.capacity;
+  card.querySelector('[data-model-label]').textContent=hard?product.capacity:product.name+' '+product.capacity;
   card.querySelectorAll('[data-model]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.model===slug)));
   const specs=product.specs.map(text=>{const li=document.createElement('li');li.textContent=text;return li;});card.querySelector('[data-product-specs]').replaceChildren(...specs);
-  card.querySelector('[data-product-note]').textContent='Medidas externas: '+product.dimensions+'. Confira o espaço para abrir a tampa.';
+  card.querySelector('[data-product-note]').textContent=hard?'Medidas externas: '+product.dimensions+'. Confira o espaço para abrir a tampa.':'Cor: '+product.color+'. Formato flexível e alça de ombro para acompanhar o seu caminho.';
   card.querySelector('[data-full-price]').textContent=money(product.priceCents);card.querySelector('[data-discount-price]').textContent=money(Math.round(product.priceCents*(100-data.discountPercent)/100));
   const link=card.querySelector('[data-product-link]');link.href=product.url;link.textContent='Quero meu '+product.name;
-  const video=card.querySelector('video');video.pause();video.poster='/produtos/cooler/media/'+product.video+'.webp';video.querySelector('source').src='/produtos/cooler/media/'+product.video+'.mp4';video.dataset.changed='true';if(card.querySelector('.nag-video').open){video.load();video.dataset.changed='false';}
+  const video=card.querySelector('video');if(video){video.pause();video.poster='/produtos/cooler/media/'+product.video+'.webp';video.querySelector('source').src='/produtos/cooler/media/'+product.video+'.mp4';video.dataset.changed='true';if(card.querySelector('.nag-video').open){video.load();video.dataset.changed='false';}}
  }
- card.querySelectorAll('[data-model]').forEach(button=>button.addEventListener('click',()=>selectModel(button.dataset.model)));
+ document.querySelectorAll('.cooler-card').forEach(card=>card.querySelectorAll('[data-model]').forEach(button=>button.addEventListener('click',()=>selectModel(card,button.dataset.model))));
  document.querySelectorAll('.nag-video').forEach(details=>details.addEventListener('toggle',()=>{const video=details.querySelector('video');if(!details.open)video.pause();else if(video.dataset.changed==='true'){video.load();video.dataset.changed='false';}}));
  const hero=document.querySelector('#hero-video'),heroToggle=document.querySelector('#hero-toggle');
  let pausedByUser=window.matchMedia('(prefers-reduced-motion: reduce)').matches;

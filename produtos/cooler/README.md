@@ -1,6 +1,6 @@
 # Coolers · campanha náutica COOLER20
 
-Página canônica: `/produtos/cooler/`. Os atalhos `/cooler` e `/cooler/` servem o mesmo conteúdo. Cards no padrão editorial da chopeira: um NagPRO com três tamanhos selecionáveis, um Pandhar 20 L e um Wine Tote 14 L. Desktop com três colunas e mobile com uma. As fotos oficiais usam composição de fundo e `mix-blend-mode: multiply`, preservando a identidade dos produtos.
+Página canônica: `/produtos/cooler/`. Os atalhos `/cooler` e `/cooler/` servem o mesmo conteúdo. Cards no padrão editorial da chopeira: um NagPRO com três tamanhos selecionáveis e um soft cooler com Pandhar 20 L e Wine Tote 14 L selecionáveis por miniaturas. Desktop com duas colunas e mobile com uma. As fotos oficiais usam composição de fundo e `mix-blend-mode: multiply`, preservando a identidade dos produtos.
 
 `products.json` concentra nomes, fotos, destinos, preços e capacidades. Dados conferidos na loja em 16/12/2026. Os valores com COOLER20 equivalem ao preço cheio × 0,80; a seleção do NagPRO atualiza foto, nome, medidas, especificações, preço, vídeo e destino de compra. Não são feitas afirmações de impermeabilidade, flutuação ou dias de conservação na página.
 
@@ -29,4 +29,4 @@ O atalho flutuante alterna “Tira dúvidas” com visitantes únicos do dia e a
 
 ## Manutenção e verificação
 
-Execute `node scripts/build-cooler-nautico.mjs` após alterar dados ou template. As versões publicadas em `dist/produtos/cooler/` e `dist/_redirects` acompanham as fontes. `node --test tests/cooler-activity.test.mjs` verifica contagens, deduplicação, expiração, fuso, hashing e validação. A revisão em navegador verificou desktop de 1440 px e celular de 390 px, três cartões, preços e links das miniaturas, cópia de cupom, fechamento do popup, rolagem, indicador e contato de WhatsApp.
+Execute `node scripts/build-cooler-nautico.mjs` após alterar dados ou template. As versões publicadas em `dist/produtos/cooler/` e `dist/_redirects` acompanham as fontes. `node --test tests/cooler-activity.test.mjs` verifica contagens, deduplicação, expiração, fuso, hashing e validação. A revisão em navegador verificou desktop de 1440 px e celular de 390 px, dois cartões, preços e links das miniaturas, cópia de cupom, fechamento do popup, rolagem, indicador e contato de WhatsApp.
