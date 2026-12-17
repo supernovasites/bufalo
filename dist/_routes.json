@@ -49,14 +49,8 @@
     "/produtos/mundocarabinho/*",
     "/chegou/ontap",
     "/chegou/ontap/*",
-    "/campanhas/boasfestas26/colecoes26",
-    "/campanhas/boasfestas26/colecoes26/*",
-    "/campanhas/boasfestas26/duonatal",
-    "/campanhas/boasfestas26/duonatal/*",
     "/chamadas/boasfestas26/duonatal",
-    "/chamadas/boasfestas26/duonatal/*",
-    "/campanhas/boasfestas26/tulipaconfraria26",
-    "/campanhas/boasfestas26/tulipaconfraria26/*"
+    "/chamadas/boasfestas26/duonatal/*"
   ],
   "exclude": []
 }
