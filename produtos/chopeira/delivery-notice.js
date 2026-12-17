@@ -20,7 +20,7 @@ form.addEventListener('submit',async event=>{
 event.preventDefault();if(!form.reportValidity())return;
 const button=form.querySelector('[type="submit"]');button.disabled=true;feedback.textContent='Salvando seu cadastro…';requestId ||= crypto.randomUUID();
 try{
-const response=await fetch('/api/chopeira-waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:requestId,product:form.dataset.product,name:form.elements.name.value,phone:form.elements.phone.value,email:form.elements.email.value,consent:form.elements.consent.checked,device:matchMedia('(max-width: 600px)').matches?'mobile':matchMedia('(max-width: 1024px)').matches?'tablet':'desktop'})});
+const response=await fetch('/api/chopeira-waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:requestId,product:form.dataset.product,name:form.elements.name.value,phone:form.elements.phone.value,email:form.elements.email.value,observation:form.elements.observation.value,consent:form.elements.consent.checked,device:matchMedia('(max-width: 600px)').matches?'mobile':matchMedia('(max-width: 1024px)').matches?'tablet':'desktop'})});
 const data=await response.json();if(!response.ok)throw new Error(data.error||'Não foi possível salvar. Tente novamente.');
 requestId=undefined;
 const title=document.createElement('h2');title.id='waitlist-title';title.tabIndex=-1;title.textContent='Cadastro realizado!';

@@ -12,8 +12,13 @@ const base={id:'12345678-1234-4123-8123-123456789abc',name:'Cliente Teste',phone
 async function post(data=base,origin='https://bufalogrowler.com.br',method='POST'){return onRequest({request:new Request('https://bufalogrowler.com.br/api/chopeira-waitlist',{method,headers:{Origin:origin},...(method==='POST'?{body:JSON.stringify(data)}:{})}),env:{LIVE_DB:db}});}
 assert.equal((await post()).status,200);assert.equal((await post()).status,200);
 assert.equal(sql.prepare('SELECT COUNT(*) n FROM chopeira_surveys').get().n,1);
-for(const patch of [{product:'outro'},{email:''},{email:'invalid'},{name:'<script>'},{phone:'123'},{consent:false},{id:'invalid'}])assert.equal((await post({...base,...patch})).status,400);
+for(const patch of [{observation:123},{observation:'x'.repeat(501)},{product:'outro'},{email:''},{email:'invalid'},{name:'<script>'},{phone:'123'},{consent:false},{id:'invalid'}])assert.equal((await post({...base,...patch})).status,400);
 assert.equal((await post(base,'https://other.test')).status,403);assert.equal((await post(base,undefined,'GET')).status,405);
+const noted={...base,id:'22345678-1234-4123-8123-123456789abc',observation:'  Prefiro contato à tarde.  '};
+assert.equal((await post(noted)).status,200);
+const contacts=await surveyResults(db,{start:'2000-01-01',end:'2099-12-31'},'all');
+assert.equal(contacts.rows.find(r=>r.id===noted.id).other,'Prefiro contato à tarde.');
+assert.equal(contacts.rows.find(r=>r.id===base.id).other,'');
 const results=await surveyResults(db,{start:'2000-01-01',end:'2099-12-31'},'all');
 assert.equal(results.rows[0].product,'chopeira');assert.equal(results.rows[0].product_name,'Chopeira');
 assert.equal(results.rows[0].email,'cliente@example.com');assert.deepEqual(results.rows[0].reasons,['proximo-lote']);
