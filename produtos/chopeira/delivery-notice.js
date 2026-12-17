@@ -1,22 +1,23 @@
 (() => {
-  'use strict';
-  const popup=document.getElementById('delivery-notice');
-  if(!popup||typeof popup.showModal!=='function')return;
-  let previousFocus,previousOverflow;
-  const open=()=>{
-    if(popup.open)return;
-    if(document.querySelector('dialog[open]'))return;
-    previousFocus=document.activeElement;
-    previousOverflow=document.body.style.overflow;
-    popup.showModal();
-    document.body.style.overflow='hidden';
-  };
-  popup.querySelector('#delivery-notice-acknowledge').addEventListener('click',()=>popup.close());
-  popup.addEventListener('close',()=>{
-    document.body.style.overflow=previousOverflow;
-    previousFocus?.focus({preventScroll:true});
-  });
-  // Open on every visit; acknowledgement applies to this page view only.
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',open,{once:true});
-  else open();
+'use strict';
+const popup=document.getElementById('delivery-notice'),signup=document.getElementById('chopeira-waitlist');
+if(!popup||!signup||typeof popup.showModal!=='function')return;
+let previousFocus,previousOverflow,requestId;
+for(const dialog of [popup,signup]){
+dialog.querySelector('[data-notice-close]').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>{if(popup.open||signup.open)return;document.body.style.overflow=previousOverflow;previousFocus?.focus({preventScroll:true});});
+}
+document.getElementById('waitlist-open').addEventListener('click',()=>{popup.close();signup.showModal();});
+const form=document.getElementById('waitlist-form'),feedback=document.getElementById('waitlist-feedback');
+form.addEventListener('submit',async event=>{
+event.preventDefault();if(!form.reportValidity())return;
+const button=form.querySelector('[type="submit"]');button.disabled=true;feedback.textContent='Salvando seu cadastro…';requestId ||= crypto.randomUUID();
+try{
+const response=await fetch('/api/chopeira-waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:requestId,name:form.elements.name.value,phone:form.elements.phone.value,email:form.elements.email.value,consent:form.elements.consent.checked,device:matchMedia('(max-width: 600px)').matches?'mobile':matchMedia('(max-width: 1024px)').matches?'tablet':'desktop'})});
+const data=await response.json();if(!response.ok)throw new Error(data.error||'Não foi possível salvar. Tente novamente.');
+form.reset();requestId=undefined;feedback.textContent='Cadastro confirmado! Avisaremos quando o próximo lote estiver disponível.';
+}catch(error){feedback.textContent=error.message;}finally{button.disabled=false;}
+});
+const start=()=>{if(document.querySelector('dialog[open]'))return;previousFocus=document.activeElement;previousOverflow=document.body.style.overflow;popup.showModal();document.body.style.overflow='hidden';};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

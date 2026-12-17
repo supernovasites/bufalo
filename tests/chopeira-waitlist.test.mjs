@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+const moduleURL=code=>'data:text/javascript;base64,'+Buffer.from(code).toString('base64');
+const surveyURL=moduleURL(fs.readFileSync('functions/_lib/chopeira-survey.js','utf8'));
+const analyticsURL=moduleURL(fs.readFileSync('functions/_lib/home-analytics.js','utf8'));
+const {surveyResults,saveAttendance}=await import(surveyURL);
+const {onRequest}=await import(moduleURL(fs.readFileSync('functions/api/chopeira-waitlist.js','utf8').replace("'../_lib/chopeira-survey.js'",JSON.stringify(surveyURL)).replace("'../_lib/home-analytics.js'",JSON.stringify(analyticsURL))));
+const sql=new DatabaseSync(':memory:');
+const db={prepare(query){const stmt=sql.prepare(query);let args=[];return{bind(...v){args=v;return this;},async run(){return stmt.run(...args);},async first(){return stmt.get(...args);},async all(){return{results:stmt.all(...args)};}};},async batch(items){sql.exec('BEGIN');try{for(const item of items)await item.run();sql.exec('COMMIT');}catch(e){sql.exec('ROLLBACK');throw e;}}};
+const base={id:'12345678-1234-4123-8123-123456789abc',name:'Cliente Teste',phone:'(91) 99999-1234',email:' CLIENTE@EXAMPLE.COM ',device:'mobile',consent:true};
+async function post(data=base,origin='https://bufalogrowler.com.br',method='POST'){return onRequest({request:new Request('https://bufalogrowler.com.br/api/chopeira-waitlist',{method,headers:{Origin:origin},...(method==='POST'?{body:JSON.stringify(data)}:{})}),env:{LIVE_DB:db}});}
+assert.equal((await post()).status,200);assert.equal((await post()).status,200);
+assert.equal(sql.prepare('SELECT COUNT(*) n FROM chopeira_surveys').get().n,1);
+for(const patch of [{email:''},{email:'invalid'},{name:'<script>'},{phone:'123'},{consent:false},{id:'invalid'}])assert.equal((await post({...base,...patch})).status,400);
+assert.equal((await post(base,'https://other.test')).status,403);assert.equal((await post(base,undefined,'GET')).status,405);
+const results=await surveyResults(db,{start:'2000-01-01',end:'2099-12-31'},'all');
+assert.equal(results.rows[0].email,'cliente@example.com');assert.deepEqual(results.rows[0].reasons,['proximo-lote']);
+assert.equal((await saveAttendance(db,{id:base.id,result:'Avisar quando chegar.'})).ok,true);
+console.log('PASS: waitlist saves atomically, validates data, normalizes email, retries idempotently and appears in existing contacts with attendance.');
