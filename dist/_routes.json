@@ -50,7 +50,11 @@
     "/chegou/ontap",
     "/chegou/ontap/*",
     "/chamadas/boasfestas26/duonatal",
-    "/chamadas/boasfestas26/duonatal/*"
+    "/chamadas/boasfestas26/duonatal/*",
+    "/cooler",
+    "/cooler/*",
+    "/mundocarabinho",
+    "/mundocarabinho/*"
   ],
   "exclude": []
 }
