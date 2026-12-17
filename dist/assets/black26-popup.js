@@ -3,15 +3,18 @@
   const popup = document.getElementById('black26-popup');
   if (!popup) return;
 
+  const currentCoupon=()=>window.BufaloHomeCoupon?.get()||{code:'BOASFESTAS10',percent:10};
+  function paintCoupon(){const value=currentCoupon(),title=popup.querySelector('#black26-popup-copy'),code=popup.querySelector('[data-home-popup-code]');if(title)title.textContent='Seu presente com '+value.percent+'% OFF';if(code)code.textContent=value.code;}
+  paintCoupon();window.addEventListener('bufalo:home-coupon',paintCoupon);
   const copyButton = popup.querySelector('[data-copy-boasfestas]');
   copyButton.addEventListener('click', async () => {
     copyButton.disabled = true;
     try {
       try {
-        await navigator.clipboard.writeText('BOASFESTAS10');
+        await navigator.clipboard.writeText(currentCoupon().code);
       } catch {
         const field = document.createElement('textarea');
-        field.value = 'BOASFESTAS10';
+        field.value = currentCoupon().code;
         field.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
         popup.appendChild(field);
         try {

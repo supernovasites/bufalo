@@ -14,7 +14,7 @@
   <script src="/painel/home-analytics.js?v=20261206-click-rate-per-access-fix" defer></script>
   <script src="/painel/chopeira-nps.js?v=20261201-home" defer></script>
   <script src="/painel/desempenho/desempenho.js?v=20261201-nagpro-selection" defer></script>
-</head>
+<link rel="stylesheet" href="/assets/home-coupon.css?v=20261217"><script src="/painel/home-coupon.js?v=20261217" defer></script></head>
 <body>
   <header class="top">
     <a class="wordmark" href="https://bufalogrowler.com.br/">BÚFALO<small>GROWLER</small></a>
@@ -51,6 +51,7 @@
 </div>
 <section id="page-inicio" role="tabpanel" aria-labelledby="tab-inicio" tabindex="0">
 <div class="panel-heading"><div><div class="eyebrow">VISÃO GERAL</div><h2>Estatísticas e desempenho</h2><p>Acompanhe os indicadores das páginas e acesse as ferramentas pelas abas acima.</p></div></div>
+<article class="card" id="home-coupon-admin" hidden aria-labelledby="home-coupon-title"><h2 id="home-coupon-title">Cupom da Homepage</h2><p id="home-coupon-current"></p><form id="home-coupon-form"><label>Código do cupom<input name="code" required maxlength="40" pattern="[A-Za-z0-9_-]+" autocomplete="off" spellcheck="false" style="text-transform:uppercase"></label><label>Desconto (%)<input name="percent" type="number" required min="1" max="99" step="1"></label><button class="btn" type="submit" disabled>Salvar cupom</button><button class="btn light" id="home-coupon-reload" type="button">Atualizar</button></form><p>Atualiza os preços e o cupom em todos os cards da homepage. Use um cupom com o mesmo código e desconto ativo na loja.</p><p id="home-coupon-feedback" role="status" aria-live="polite"></p></article>
 <article class="card home-metrics" id="homepage-analytics">
         <div class="metrics-top">
           <div>

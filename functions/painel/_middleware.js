@@ -1,3 +1,4 @@
+import {homeCouponState,saveHomeCoupon} from '../_lib/home-coupon.js';
 import {couponState,updateCoupons} from '../_lib/boasfestas-coupons.js';
 import {adminNps} from '../_lib/chopeira-nps.js';
 import { surveyResults, saveAttendance } from '../_lib/chopeira-survey.js';
@@ -45,6 +46,13 @@ async function handler(context) {
       const token = tokenFrom(request);
       const active = !!token && !!await db.prepare('SELECT token FROM live_sessions WHERE token = ? AND expires > ?').bind(await sha(token),Date.now()).first();
       return json({authenticated:active});
+    }
+    if(path==='/painel/api/home-coupon'){
+      const token=tokenFrom(request);if(!token||!await db.prepare('SELECT token FROM live_sessions WHERE token=? AND expires>?').bind(await sha(token),Date.now()).first())return json({error:'Entre no painel para gerenciar o cupom da homepage.'},401);
+      if(request.method==='GET')return json(await homeCouponState(db));
+      if(request.method!=='POST')return json({error:'Método não permitido.'},405,{Allow:'GET, POST'});
+      if(request.headers.get('Origin')!==url.origin)return json({error:'Origem não permitida.'},403);
+      const result=await saveHomeCoupon(db,await body(request));return json(result,result.status||200);
     }
     if(path==='/painel/api/boasfestas-coupons'){
       const token=tokenFrom(request);if(!token||!await db.prepare('SELECT token FROM live_sessions WHERE token=? AND expires>?').bind(await sha(token),Date.now()).first())return json({error:'Entre no painel para gerenciar os cupons.'},401);

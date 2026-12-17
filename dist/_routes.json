@@ -2,6 +2,8 @@
   "version": 1,
   "description": "Run Functions only for APIs and pages requiring server processing or authentication.",
   "include": [
+    "/",
+    "/index.html",
     "/api/*",
     "/live",
     "/live/*",
