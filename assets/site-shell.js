@@ -15,7 +15,10 @@ function mount(){
  }
  header.outerHTML=templates.header;
 
- document.querySelectorAll('[data-bg-announcement],#bg-site-announcement').forEach(notice=>notice.remove());
+ if(!/^\/retorno(?:\/|$)/.test(location.pathname)){
+ const announcementScript=document.createElement('script');announcementScript.src='https://www.bufalogrowler.com.br/assets/announcement.js?v=20261029-no-flash';announcementScript.defer=true;document.body.append(announcementScript);
+ const notice=document.querySelector('[data-bg-announcement]');if(notice)notice.outerHTML=templates.announcement;else document.getElementById('bg-site-header').insertAdjacentHTML('beforebegin',templates.announcement);
+ }else{document.querySelectorAll('[data-bg-announcement],#bg-site-announcement').forEach(notice=>notice.remove());}
  document.getElementById('mobile-menu')?.remove();document.getElementById('home-mobile-menu')?.remove();
  document.body.insertAdjacentHTML('beforeend',templates.icons+templates.menu);
  const menu=document.getElementById('mobile-menu');

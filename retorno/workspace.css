@@ -11,3 +11,6 @@
 .return-nav a[aria-current="page"]{background:#f1f4f1;border-bottom-color:#174e45;color:#142e32}
 .return-nav a:focus-visible{outline:3px solid #d99538;outline-offset:-4px}
 @media(max-width:650px){.return-nav-inner{padding:0 16px}.return-nav a{min-height:46px;padding:10px 12px;font-size:13px;white-space:normal;text-align:center}}
+
+/* A área de Retorno não exibe a faixa promocional do site. */
+#bg-site-announcement,[data-bg-announcement]{display:none!important}
