@@ -15,7 +15,11 @@ const button=form.querySelector('[type="submit"]');button.disabled=true;feedback
 try{
 const response=await fetch('/api/chopeira-waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:requestId,name:form.elements.name.value,phone:form.elements.phone.value,email:form.elements.email.value,consent:form.elements.consent.checked,device:matchMedia('(max-width: 600px)').matches?'mobile':matchMedia('(max-width: 1024px)').matches?'tablet':'desktop'})});
 const data=await response.json();if(!response.ok)throw new Error(data.error||'Não foi possível salvar. Tente novamente.');
-form.reset();requestId=undefined;feedback.textContent='Cadastro confirmado! Avisaremos quando o próximo lote estiver disponível.';
+requestId=undefined;
+const title=document.createElement('h2');title.id='waitlist-title';title.tabIndex=-1;title.textContent='Cadastro realizado!';
+const message=document.createElement('p');message.textContent='Você terá prioridade para comprar no próximo lote. Avisaremos assim que a chopeira estiver disponível.';
+const done=document.createElement('button');done.type='button';done.className='waitlist-done';done.textContent='Entendi';done.addEventListener('click',()=>signup.close());
+signup.querySelector('.waitlist-content').replaceChildren(title,message,done);title.focus({preventScroll:true});
 }catch(error){feedback.textContent=error.message;}finally{button.disabled=false;}
 });
 const start=()=>{if(document.querySelector('dialog[open]'))return;previousFocus=document.activeElement;previousOverflow=document.body.style.overflow;popup.showModal();document.body.style.overflow='hidden';};
