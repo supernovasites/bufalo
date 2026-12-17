@@ -23,7 +23,7 @@ export async function surveyResults(db, range, device, offset=0,limit=50) {
   const total = await query('SELECT COUNT(*) AS total FROM chopeira_surveys WHERE '+where).first();
   const summary = await query('SELECT value AS reason,COUNT(*) AS total FROM chopeira_surveys,json_each(chopeira_surveys.reasons) WHERE '+where+' GROUP BY value').all();
   const rows = await db.prepare("SELECT id,name,phone,reasons,other,device,created_at,(SELECT email FROM chopeira_waitlist WHERE survey_id=id) AS email,COALESCE((SELECT result FROM chopeira_survey_attendance WHERE survey_id=id),'') AS attendance_result,(SELECT staff_name FROM chopeira_attendance_staff WHERE survey_id=id) AS staff_name,(SELECT responded_at FROM chopeira_survey_attendance WHERE survey_id=id) AS responded_at FROM chopeira_surveys WHERE "+where+' ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?').bind(range.start,range.end,device,device,limit,offset).all();
-  return {total:Number(total.total),offset,limit,summary:summary.results||[],rows:(rows.results||[]).map(row=>({...row,reasons:JSON.parse(row.reasons)}))};
+  return {total:Number(total.total),offset,limit,summary:summary.results||[],rows:(rows.results||[]).map(row=>({...row,product:'chopeira',product_name:'Chopeira',reasons:JSON.parse(row.reasons)}))};
 }
 export async function saveAttendance(db, payload, actor=null) {
   if (!payload || typeof payload.id !== 'string' || !/^[a-f0-9-]{36}$/i.test(payload.id) || typeof payload.result !== 'string') return {error:'Atendimento inválido.',status:400};

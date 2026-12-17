@@ -8,6 +8,7 @@ if(!env.LIVE_DB)return json({error:'Cadastro temporariamente indisponível.'},50
 try{
 const raw=await request.text();if(raw.length>4096)return json({error:'Cadastro muito longo.'},413);
 let payload;try{payload=JSON.parse(raw);}catch{return json({error:'Cadastro inválido.'},400);}
+if(payload?.product!==undefined&&payload.product!=='chopeira')return json({error:'Produto de interesse inválido.'},400);
 const data=validateSurvey({...payload,reasons:['proximo-lote'],other:''});
 const email=typeof payload?.email==='string'?payload.email.trim().toLowerCase():'';
 if(!data||email.length>254||! /^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(email))return json({error:'Confira nome, telefone celular com DDD, e-mail e autorização de contato.'},400);
