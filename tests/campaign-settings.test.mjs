@@ -143,3 +143,10 @@ test('disabled campaigns keep shared product page resources available',async()=>
   assert.equal(response.status,200);assert.equal(await response.text(),'styles');
  }
 });
+
+test('Cloudflare Functions route rules never overlap',()=>{
+ for(const rule of routes.include)for(const other of routes.include){
+  if(rule===other)continue;
+  assert.ok(!(other.endsWith('*')&&rule.startsWith(other.slice(0,-1))),rule+' overlaps '+other);
+ }
+});
