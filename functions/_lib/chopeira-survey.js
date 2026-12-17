@@ -1,5 +1,6 @@
-export const reasons = {'produto-caro':'Preço do produto alto','frete-caro':'Frete caro','prazo-longo':'Prazo de entrega longo','outro':'Outro motivo'};
+export const reasons = {'produto-caro':'Preço do produto alto','frete-caro':'Frete caro','prazo-longo':'Prazo de entrega longo','outro':'Outro motivo','proximo-lote':'Interesse no próximo lote'};
 export async function ensureSurvey(db) {
+  await db.prepare('CREATE TABLE IF NOT EXISTS chopeira_waitlist (survey_id TEXT PRIMARY KEY, email TEXT NOT NULL)').run();
   await db.prepare(`CREATE TABLE IF NOT EXISTS chopeira_survey_attendance (survey_id TEXT PRIMARY KEY, result TEXT NOT NULL, responded_at TEXT NOT NULL)`).run();
   await db.prepare('CREATE TABLE IF NOT EXISTS chopeira_attendance_staff (survey_id TEXT PRIMARY KEY, staff_name TEXT NOT NULL)').run();
   await db.prepare(`CREATE TABLE IF NOT EXISTS chopeira_surveys (id TEXT PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL, reasons TEXT NOT NULL, other TEXT NOT NULL DEFAULT '', device TEXT NOT NULL, day TEXT NOT NULL, created_at TEXT NOT NULL, consent INTEGER NOT NULL CHECK(consent=1))`).run();
@@ -21,7 +22,7 @@ export async function surveyResults(db, range, device, offset=0,limit=50) {
   const query = sql=>db.prepare(sql).bind(range.start,range.end,device,device);
   const total = await query('SELECT COUNT(*) AS total FROM chopeira_surveys WHERE '+where).first();
   const summary = await query('SELECT value AS reason,COUNT(*) AS total FROM chopeira_surveys,json_each(chopeira_surveys.reasons) WHERE '+where+' GROUP BY value').all();
-  const rows = await db.prepare("SELECT id,name,phone,reasons,other,device,created_at,COALESCE((SELECT result FROM chopeira_survey_attendance WHERE survey_id=id),'') AS attendance_result,(SELECT staff_name FROM chopeira_attendance_staff WHERE survey_id=id) AS staff_name,(SELECT responded_at FROM chopeira_survey_attendance WHERE survey_id=id) AS responded_at FROM chopeira_surveys WHERE "+where+' ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?').bind(range.start,range.end,device,device,limit,offset).all();
+  const rows = await db.prepare("SELECT id,name,phone,reasons,other,device,created_at,(SELECT email FROM chopeira_waitlist WHERE survey_id=id) AS email,COALESCE((SELECT result FROM chopeira_survey_attendance WHERE survey_id=id),'') AS attendance_result,(SELECT staff_name FROM chopeira_attendance_staff WHERE survey_id=id) AS staff_name,(SELECT responded_at FROM chopeira_survey_attendance WHERE survey_id=id) AS responded_at FROM chopeira_surveys WHERE "+where+' ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?').bind(range.start,range.end,device,device,limit,offset).all();
   return {total:Number(total.total),offset,limit,summary:summary.results||[],rows:(rows.results||[]).map(row=>({...row,reasons:JSON.parse(row.reasons)}))};
 }
 export async function saveAttendance(db, payload, actor=null) {
