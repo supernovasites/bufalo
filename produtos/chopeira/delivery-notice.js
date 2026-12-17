@@ -14,7 +14,7 @@ phoneInput.addEventListener('input',()=>{
 let digits=phoneInput.value.replace(/\D/g,'');
 if(digits.length===13&&digits.startsWith('55'))digits=digits.slice(2);
 digits=digits.slice(0,11);
-phoneInput.value=digits.length<=2?(digits?'('+digits:''):'('+digits.slice(0,2)+')'+digits.slice(2,3)+(digits.length>3?'.'+digits.slice(3,7):'')+(digits.length>7?'-'+digits.slice(7):'');
+phoneInput.value=digits.length<=2?(digits?'('+digits:''):'('+digits.slice(0,2)+') '+digits.slice(2,3)+(digits.length>3?'.'+digits.slice(3,7):'')+(digits.length>7?'-'+digits.slice(7):'');
 });
 form.addEventListener('submit',async event=>{
 event.preventDefault();if(!form.reportValidity())return;
