@@ -83,3 +83,6 @@ body{background:#fff;color:#142e32}
 .catalog-card .color-swatch.variation-size{width:auto;min-width:34px;padding:5px 8px}
 .catalog-card .color-swatch.variation-size span{display:none}
 .catalog-card .color-swatch.variation-size::after{content:attr(data-variation-size);font-size:12px;font-weight:600;color:#142e32}
+
+/* Neutraliza o fundo da foto Mostarda para acompanhar o fundo dos demais cards. */
+.card .photo img[src*="f538eb70-05gz8xcno8"]{filter:brightness(1.07);mix-blend-mode:multiply}

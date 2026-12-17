@@ -4,7 +4,8 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {onRequest as panel} from '../functions/painel/_middleware.js';
 import {onRequest as reserve} from '../functions/reserva/acaibowl/_middleware.js';
-import {campaignEnabled} from '../functions/_lib/campaigns.js';
+import {onRequest as cirio} from '../functions/campanhas/cirio/_middleware.js';
+import {campaignEnabled,campaigns,campaignsForPath} from '../functions/_lib/campaigns.js';
 import {onRequest as site} from '../functions/_middleware.js';
 import {onRequest as black26} from '../functions/campanhas/black26/_middleware.js';
 import {onRequest as boasfestas26} from '../functions/campanhas/boasfestas26/_middleware.js';
@@ -27,9 +28,9 @@ const routedSite=context=>{
  const next=()=>child?({black26,boasfestas26})[child](context):context.next();
  return routes.include.some(matches)&&!routes.exclude.some(matches)?site({...context,next}):context.next();
 };
-test('campaign API lists five campaigns and persists each activation independently',async()=>{
+test('campaign API lists all product and promotional pages and persists each activation independently',async()=>{
  const db=database();let response=await call(db,request());assert.equal(response.status,200);
- let data=await response.json();assert.deepEqual(data.campaigns.map(c=>[c.slug,c.enabled]),[['cirio',true],['acaibowl',true],['boasfestas26',true],['black26',true],['manadaone',true]]);
+ let data=await response.json();assert.deepEqual(data.campaigns.map(c=>[c.slug,c.enabled]),campaigns.map(c=>[c.slug,true]));
  assert.equal(data.campaigns[1].path,'/reserva/acaibowl/');
  for(const enabled of [false,true]){
   response=await call(db,request('POST',{slug:'acaibowl',enabled}));assert.equal(response.status,200);data=await response.json();assert.equal(data.campaigns[1].enabled,enabled);assert.equal(data.campaigns[0].enabled,true);
@@ -63,7 +64,7 @@ test('reactivation resumes the reservation and responses cannot cache an outdate
 });
 test('panel loads both controls, toggles Açaí Bowl and restores its button after API failure',async()=>{
  const nodes=new Map();const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,disabled:false,textContent:'',classList:{values:new Set(),toggle(name,on){on?this.values.add(name):this.values.delete(name)}},listeners:{},addEventListener(event,fn){this.listeners[event]=fn}});return nodes.get(id)};
- const state={cirio:true,acaibowl:true,boasfestas26:true,black26:true,manadaone:true};let fail=false;const writes=[];
+ const state=Object.fromEntries(campaigns.map(c=>[c.slug,true]));let fail=false;const writes=[];
  const fetch=async(url,options)=>{
   if(url.endsWith('/session'))return Response.json({authenticated:true});
   if(options.method==='POST'){
@@ -107,11 +108,38 @@ test('Boas Festas and Black26 controls gate canonical pages and short aliases in
 test('Manada One is inside Campaigns and both new controls are present',()=>{
  const panel=readFileSync('painel/index.html','utf8');
  assert.ok(!panel.includes('id="tab-manadaone"'));assert.ok(!panel.includes('id="page-manadaone"'));
- const campaigns=panel.slice(panel.indexOf('<section id="page-campanhas"'));
- assert.ok(campaigns.includes('id="boasfestas26-toggle"'));assert.ok(campaigns.includes('id="black26-toggle"'));
- assert.ok(campaigns.includes('id="manadaone-toggle"'));assert.ok(!campaigns.includes('data-src="/manadaone/admin/"'));
- for(const slug of ['cirio','acaibowl','boasfestas26','black26','manadaone']){
-  assert.ok(campaigns.includes('/painel/previews/'+slug+'.webp'));
+ const panelCampaigns=panel.slice(panel.indexOf('<section id="page-campanhas"'));
+ assert.ok(panelCampaigns.includes('id="boasfestas26-toggle"'));assert.ok(panelCampaigns.includes('id="black26-toggle"'));
+ assert.ok(panelCampaigns.includes('id="manadaone-toggle"'));assert.ok(!panelCampaigns.includes('data-src="/manadaone/admin/"'));
+ for(const {slug} of campaigns){
+  assert.ok(panelCampaigns.includes('/painel/previews/'+slug+'.webp'));
   assert.deepEqual(readFileSync('painel/previews/'+slug+'.webp'),readFileSync('dist/painel/previews/'+slug+'.webp'));
+ }
+});
+
+test('all added pages and aliases respect independent activation through deployed routes',async()=>{
+ const additions=campaigns.slice(5),db=database();
+ for(const item of additions){
+  assert.equal((await call(db,request('POST',{slug:item.slug,enabled:false}))).status,200);
+  for(const prefix of [item.path,...(item.aliases||[])])for(const suffix of ['','/','/index.html']){
+   const base=prefix.replace(/\/$/,''),path=base+suffix;
+   const response=await routedSite({request:new Request(origin+path),env:{LIVE_DB:db},next(){throw Error('Disabled page rendered: '+path)}});
+   assert.equal(response.status,302,path);assert.equal(response.headers.get('Location'),origin+'/');
+  }
+  assert.equal((await call(db,request('POST',{slug:item.slug,enabled:true}))).status,200);
+  const active=await routedSite({request:new Request(origin+item.path),env:{LIVE_DB:db},next:()=>new Response('active')});
+  assert.equal(active.status,200);assert.match(active.headers.get('Cache-Control'),/no-store/);
+ }
+ assert.equal(campaignsForPath('/produtos/chopeira/delivery-notice.css').length,0,'static assets remain available');
+ assert.equal(campaignsForPath('/produtos/chopeira-extra/').length,0,'similar prefixes do not match');
+ assert.deepEqual(campaignsForPath('/campanhas/boasfestas26/duonatal/').map(c=>c.slug),['boasfestas26','duonatal']);
+ db.values.set('boasfestas26',0);
+ const parent=await routedSite({request:new Request(origin+'/campanhas/boasfestas26/duonatal/'),env:{LIVE_DB:db},next(){throw Error('Disabled parent bypassed')}});assert.equal(parent.status,302);
+});
+
+test('disabled campaigns keep shared product page resources available',async()=>{
+ for(const [slug,handler] of [['cirio',cirio],['black26',black26],['boasfestas26',boasfestas26]]){
+  const response=await handler({request:new Request(origin+'/campanhas/'+slug+'/shared.css'),env:{LIVE_DB:database({[slug]:0})},next:()=>new Response('styles')});
+  assert.equal(response.status,200);assert.equal(await response.text(),'styles');
  }
 });
