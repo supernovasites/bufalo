@@ -7,7 +7,7 @@ function showDashboard(){ $('session-loading').hidden=true; $('login').hidden=tr
 async function api(path,body){const response=await fetch('/painel/api/'+path,{method:body===undefined?'GET':'POST',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});const data=await response.json();if(!response.ok)throw new Error(data.error||'Não foi possível concluir. Tente novamente.');return data;}
 $('login-form').addEventListener('submit',async event=>{event.preventDefault();const button=event.submitter;button.disabled=true;message('Validando acesso…');try{const logged=await api('login',{username:$('username').value,password:$('password').value});$('password').value='';if(logged.user?.role==='C'){location.href=retornoTarget||'/retorno/';return;}showDashboard();message('Login ativo nos painéis administrativos.')}catch(error){message(error.message,true)}finally{button.disabled=false}});
 $('logout').addEventListener('click',async()=>{try{await api('logout',{});showLogin();message('Você saiu do painel.')}catch(error){message(error.message,true)}});
-const campaignControls=[{slug:'cirio',name:'página do Círio'},{slug:'acaibowl',name:'reserva do Açaí Bowl'},{slug:'boasfestas26',name:'página Boas Festas 26'},{slug:'black26',name:'página Black26'},{slug:'manadaone',name:'página Manada One'}];
+const campaignControls=[{slug:'cirio',name:'página do Círio'},{slug:'acaibowl',name:'reserva do Açaí Bowl'},{slug:'boasfestas26',name:'página Boas Festas 26'},{slug:'black26',name:'página Black26'},{slug:'manadaone',name:'página Manada One'},{"slug":"chopeira","name":"página Chopeira"},{"slug":"cooler","name":"página Cooler NagPRO"},{"slug":"copos","name":"página Copos"},{"slug":"garrafas","name":"página Garrafas"},{"slug":"mundocarabinho","name":"página Mundo Carabinho"},{"slug":"ontap","name":"página On Tap"},{"slug":"colecoes26","name":"página Coleções 26"},{"slug":"duonatal","name":"página Duo Natal"},{"slug":"tulipaconfraria26","name":"página Tulipa Confraria 26"}];
 const campaignStates=new Map(),pendingCampaigns=new Set();
 function renderCampaigns(data){
   for(const control of campaignControls){
@@ -31,7 +31,7 @@ for(const control of campaignControls)$(control.slug+'-toggle').addEventListener
   catch(error){message(error.message,true)}
   finally{pendingCampaigns.delete(control.slug);button.disabled=typeof campaignStates.get(control.slug)!=='boolean'}
 });
-const campaignPages={cirio:'/campanhas/cirio/',acaibowl:'/reserva/acaibowl/',boasfestas26:'/campanhas/boasfestas26/',black26:'/campanhas/black26/',manadaone:'/manadaone/'};
+const campaignPages={cirio:'/campanhas/cirio/',acaibowl:'/reserva/acaibowl/',boasfestas26:'/campanhas/boasfestas26/',black26:'/campanhas/black26/',manadaone:'/manadaone/',"chopeira":"/produtos/chopeira/","cooler":"/produtos/cooler/","copos":"/produtos/copos/","garrafas":"/produtos/garrafas/","mundocarabinho":"/produtos/mundocarabinho/","ontap":"/chegou/ontap/","colecoes26":"/campanhas/boasfestas26/colecoes26/","duonatal":"/campanhas/boasfestas26/duonatal/","tulipaconfraria26":"/campanhas/boasfestas26/tulipaconfraria26/"};
 let campaignAccessRequest=0;
 function clearCampaignAccesses(){++campaignAccessRequest;for(const slug of Object.keys(campaignPages))$(slug+'-access').textContent='—';$('campaign-access-status').textContent='';$('campaign-access-reload').disabled=false;}
 async function loadCampaignAccesses(){

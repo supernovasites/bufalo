@@ -16,6 +16,12 @@ Site estático: https://bufalo.pages.dev/
 - `midia/`: biblioteca de imagens e PDFs com upload, links públicos, busca e lixeira; gerenciamento protegido pelo painel. Consulte o [guia da biblioteca](midia/README.md).
 - `mkt/email/`: editor de templates, importação de contatos CSV/Excel e campanhas de email, protegido pela sessão de `/painel/`. A configuração do Resend e os limites de operação estão no [guia da área](mkt/email/README.md). O envio permanece bloqueado até configurar o provedor e ativá-lo explicitamente.
 
+## Páginas gerenciadas em Campanhas
+
+A aba Campanhas reúne também Chopeira, Cooler NagPRO, Copos, Garrafas, Mundo Carabinho, On Tap, Coleções 26, Duo Natal e Tulipa Confraria 26. Cada cartão tem captura de referência de 640 × 450 em `painel/previews/`, acessos por período e controle independente de disponibilidade. A desativação direciona o visitante à homepage; reativar restaura o acesso. As três páginas de Boas Festas também dependem da campanha principal estar ativa. Os controles existentes permanecem disponíveis.
+
+O registro fica em `functions/_lib/campaigns.js`. Ao incluir páginas, mantenha os cartões, as miniaturas e `dist/_routes.json` sincronizados. As rotas públicas e os atalhos são protegidos pelo middleware; arquivos estáticos permanecem disponíveis para os componentes compartilhados.
+
 ## Publicação automática
 
 O painel administrativo em `/painel/` abre sempre na aba **Início** para administradores, com o relatório completo de estatísticas e desempenho, filtros de página, período e dispositivo, pesquisa de saída, NPS e NagPRO. As ferramentas ficam em abas superiores, com navegação por setas, Home e End e rolagem horizontal em telas pequenas. Cada página é carregada somente ao abrir sua aba e mantém seu estado ao alternar. Ao sair, as páginas e os indicadores são limpos. Colaboradores continuam restritos à área de retornos. Mídia e email marketing permitem incorporação apenas pela mesma origem. Sincronize `painel/` e `dist/painel/` ao publicar.
