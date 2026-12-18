@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const $=id=>document.getElementById(id),form=$('availability-form'),phone=$('phone'),button=$('submit'),feedback=$('feedback'),parentOrigin='https://loja.bufalogrowler.com.br';
+const $=id=>document.getElementById(id),form=$('availability-form'),phone=$('phone'),button=$('submit'),feedback=$('feedback'),parentOrigin=document.referrer?.startsWith('https://bufalogrowler.com.br/')?'https://bufalogrowler.com.br':document.referrer?.startsWith('https://www.bufalogrowler.com.br/')?'https://www.bufalogrowler.com.br':'https://loja.bufalogrowler.com.br';
 let busy=false;const id=crypto.randomUUID();
 function localDigits(value){let digits=value.replace(/\D/g,'');if(digits.length>11&&digits.startsWith('55'))digits=digits.slice(2);return digits.slice(0,11);}
 function maskPhone(value){const d=localDigits(value);if(!d)return '';if(d.length<3)return '('+d;const number=d.slice(2),middle=number.slice(1,number.length>8?5:4),last=number.slice(number.length>8?5:4);return '('+d.slice(0,2)+') '+number[0]+(middle?'.'+middle:'')+(last?'-'+last:'');}

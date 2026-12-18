@@ -29,3 +29,5 @@ Substitua o conteúdo do código HTML 1733703 (antigo Aviso Natal - On TAP e Mes
 O cadastro usa o endpoint já existente `/api/chopeira-survey`, com motivo `proximo-lote`, consentimento afirmado no envio e identificador estável para repetir uma tentativa sem duplicar. Os contatos aparecem em `/retorno/retornochopeira/` pela mesma fonte privada de atendimentos, sem exigir e-mail. Nenhuma mensagem de WhatsApp é enviada automaticamente. O envio permanece na mesma origem dentro da iframe; o popup recebe somente mensagens de tamanho/fechamento da janela e origem esperadas.
 
 A arte foi separada da prévia aprovada com o gerador de imagens integrado, preservando chopeira preta, fundo verde e texto Avise-me. A cópia em `dist/` deve acompanhar a fonte.
+
+O mesmo script abre automaticamente em `/produtos/chopeira/` e nos produtos de chopeira da Loja Integrada. A caixa acompanha a homepage: largura `min(382.2px, 74.62vw, calc(65.52dvh - 118.3px))`, altura igual à largura mais `111.34px`, limitada a `78dvh`. O formulário rola dentro da caixa sem esticar a arte; o botão Fechar fica fora, sempre acessível.
