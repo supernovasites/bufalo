@@ -21,3 +21,11 @@ As fotos da galeria ficam limitadas a 360 px no desktop e 260 px no celular; min
 No CSS Avançado, acrescente o conteúdo de `assets/loja-integrada-commerce.css` após as regras existentes. Preserve todo o CSS anterior. O bloco HTML do shell também carrega esse arquivo para as páginas fora do checkout. Essa camada modifica somente a apresentação de `body.pagina-carrinho` e `body.carrinho-checkout`; os formulários, pagamentos e validações permanecem nativos. O checkout usa seu próprio cabeçalho e não recebe o script do shell.
 
 Na homepage, `data-bg-home` restaura os mesmos cinco atalhos da loja, sem destaque no ManadaCash. As demais páginas continuam sem o menu flutuante.
+
+## Avise-me das chopeiras
+
+Substitua o conteúdo do código HTML 1733703 (antigo Aviso Natal - On TAP e Mestre) por `chopeira-avise-me.html`, no rodapé da página do produto. `assets/chopeira-availability-popup.js` conserva os mesmos produtos e apresenta a arte e o formulário hospedado em `/produtos/chopeira/avise-me/`. O formulário possui Nome e WhatsApp com máscara `(99) 9.9999-9999`, mantém números completos e mostra confirmação somente após salvar.
+
+O cadastro usa o endpoint já existente `/api/chopeira-survey`, com motivo `proximo-lote`, consentimento afirmado no envio e identificador estável para repetir uma tentativa sem duplicar. Os contatos aparecem em `/retorno/retornochopeira/` pela mesma fonte privada de atendimentos, sem exigir e-mail. Nenhuma mensagem de WhatsApp é enviada automaticamente. O envio permanece na mesma origem dentro da iframe; o popup recebe somente mensagens de tamanho/fechamento da janela e origem esperadas.
+
+A arte foi separada da prévia aprovada com o gerador de imagens integrado, preservando chopeira preta, fundo verde e texto Avise-me. A cópia em `dist/` deve acompanhar a fonte.

@@ -48,3 +48,11 @@
 
 /boasfestas26/
   Cache-Control: public, max-age=0, must-revalidate
+
+/assets/chopeira-availability-popup.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/produtos/chopeira/avise-me/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: frame-ancestors 'self' https://loja.bufalogrowler.com.br
+  X-Content-Type-Options: nosniff
