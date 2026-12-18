@@ -173,7 +173,7 @@
       const rate=make('span','page-ranking-value page-ranking-rate');
       rate.append(make('strong','',clickRateLabel),make('small','','taxa de cliques por acesso'));
       values.append(access,clicks,rate);
-      row.append(heading,values);
+      row.append(heading,window.BufaloPagePreviews.create(item.page,title),values);
       pageList.append(row);
     });
     $('click-total').textContent = number(data.clicks);
