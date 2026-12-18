@@ -2,6 +2,19 @@
   'use strict';
   const section = document.getElementById('ontap-possibilities');
   if (!section) return;
+  const grid = section.querySelector('.ontap-video-grid');
+  const cards = [...grid.querySelectorAll('[data-ontap-video-card]')];
+  const orderKey = 'bg-ontap-video-order';
+  let previousOrder = cards.map(card => card.querySelector('video').id).join(',');
+  try { previousOrder = sessionStorage.getItem(orderKey) || previousOrder; } catch {}
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  const order = () => cards.map(card => card.querySelector('video').id).join(',');
+  if (cards.length > 1 && order() === previousOrder) cards.push(cards.shift());
+  grid.append(...cards);
+  try { sessionStorage.setItem(orderKey, order()); } catch {}
   const videos = [...section.querySelectorAll('video')];
   section.querySelectorAll('[data-ontap-video-card]').forEach(card => {
     const video = card.querySelector('video');
