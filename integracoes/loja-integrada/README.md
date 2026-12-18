@@ -30,4 +30,4 @@ O cadastro usa o endpoint já existente `/api/chopeira-survey`, com motivo `prox
 
 A arte foi separada da prévia aprovada com o gerador de imagens integrado, preservando chopeira preta, fundo verde e texto Avise-me. A cópia em `dist/` deve acompanhar a fonte.
 
-O mesmo script abre automaticamente em `/produtos/chopeira/` e nos produtos de chopeira da Loja Integrada. A caixa acompanha a homepage: largura `min(382.2px, 74.62vw, calc(65.52dvh - 118.3px))`, altura igual à largura mais `111.34px`, limitada a `78dvh`. A arte e o formulário reduzem juntos, proporcionalmente, para caber integralmente na caixa, sem barras de rolagem. O botão Fechar fica fora, sempre acessível.
+O mesmo popup abre nos produtos de chopeira da Loja Integrada e em `/produtos/chopeira/`. A apresentação original foi restaurada: largura de até 382,2 px, limitada à tela com margem de 12 px por lado, e altura automática conforme o conteúdo e o espaço disponível.

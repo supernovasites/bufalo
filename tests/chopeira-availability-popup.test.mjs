@@ -38,5 +38,5 @@ for(const title of ['Búfalo Growler On TAP 3,5L - Chopeira Térmica Portatil - 
 console.log('PASS: existing chopeira scope, no popup on other products, bounded frame sizing, origin/window checks and close/focus restoration.');
 
 assert.equal(popup('Chopeiras Búfalo On TAP','chopeira').dialog.open,true);
-assert.ok(fs.readFileSync('produtos/chopeira/index.html','utf8').includes('/assets/chopeira-availability-popup.js?v=20261218-fit'));
+assert.ok(fs.readFileSync('produtos/chopeira/index.html','utf8').includes('/assets/chopeira-availability-popup.js?v=20261218-original'));
 console.log('PASS: shared availability popup loads on the repository chopeira page.');
