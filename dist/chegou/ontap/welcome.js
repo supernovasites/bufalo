@@ -93,6 +93,7 @@
   let audioEnabled = false;
   let audioStarting = false;
   const enableAudio = async event => {
+    if (event.target instanceof Element && event.target.closest('#ontap-possibilities')) return;
     if (!event.isTrusted || audioEnabled || audioStarting || !visible() ||
         !resume || video.ended) return;
     if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
@@ -126,8 +127,13 @@
     else if (!audioStarting) resume = false;
   });
   video.addEventListener('ended', () => { resume = false; video.controls = true; });
-  document.querySelectorAll('.faq-video').forEach(other => {
-    other.addEventListener('play', () => { resume = false; });
+  document.querySelectorAll('.faq-video, #ontap-possibilities video').forEach(other => {
+    other.addEventListener('play', () => {
+      resume = false;
+      document.querySelectorAll('video').forEach(current => {
+        if (current !== other) current.pause();
+      });
+    });
   });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(sync, {threshold: [0, 0.2]}).observe(video);
