@@ -58,8 +58,10 @@ export async function teamRouter(context){
       // Product sections use existing consented survey sources; currently Chopeira.
       const offset=Number(url.searchParams.get('offset')||0);
       if(!Number.isSafeInteger(offset)||offset<0)return json({error:'Página inválida.'},400);
-      const data=await surveyResults(env.LIVE_DB,{start:'2000-01-01',end:'2099-12-31'},'all',offset);
-      return json({products:[{id:'chopeira',name:'Chopeira',contacts:data.rows,total:data.total,offset:data.offset,limit:data.limit}],user});
+      const status=url.searchParams.get('status')||'all';
+      if(!['all','pending','responded'].includes(status))return json({error:'Filtro inválido.'},400);
+      const data=await surveyResults(env.LIVE_DB,{start:'2000-01-01',end:'2099-12-31'},'all',offset,50,status);
+      return json({products:[{id:'chopeira',name:'Chopeira',contacts:data.rows,total:data.total,counts:data.counts,offset:data.offset,limit:data.limit}],user});
     }
     if(path==='/retorno/api/attendance'&&request.method==='POST'){
       const saved=await saveAttendance(env.LIVE_DB,await payload(request),user);return json(saved,saved.status||200);

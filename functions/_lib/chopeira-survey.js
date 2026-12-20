@@ -16,14 +16,16 @@ export function validateSurvey(data) {
   if (other.length > 500 || /[<>\u0000-\u001f]/.test(other) || (data.reasons.includes('outro') && !other)) return null;
   return {id:data.id,name,phone:phone.length===11?'55'+phone:phone,reasons:[...new Set(data.reasons)],other:data.reasons.includes('outro')?other:'',device:data.device};
 }
-export async function surveyResults(db, range, device, offset=0,limit=50) {
+export async function surveyResults(db, range, device, offset=0,limit=50,status='all') {
   await ensureSurvey(db);
   const where = "day >= ? AND day <= ? AND (? = 'all' OR device = ?)";
   const query = sql=>db.prepare(sql).bind(range.start,range.end,device,device);
-  const total = await query('SELECT COUNT(*) AS total FROM chopeira_surveys WHERE '+where).first();
+  const counts = await query('SELECT COUNT(*) AS total, COUNT(CASE WHEN EXISTS (SELECT 1 FROM chopeira_survey_attendance a WHERE a.survey_id=chopeira_surveys.id) THEN 1 END) AS responded FROM chopeira_surveys WHERE '+where).first();
+  const filteredWhere = where + (status==='pending' ? ' AND NOT EXISTS (SELECT 1 FROM chopeira_survey_attendance a WHERE a.survey_id=chopeira_surveys.id)' : status==='responded' ? ' AND EXISTS (SELECT 1 FROM chopeira_survey_attendance a WHERE a.survey_id=chopeira_surveys.id)' : '');
+  const total = await query('SELECT COUNT(*) AS total FROM chopeira_surveys WHERE '+filteredWhere).first();
   const summary = await query('SELECT value AS reason,COUNT(*) AS total FROM chopeira_surveys,json_each(chopeira_surveys.reasons) WHERE '+where+' GROUP BY value').all();
-  const rows = await db.prepare("SELECT id,name,phone,reasons,other,device,created_at,(SELECT email FROM chopeira_waitlist WHERE survey_id=id) AS email,COALESCE((SELECT result FROM chopeira_survey_attendance WHERE survey_id=id),'') AS attendance_result,(SELECT staff_name FROM chopeira_attendance_staff WHERE survey_id=id) AS staff_name,(SELECT responded_at FROM chopeira_survey_attendance WHERE survey_id=id) AS responded_at FROM chopeira_surveys WHERE "+where+' ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?').bind(range.start,range.end,device,device,limit,offset).all();
-  return {total:Number(total.total),offset,limit,summary:summary.results||[],rows:(rows.results||[]).map(row=>({...row,product:'chopeira',product_name:'Chopeira',reasons:JSON.parse(row.reasons)}))};
+  const rows = await db.prepare("SELECT id,name,phone,reasons,other,device,created_at,(SELECT email FROM chopeira_waitlist WHERE survey_id=id) AS email,COALESCE((SELECT result FROM chopeira_survey_attendance WHERE survey_id=id),'') AS attendance_result,(SELECT staff_name FROM chopeira_attendance_staff WHERE survey_id=id) AS staff_name,(SELECT responded_at FROM chopeira_survey_attendance WHERE survey_id=id) AS responded_at FROM chopeira_surveys WHERE "+filteredWhere+' ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?').bind(range.start,range.end,device,device,limit,offset).all();
+  return {total:Number(total.total),counts:{total:Number(counts.total),pending:Number(counts.total)-Number(counts.responded)},offset,limit,summary:summary.results||[],rows:(rows.results||[]).map(row=>({...row,product:'chopeira',product_name:'Chopeira',reasons:JSON.parse(row.reasons)}))};
 }
 export async function saveAttendance(db, payload, actor=null) {
   if (!payload || typeof payload.id !== 'string' || !/^[a-f0-9-]{36}$/i.test(payload.id) || typeof payload.result !== 'string') return {error:'Atendimento inválido.',status:400};

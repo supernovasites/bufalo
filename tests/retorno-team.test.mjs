@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';import path from 'node:path';import {DatabaseSync} from 'node:sqlite';
 const cache=new Map();function moduleURL(file){file=path.resolve(file);if(cache.has(file))return cache.get(file);let code=fs.readFileSync(file,'utf8').replace(/from ['"]([^'"]+)['"]/g,(m,p)=>p.startsWith('.')?'from '+JSON.stringify(moduleURL(path.resolve(path.dirname(file),p))):m);const url='data:text/javascript;base64,'+Buffer.from(code).toString('base64');cache.set(file,url);return url;}
 const auth=await import(moduleURL('functions/_lib/team-auth.js')),root=await import(moduleURL('functions/_middleware.js'));
-const sql=new DatabaseSync(':memory:');const db={prepare(q){const statement=sql.prepare(q);let args=[];return{bind(...values){args=values;return this},async run(){return statement.run(...args)},async first(){return statement.get(...args)},async all(){return {results:statement.all(...args)}}}}};
+const sql=new DatabaseSync(':memory:');const db={prepare(q){let statement;const getStatement=()=>statement??=sql.prepare(q);let args=[];return{bind(...values){args=values;return this},async run(){return /^\s*SELECT\b/i.test(q)?{results:getStatement().all(...args)}:getStatement().run(...args)},async first(){return getStatement().get(...args)},async all(){return {results:getStatement().all(...args)}}}}};
 db.batch=async statements=>{sql.exec('BEGIN');try{const results=[];for(const statement of statements)results.push(await statement.run());sql.exec('COMMIT');return results;}catch(error){sql.exec('ROLLBACK');throw error;}};
 const env={LIVE_DB:db,PANEL_USERNAME:'Admin',PANEL_PASSWORD:'test-admin-password',PANEL_NAME:'Administradora'};
 async function request(url,{body,cookie,origin='https://test.local'}={}){return root.onRequest({request:new Request('https://test.local'+url,{method:body?'POST':'GET',headers:{Origin:origin,...(cookie?{Cookie:cookie}:{})},body:body?JSON.stringify(body):undefined}),env,next:async()=>new Response('page',{headers:{'Content-Type':'text/plain'}})});}
@@ -90,3 +90,15 @@ assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM team_password_changes WHERE 
 const retained=await survey.surveyResults(db,{start:'2000-01-01',end:'2099-12-31'},'all');assert.equal(retained.rows[0].attendance_result,'Retorno realizado.');assert.equal(retained.rows[0].staff_name,'Marina Silva');
 assert.equal((await request('/painel/api/session',{cookie:adminCookie})).status,200);
 console.log('PASS: only A removes C, all sessions revoked, administrator protected, attendance history retained.');
+
+const extraId='87654321-4321-4321-8321-cba987654321';
+sql.prepare('INSERT INTO chopeira_surveys (id,name,phone,reasons,other,device,day,created_at,consent) VALUES (?,?,?,?,?,?,?,?,1)').run(extraId,'Contato pendente','5591999991234','["produto-caro"]','','mobile','2026-11-09',new Date().toISOString());
+const allContacts=await (await request('/retorno/api/contacts?status=all',{cookie:adminCookie})).json();
+assert.deepEqual(allContacts.products[0].counts,{total:2,pending:1});
+const pendingContacts=await (await request('/retorno/api/contacts?status=pending',{cookie:adminCookie})).json();
+assert.equal(pendingContacts.products[0].total,1);assert.equal(pendingContacts.products[0].contacts[0].id,extraId);
+assert.equal((await request('/retorno/api/contacts?status=invalid',{cookie:adminCookie})).status,400);
+await request('/retorno/api/attendance',{cookie:adminCookie,body:{id:extraId,result:'Concluído.'}});
+const afterSave=await (await request('/retorno/api/contacts?status=pending',{cookie:adminCookie})).json();
+assert.equal(afterSave.products[0].total,0);assert.equal(afterSave.products[0].counts.pending,0);
+console.log('PASS: global contact counts and pending filter update after attendance.');
