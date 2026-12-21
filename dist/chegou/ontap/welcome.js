@@ -145,3 +145,31 @@
   window.addEventListener('pageshow', sync);
   start();
 })();
+
+(() => {
+  const dialog = document.querySelector('.ontap-part-dialog');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const content = dialog.querySelector('.ontap-part-dialog-content');
+  let trigger = null;
+  document.querySelectorAll('.ontap-part[data-part]').forEach(button => {
+    button.addEventListener('click', () => {
+      const template = document.getElementById('ontap-part-template-' + button.dataset.part);
+      if (!template) return;
+      trigger = button;
+      content.replaceChildren(template.content.cloneNode(true));
+      const heading = content.querySelector('h3');
+      heading.id = 'ontap-part-dialog-title';
+      dialog.setAttribute('aria-labelledby', heading.id);
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector('.ontap-part-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) {
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    }
+  });
+  dialog.addEventListener('close', () => trigger?.focus({preventScroll:true}));
+})();
