@@ -40,3 +40,42 @@
 .review-dialog-content .review-card-photo{height:auto;max-height:45dvh;object-fit:contain}
 .review-dialog-content .review-card-open{display:none}
 @media(max-width:760px){.ontap-part{flex-basis:65%;min-width:170px}.review-card{flex-basis:70%;min-width:170px}.ontap-parts-rail,.review-rail{gap:10px}}
+
+/* Cards de peças e janela de detalhes */
+button.ontap-part{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:12px 0 10px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.ontap-part-name{font-size:clamp(.9rem,1.35vw,1.15rem);line-height:1.3;min-height:2.6em;margin:0 14px 8px;overflow-wrap:anywhere}
+.ontap-part-image{position:relative;display:block;width:100%;height:clamp(125px,15vw,200px);overflow:hidden;flex:none}
+.ontap-part-image img{position:absolute;inset:0;display:block;width:100%;height:100%;padding:8px;object-fit:contain}
+.ontap-part-hint{margin:8px 14px 0;font-size:.8rem}
+button.ontap-part:focus-visible,.ontap-part-close:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.ontap-part-dialog{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:20px;border:0;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 18px 60px #0005}
+.ontap-part-dialog::backdrop{background:#10282bb8}
+.ontap-part-close{display:block;margin-left:auto;border:1px solid #b8c6c0;border-radius:8px;background:#fff;color:var(--ink);padding:6px 12px;cursor:pointer}
+.ontap-part-dialog-content h3{font-size:1.35rem;line-height:1.3;margin:4px 0 8px}
+.ontap-part-dialog-content img{display:block;width:100%;height:clamp(110px,25vh,220px);object-fit:contain}
+.ontap-part-dialog-content p{margin:12px 0;line-height:1.5}
+.ontap-part-dialog-content a{font-weight:700;text-underline-offset:3px}
+/* Avaliações compactas */
+.customer-reviews{min-height:0;height:auto;padding:24px 20px}
+.customer-reviews .reviews-heading{margin:0 0 12px}
+.customer-reviews .reviews-heading h2{margin:0;font-size:clamp(1.5rem,3vw,2.4rem)}
+.customer-reviews .review-rail{height:auto;min-height:0;gap:10px;padding:2px 2px 8px;align-items:flex-start}
+.customer-reviews .review-card{min-width:0;flex:0 0 calc((100% - 30px)/4)}
+.customer-reviews .review-card-name{margin:8px 10px 3px;font-size:.9rem}
+.customer-reviews .review-card-date{margin:0 10px 6px}
+.customer-reviews .review-card-photo{height:clamp(90px,12vw,150px)}
+.customer-reviews .review-card-stars{margin:6px auto;font-size:18px}
+.customer-reviews .review-card-copy{padding:0 10px 10px}
+.customer-reviews .review-card-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;font-size:.85rem;line-height:1.35}
+.customer-reviews .review-card-open{margin-top:6px;font-size:.75rem}
+.customer-reviews .reviews-cta{margin:6px 0 0}
+.customer-reviews .reviews-cta a{padding:9px 16px}
+.customer-reviews .reviews-loading,.customer-reviews .reviews-empty,.customer-reviews .reviews-error{margin:0;padding:8px}
+@media(max-width:760px){
+ .ontap-part-name{font-size:.95rem}
+ .customer-reviews{padding:20px 14px}
+ .customer-reviews .review-card{flex-basis:calc((100% - 10px)/2)}
+ .customer-reviews .review-card-photo{height:clamp(85px,25vw,130px)}
+ .customer-reviews .review-card-name{font-size:.82rem}
+ .customer-reviews .review-card-copy{padding:0 8px 8px}
+}
