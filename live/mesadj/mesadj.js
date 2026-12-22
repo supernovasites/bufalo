@@ -24,7 +24,8 @@
       const playing=!audio.paused&&!audio.ended;
       card.classList.toggle('is-playing',playing);card.classList.toggle('has-error',failed);
       play.replaceChildren(document.createTextNode(playing?'Pausar ':'Tocar '));
-      const key=document.createElement('kbd');key.textContent=music?String((index+1)%10):'Shift+'+String(index-musicCount+1);play.append(key);
+      const shortcutIndex=cards.filter(card=>!card.dataset?.shortcut).indexOf(card);
+      const key=document.createElement('kbd');key.textContent=card.dataset?.shortcut?card.dataset.shortcut.toUpperCase():music?String((shortcutIndex+1)%10):'Shift+'+String(shortcutIndex-musicCount+1);play.append(key);
       play.setAttribute('aria-label',(playing?'Pausar ':'Tocar ')+name);
       status.textContent=failed?'Áudio indisponível':!ready?'Carregando áudio…':playing?'Tocando agora':audio.currentTime>0&&!audio.ended?'Em pausa':'Pronto para tocar';
       updateTime();
