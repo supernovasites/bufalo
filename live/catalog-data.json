@@ -6979,6 +6979,58 @@
           "stock": "in_stock",
           "oldPrice": null,
           "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Jafarabadi 1L",
+          "label": "Resolution Blue/Resolution Blue",
+          "url": "https://loja.bufalogrowler.com.br/garrafa-jafarabadi-1l-",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/311751043/jafa-royal-0562f495-hd5mmbup60.png",
+          "imageSource": "store_verified",
+          "sku": "Jafa-royal",
+          "skus": [
+            "Jafa-royal"
+          ],
+          "variationIds": [
+            "2718272"
+          ],
+          "sizes": [],
+          "prices": [
+            280
+          ],
+          "price": 280,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "garrafa-jafarabadi-1l---2718272",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true,
+          "checkedAt": "2026-12-21"
+        },
+        {
+          "name": "Garrafa Jafarabadi 1L",
+          "label": "San Felix/San Felix",
+          "url": "https://loja.bufalogrowler.com.br/garrafa-jafarabadi-1l-",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/311751043/jafa-verde-bed6c1f2-qlk4p4cm6n.png",
+          "imageSource": "store_verified",
+          "sku": "Jafa-verde",
+          "skus": [
+            "Jafa-verde"
+          ],
+          "variationIds": [
+            "2572760"
+          ],
+          "sizes": [],
+          "prices": [
+            280
+          ],
+          "price": 280,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "garrafa-jafarabadi-1l---2572760",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true,
+          "checkedAt": "2026-12-21"
         }
       ]
     },
@@ -7201,6 +7253,58 @@
           "stock": "out_of_stock",
           "oldPrice": null,
           "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Harpuri 750ml",
+          "label": "Resolution Blue/Resolution Blue",
+          "url": "https://loja.bufalogrowler.com.br/garrafa-harpuri-750ml-",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/310401957/harpuri-royal-33ecd771-c07ynffv4t.png",
+          "imageSource": "store_verified",
+          "sku": "Harp-royal",
+          "skus": [
+            "Harp-royal"
+          ],
+          "variationIds": [
+            "2718272"
+          ],
+          "sizes": [],
+          "prices": [
+            260
+          ],
+          "price": 260,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "garrafa-harpuri-750ml---2718272",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true,
+          "checkedAt": "2026-12-21"
+        },
+        {
+          "name": "Garrafa Harpuri 750ml",
+          "label": "San Felix/San Felix",
+          "url": "https://loja.bufalogrowler.com.br/garrafa-harpuri-750ml-",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/310401957/harpuri-verde-0751fd69-boptghlzwu.png",
+          "imageSource": "store_verified",
+          "sku": "Harp-verde",
+          "skus": [
+            "Harp-verde"
+          ],
+          "variationIds": [
+            "2572760"
+          ],
+          "sizes": [],
+          "prices": [
+            260
+          ],
+          "price": 260,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "garrafa-harpuri-750ml---2572760",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true,
+          "checkedAt": "2026-12-21"
         }
       ]
     },
@@ -7518,6 +7622,58 @@
           "stock": "in_stock",
           "oldPrice": null,
           "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Buba 355ml",
+          "label": "Resolution Blue/Resolution Blue",
+          "url": "https://loja.bufalogrowler.com.br/garrafa-buba-355ml-",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/312196614/buba-royal-3f1c17c4-0ue8tpofvu.png",
+          "imageSource": "store_verified",
+          "sku": "Buba-royal",
+          "skus": [
+            "Buba-royal"
+          ],
+          "variationIds": [
+            "2718272"
+          ],
+          "sizes": [],
+          "prices": [
+            190
+          ],
+          "price": 190,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "garrafa-buba-355ml---2718272",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true,
+          "checkedAt": "2026-12-21"
+        },
+        {
+          "name": "Garrafa Buba 355ml",
+          "label": "San Felix/San Felix",
+          "url": "https://loja.bufalogrowler.com.br/garrafa-buba-355ml-",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/312196614/buba-verde-92ccdf99-nyflq9e7dk.png",
+          "imageSource": "store_verified",
+          "sku": "Buba-verde",
+          "skus": [
+            "Buba-verde"
+          ],
+          "variationIds": [
+            "2572760"
+          ],
+          "sizes": [],
+          "prices": [
+            190
+          ],
+          "price": 190,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "garrafa-buba-355ml---2572760",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true,
+          "checkedAt": "2026-12-21"
         }
       ]
     },
@@ -7835,6 +7991,58 @@
           "stock": "in_stock",
           "oldPrice": null,
           "imageAvailable": true
+        },
+        {
+          "name": "Growler Palitano 1,350L",
+          "label": "Resolution Blue",
+          "url": "https://loja.bufalogrowler.com.br/growler-palitano-14l",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/277432251/medi-135-royal-ccb117fc-hkk3mhsoc7.png",
+          "imageSource": "store_verified",
+          "sku": "Palitano-royal",
+          "skus": [
+            "Palitano-royal"
+          ],
+          "variationIds": [
+            "425259"
+          ],
+          "sizes": [],
+          "prices": [
+            360
+          ],
+          "price": 360,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "growler-palitano-14l--425259",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true,
+          "checkedAt": "2026-12-21"
+        },
+        {
+          "name": "Growler Palitano 1,350L",
+          "label": "San Felix",
+          "url": "https://loja.bufalogrowler.com.br/growler-palitano-14l",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/277432251/medi-135-verde-2e6acf71-549xqqqt5d.png",
+          "imageSource": "store_verified",
+          "sku": "Palitano-verde",
+          "skus": [
+            "Palitano-verde"
+          ],
+          "variationIds": [
+            "425350"
+          ],
+          "sizes": [],
+          "prices": [
+            360
+          ],
+          "price": 360,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "growler-palitano-14l--425350",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true,
+          "checkedAt": "2026-12-21"
         }
       ]
     },
@@ -8556,6 +8764,58 @@
           "stock": "in_stock",
           "oldPrice": null,
           "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Murrah 540ml",
+          "label": "Resolution Blue/Resolution Blue",
+          "url": "https://loja.bufalogrowler.com.br/garrafa-murrah-540ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/370867889/murrah-rowyal-2a35c0b4-chrxc9jwl7.png",
+          "imageSource": "store_verified",
+          "sku": "Murrah-royal",
+          "skus": [
+            "Murrah-royal"
+          ],
+          "variationIds": [
+            "2718272"
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "garrafa-murrah-540ml--2718272",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true,
+          "checkedAt": "2026-12-21"
+        },
+        {
+          "name": "Garrafa Murrah 540ml",
+          "label": "San Felix/San Felix",
+          "url": "https://loja.bufalogrowler.com.br/garrafa-murrah-540ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/370867889/murrah-verde-bc5135c9-afs6sgrgnk.png",
+          "imageSource": "store_verified",
+          "sku": "Murrah-verde",
+          "skus": [
+            "Murrah-verde"
+          ],
+          "variationIds": [
+            "2572760"
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "garrafa-murrah-540ml--2572760",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true,
+          "checkedAt": "2026-12-21"
         }
       ]
     },
@@ -9701,6 +9961,58 @@
           "stock": "in_stock",
           "oldPrice": null,
           "imageAvailable": true
+        },
+        {
+          "name": "Garrafa Buba Kids 355ml",
+          "label": "Resolution Blue/Resolution Blue",
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/381739500/buba-kids-royal-abeeba67-2gjv7xenup.jpg",
+          "imageSource": "store_verified",
+          "sku": "BubaKids-royal",
+          "skus": [
+            "BubaKids-royal"
+          ],
+          "variationIds": [
+            "2718272"
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "buba-kids-355ml--2718272",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true,
+          "checkedAt": "2026-12-21"
+        },
+        {
+          "name": "Garrafa Buba Kids 355ml",
+          "label": "San Felix/San Felix",
+          "url": "https://loja.bufalogrowler.com.br/buba-kids-355ml",
+          "image": "https://cdn.awsli.com.br/800x800/1237/1237589/produto/381739500/buba-kids-verde-1dd97d2a-x7h0fn0yqw.jpg",
+          "imageSource": "store_verified",
+          "sku": "BubaKids-verde",
+          "skus": [
+            "BubaKids-verde"
+          ],
+          "variationIds": [
+            "2572760"
+          ],
+          "sizes": [],
+          "prices": [
+            240
+          ],
+          "price": 240,
+          "priceFrom": false,
+          "illustrative": false,
+          "key": "buba-kids-355ml--2572760",
+          "stock": "in_stock",
+          "oldPrice": null,
+          "imageAvailable": true,
+          "checkedAt": "2026-12-21"
         }
       ],
       "checkedAt": "2026-12-07"
