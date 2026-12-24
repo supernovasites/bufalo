@@ -4,3 +4,5 @@
 
 
 .availability-button{display:flex;justify-content:center;margin-top:10px;background:transparent;color:#17363a;border:1px solid #78918d;text-decoration:none}.availability-button:hover{background:#e9efed}
+
+.availability-button[hidden]{display:none}

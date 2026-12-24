@@ -4,7 +4,7 @@
  const endpoint='/api/nagpro-performance';
  const record=event=>fetch(endpoint,{method:'POST',keepalive:true,body:event}).then(r=>r.ok).catch(()=>false),visit=record('visit');
  const track=event=>visit.then(ok=>{if(ok)record(event);});
- document.querySelectorAll('[data-event]').forEach(link=>link.addEventListener('click',()=>track(link.dataset.event)));
+ document.addEventListener('click',event=>{const link=event.target.closest('[data-event]');if(link)track(link.dataset.event);});
  document.querySelectorAll('#duvidas details').forEach(details=>details.addEventListener('toggle',()=>{if(details.open)track('faq');}));
  function selectModel(card,slug){
   const hard=card.classList.contains('hard-card'),product=(hard?data.hard:data.soft).find(p=>p.slug===slug);if(!product)return;
@@ -17,8 +17,11 @@
   const specs=product.specs.map(text=>{const li=document.createElement('li');li.textContent=text;return li;});card.querySelector('[data-product-specs]').replaceChildren(...specs);
   card.querySelector('[data-product-note]').textContent=hard?'Medidas externas: '+product.dimensions+'. Confira o espaço para abrir a tampa.':'Cor: '+product.color+'. Formato flexível e alça de ombro para acompanhar o seu caminho.';
   card.querySelector('[data-full-price]').textContent=money(product.priceCents);card.querySelector('[data-discount-price]').textContent=money(Math.round(product.priceCents*(100-data.discountPercent)/100));
-  const link=card.querySelector('[data-product-link]');link.href=product.url;link.textContent='Quero meu '+product.name;
-  const notice=card.querySelector('[data-cooler-availability]');if(notice)notice.href='/produtos/cooler/avise-me/?modelo='+product.slug;
+  const link=card.querySelector('[data-product-link]'),isNagpro4=product.slug==='nagpro4';
+  link.textContent='Quero meu '+product.name;
+  if(isNagpro4){link.href='/produtos/cooler/avise-me/?modelo=nagpro4';link.target='_self';link.dataset.coolerAvailability='';delete link.dataset.event;}
+  else{link.href=product.url;link.target='_blank';link.dataset.event='store';delete link.dataset.coolerAvailability;}
+  const notice=card.querySelector('.availability-button');if(notice){notice.href='/produtos/cooler/avise-me/?modelo='+product.slug;notice.hidden=isNagpro4;}
   const video=card.querySelector('video');if(video){video.pause();video.poster='/produtos/cooler/media/'+product.video+'.webp';video.querySelector('source').src='/produtos/cooler/media/'+product.video+'.mp4';video.dataset.changed='true';if(card.querySelector('.nag-video').open){video.load();video.dataset.changed='false';}}
  }
  document.querySelectorAll('.cooler-card').forEach(card=>card.querySelectorAll('[data-model]').forEach(button=>button.addEventListener('click',()=>selectModel(card,button.dataset.model))));
