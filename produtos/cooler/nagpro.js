@@ -18,6 +18,7 @@
   card.querySelector('[data-product-note]').textContent=hard?'Medidas externas: '+product.dimensions+'. Confira o espaço para abrir a tampa.':'Cor: '+product.color+'. Formato flexível e alça de ombro para acompanhar o seu caminho.';
   card.querySelector('[data-full-price]').textContent=money(product.priceCents);card.querySelector('[data-discount-price]').textContent=money(Math.round(product.priceCents*(100-data.discountPercent)/100));
   const link=card.querySelector('[data-product-link]');link.href=product.url;link.textContent='Quero meu '+product.name;
+  const notice=card.querySelector('[data-cooler-availability]');if(notice)notice.href='/produtos/cooler/avise-me/?modelo='+product.slug;
   const video=card.querySelector('video');if(video){video.pause();video.poster='/produtos/cooler/media/'+product.video+'.webp';video.querySelector('source').src='/produtos/cooler/media/'+product.video+'.mp4';video.dataset.changed='true';if(card.querySelector('.nag-video').open){video.load();video.dataset.changed='false';}}
  }
  document.querySelectorAll('.cooler-card').forEach(card=>card.querySelectorAll('[data-model]').forEach(button=>button.addEventListener('click',()=>selectModel(card,button.dataset.model))));
@@ -52,3 +53,4 @@
  function start(){clearInterval(heartbeatTimer);clearInterval(paintTimer);heartbeat();paint();heartbeatTimer=setInterval(heartbeat,30000);paintTimer=setInterval(paint,1000);}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)heartbeat();paint();});addEventListener('pagehide',()=>{clearInterval(heartbeatTimer);clearInterval(paintTimer);controller?.abort();});addEventListener('pageshow',event=>{if(event.persisted)start();});start();
 })();
+

@@ -56,3 +56,12 @@
   Cache-Control: public, max-age=0, must-revalidate
   Content-Security-Policy: frame-ancestors 'self' https://www.bufalogrowler.com.br https://loja.bufalogrowler.com.br
   X-Content-Type-Options: nosniff
+
+
+/assets/cooler-availability-popup.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/produtos/cooler/avise-me/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: frame-ancestors 'self' https://www.bufalogrowler.com.br https://bufalogrowler.com.br https://loja.bufalogrowler.com.br
+  X-Content-Type-Options: nosniff

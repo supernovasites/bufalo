@@ -1,3 +1,4 @@
+import {coolerContacts,saveCoolerAttendance} from './cooler-waitlist.js';
 import {creditNps,npsContacts,npsPhoto} from './retorno-nps.js';
 import {identity,ensureTeam,loginTeam,createSession,renewSession,logoutTeam,sessionCookie,saveCollaborator,resetCollaboratorPassword,changeOwnPassword,removeCollaborator} from './team-auth.js';
 import {surveyResults,saveAttendance} from './chopeira-survey.js';
@@ -54,6 +55,14 @@ export async function teamRouter(context){
       const row=await npsPhoto(env.LIVE_DB,url.searchParams.get('id'));if(!row)return json({error:'Foto não encontrada.'},404);
       return new Response(Uint8Array.from(row.data),{headers:{'Content-Type':row.content_type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"}});
     }
+    if(path==='/retorno/api/cooler-contacts'&&request.method==='GET'){
+      const offset=Number(url.searchParams.get('offset')||0),status=url.searchParams.get('status')||'all';
+      if(!Number.isSafeInteger(offset)||offset<0||!['all','pending','responded'].includes(status))return json({error:'Filtro inválido.'},400);
+      return json({products:[await coolerContacts(env.LIVE_DB,offset,status)],user});
+    }
+    if(path==='/retorno/api/cooler-attendance'&&request.method==='POST'){
+      const data=await saveCoolerAttendance(env.LIVE_DB,await payload(request),user);return json(data,data.status||200);
+    }
     if(path==='/retorno/api/contacts'&&request.method==='GET'){
       // Product sections use existing consented survey sources; currently Chopeira.
       const offset=Number(url.searchParams.get('offset')||0);
@@ -69,3 +78,4 @@ export async function teamRouter(context){
     return json({error:'Página não encontrada.'},404);
   }catch{return json({error:'Não foi possível concluir. Tente novamente.'},503);}
 }
+

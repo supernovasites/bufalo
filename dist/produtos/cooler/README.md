@@ -38,3 +38,7 @@ O popup usa a arte quadrada `media/cooler20-oferta-v2.jpg`, com o desconto e o c
 O build gera arquivos CSS e JS com hash do conteúdo no nome para evitar o reaproveitamento de seletores antigos pelo navegador, mesmo quando parâmetros de versão são mantidos por edições de layout. Os dois cards continuam isolados: Wine Tote troca foto, nome, especificações, preço e destino sem alterar o NagPRO.
 
 O atalho flutuante usa ícones no final à direita: interrogação para Tirar dúvidas! e olho para o total de visitantes.
+
+
+## Aviso de disponibilidade
+O botão Avise-me abre o formulário /produtos/cooler/avise-me/ com o modelo selecionado. O cadastro de nome e WhatsApp com autorização é salvo em cooler_waitlist via /api/cooler-waitlist e aparece no relatório /retorno/retornocaixastermicas/. O formulário também funciona por link direto. Para instalar o botão nas páginas de produto da Loja Integrada, o snippet está em integracoes/loja-integrada/caixas-termicas-avise-me.html.
