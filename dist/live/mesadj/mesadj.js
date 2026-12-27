@@ -5,9 +5,44 @@
   const message=(text,error=false)=>{feedback.textContent=text;feedback.classList.toggle('error',error);};
   const cards=[...document.querySelectorAll('[data-track]')];
   const musicCount=cards.filter(card=>!card.dataset?.shortcut&&card.closest('.sound-group').getAttribute('aria-labelledby')!=='effects-title').length;
-  // Distribui os disparos em janelas aleatórias, sem acumular atrasos do timer.
+  // As proporções contam toques, não grupos. Os 20 finais cabem em 5x4 ou 4x5.
+  function cashOffsets(span){
+    const burst=Math.random()<0.5?4:5;
+    const groups=[...Array(50).fill(1),...Array(6).fill(2),...Array(6).fill(3),...Array(20/burst).fill(burst)];
+    for(let i=groups.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [groups[i],groups[j]]=[groups[j],groups[i]];
+    }
+    const random=(min,max)=>min+Math.floor(Math.random()*(max-min+1));
+    const short=[], gaps=[];
+    for(const size of groups){
+      for(let i=1;i<size;i++)short.push(random(1000,5000));
+    }
+    // Ajusta as pausas proporcionalmente à folga disponível até cada limite.
+    const sum=values=>values.reduce((a,b)=>a+b,0);
+    const min=15000,max=240000;
+    for(let i=1;i<groups.length;i++)gaps.push(random(min,max));
+    const delta=span-5000-sum(short)-sum(gaps);
+    const bound=delta>0?max:min;
+    const room=bound*gaps.length-sum(gaps);
+    const ratio=delta===0?0:delta/room;
+    let elapsed=0;
+    const times=[0];
+    groups.forEach((size,index)=>{
+      if(index){
+        const gap=gaps[index-1];
+        elapsed+=gap+(bound-gap)*ratio;
+        times.push(Math.round(elapsed));
+      }
+      for(let i=1;i<size;i++){
+        elapsed+=short.pop();
+        times.push(Math.round(elapsed));
+      }
+    });
+    return times;
+  }
   function cashSequence(start,render){
-    const count=100, span=2*60*60*1000, slot=span/count;
+    const count=100, span=2*60*60*1000;
     let timer, origin, pausedAt, played=0, running=false, version=0, offsets=[];
     function stop(){
       version++;
@@ -28,7 +63,9 @@
       const elapsed=Date.now()-origin;
       if(elapsed>=span){running=false;render();return;}
       // Se o navegador suspender a aba, não reproduza sons atrasados em rajada.
-      const delay=Math.max(offsets[played]-elapsed,played?5000-(elapsed-last):0);
+      const grouped=played>0&&offsets[played]-offsets[played-1]<=5000;
+      const minimum=grouped?1000:15000;
+      const delay=Math.max(offsets[played]-elapsed,played?minimum-(elapsed-last):0);
       if(delay>0){timer=setTimeout(next,delay);return;}
       const current=version;
       last=elapsed;
@@ -43,7 +80,7 @@
     let last=0;
     function begin(){
       stop();
-      offsets=Array.from({length:count},(_,i)=>i===0?0:Math.round((i+Math.random()*.9)*slot));
+      offsets=cashOffsets(span);
       origin=Date.now();
       running=true;
       next();
