@@ -8,14 +8,17 @@
 .live-photo-hero .live-hero-group{position:static;transform:none;width:19vw;min-height:44px;margin-top:2vw;padding:1vw;border:0;border-radius:.65em;background:linear-gradient(110deg,#ffe5a0,#dba94e);color:#102018;font:700 1.55vw/1.3 Arial,sans-serif}
 .live-photo-hero .live-hero-group:hover{background:#ffe5a0}
 @media(max-width:740px){
- .live-photo-hero{aspect-ratio:auto}
- .live-photo-hero .live-photo-copy{position:relative;width:100%;padding:7vw 2vw 5vw;align-items:center;text-align:center}
- .live-luxe .live-photo-hero #live-title{font-size:10vw}
- .live-photo-hero .live-hero-greeting{font-size:4.25vw;margin-top:3vw}
- .live-photo-hero .live-hero-group{align-self:center;width:47vw;margin-top:4vw;padding:2.4vw;font-size:4vw}
- .live-photo-hero>picture{position:relative;width:100%;height:77vw;mask-image:linear-gradient(transparent,#000 5%)}
- .live-photo-hero>picture>img{object-position:100% center}
- .live-photo-hero{display:flex;flex-direction:column-reverse}
+ .live-photo-hero{aspect-ratio:100/93}
+ .live-photo-hero>picture>img{object-position:80% center}
+ .live-photo-hero::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(0deg,#101913,transparent 12%),
+   linear-gradient(90deg,#00130ff5 0%,#00130fd9 34%,#00130fa6 48%,transparent 62%)
+ }
+ .live-photo-hero .live-photo-copy{inset:0;width:57%;height:100%;padding:0 0 0 5%;text-align:left;align-items:flex-start}
+ .live-luxe .live-photo-hero #live-title{font-size:10.6vw;line-height:.99;text-wrap:balance}
+ .live-photo-hero .live-hero-greeting{margin-top:4vw;font-size:3.85vw;line-height:1.35;text-wrap:balance;text-shadow:0 1px 4px #00130f}
+ .live-photo-hero .live-hero-group{align-self:flex-start;width:43vw;margin-top:5vw;padding:2.8vw 1vw;font-size:4vw}
 }
 .live-luxe .challenge-discount-note .challenge-scenery{display:block;margin-top:7px;padding-top:7px;border-top:1px solid #c6b38380;font-size:12px;line-height:1.5}
 .live-luxe .challenge-discount-note .challenge-scenery:first-child{margin:0;padding:0;border:0}
