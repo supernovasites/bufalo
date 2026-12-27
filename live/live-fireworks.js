@@ -3,7 +3,21 @@
   const canvas = hero?.querySelector('.live-fireworks');
   const ctx = canvas?.getContext('2d');
   if (!ctx) return;
-  const media = matchMedia('(max-width:740px) and (prefers-reduced-motion:no-preference)');
+  const media = matchMedia('(max-width:740px)');
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'live-fx-toggle';
+  let playing = !reduce.matches;
+  hero.append(toggle);
+  function setPlaying(on) {
+    playing = on;
+    toggle.textContent = on ? 'Pausar fogos' : 'Ativar fogos';
+    canvas.hidden = !on;
+    sync();
+  }
+  toggle.addEventListener('click', () => setPlaying(!playing));
+  reduce.addEventListener('change', () => setPlaying(!reduce.matches));
   let visible = false, frame = 0, next = 0, left = true, bursts = [];
   function resize() {
     const scale = Math.min(devicePixelRatio, 2);
@@ -65,12 +79,13 @@
     cancelAnimationFrame(frame);
     bursts = [];
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    if (!visible || !media.matches || document.hidden) return;
+    if (!playing || !visible || !media.matches || document.hidden) return;
     resize();
     next = performance.now() + 350;
     left = true;
     frame = requestAnimationFrame(draw);
   }
+  setPlaying(playing);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();
