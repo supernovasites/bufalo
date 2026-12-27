@@ -76,7 +76,10 @@ async function handle(context) {
     if(gallerySlot && ['GET','HEAD'].includes(request.method))return photoResponse(db,request,noCache,Number(gallerySlot));
     if(path==='/live/api/photo' && ['GET','HEAD'].includes(request.method)) return photoResponse(db,request,noCache);
     if (!['GET','POST'].includes(request.method)) return json({error:'Método não permitido.'},405);
-    if(path==='/live/api/activity' && request.method==='GET') return json(await liveActivity(db));
+    if(path==='/live/api/activity' && request.method==='GET'){
+      if(url.searchParams.get('dj')==='1')return json({stock:await couponStock(db,true)});
+      return json(await liveActivity(db));
+    }
     if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) return json({error:'Origem não permitida.'},403);
     if(gallerySlot && request.method==='POST') {
       if(!await authenticated(request,db))return json({error:'Entre no painel para continuar.'},401);

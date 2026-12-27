@@ -32,11 +32,14 @@
     };
     const start=async(fromBeginning=false)=>{
       if(starting||audio.readyState<1||audio.error)return;
-      if(music)tracks.forEach(track=>{if(track.music&&track.audio!==audio)track.pause();});
+
       starting=true;
       const version=++playbackVersion;
-      try{if(fromBeginning||audio.ended||audio.currentTime<startAt||(loop.checked&&loopEnd>0&&audio.currentTime>=duration()))audio.currentTime=startAt;await audio.play();if(version===playbackVersion)message(name+' tocando.');}
-      catch{if(version===playbackVersion)message('Não foi possível tocar '+name+'. Tente novamente pelo botão Tocar.',true);}
+      try{if(fromBeginning||audio.ended||audio.currentTime<startAt||(loop.checked&&loopEnd>0&&audio.currentTime>=duration()))audio.currentTime=startAt;await audio.play();if(version!==playbackVersion)return;
+        if(music)tracks.forEach(track=>{if(track.music&&track.audio!==audio)track.pause();});
+        message(name+' tocando.');
+        return 'playing';}
+      catch{if(version===playbackVersion){message('Não foi possível tocar '+name+'. Tente novamente pelo botão Tocar.',true);return 'blocked';}}
       finally{starting=false;render();}
     };
     const halt=()=>{playbackVersion++;audio.pause();if(audio.readyState>=1)audio.currentTime=startAt;render();};
@@ -66,34 +69,70 @@
     const index=digit>=1?(event.shiftKey?musicCount+digit-1:digit<=musicCount?digit-1:-1):-1;
     const track=tracks.filter(track=>!track.shortcut)[index];if(track){event.preventDefault();track.restart();}
   });
-  // Observe o saldo oficial mesmo quando a mesa estiver em outra aba.
-  const endCue=tracks.find((_,i)=>cards[i].dataset.track==='chaves');
-  if(endCue){
-    let armed=false, timer, request;
+  // O lote pode ser criado e esgotado entre duas consultas.
+  const cue=tracks.find((_,i)=>cards[i].dataset.track==='chaves');
+  const indicator=document.getElementById('coupon-monitor');
+  const retry=document.getElementById('coupon-retry');
+  if(cue && indicator && retry){
+    let previous, pending=false, timer, request;
+    const show=text=>{if(indicator.textContent!==text)indicator.textContent=text;};
+    async function trigger(){
+      if(!pending)return;
+      if(cue.audio.error||cue.audio.readyState<1){
+        show('Cupons esgotados · aguardando áudio da faixa 2');
+        return;
+      }
+      pending=false;
+      retry.hidden=true;
+      show('Cupons esgotados · iniciando faixa 2');
+      const result=await cue.restart();
+      if(result==='blocked'){
+        show('Cupons esgotados · clique para liberar a faixa 2');
+        retry.hidden=false;
+      }else if(result==='playing')show('Cupons esgotados · faixa 2 acionada');
+      else show('Cupons esgotados');
+    }
+    retry.addEventListener('click',()=>{pending=true;trigger();});
+    cue.audio.addEventListener('loadedmetadata',()=>trigger());
+    cue.audio.addEventListener('playing',()=>{retry.hidden=true;});
+    function observe(stock){
+      if(!Number.isInteger(stock?.remaining)) {
+        show('Aguardando lote de cupons');
+        return;
+      }
+      const changed=previous!==undefined && stock.generation!==previous.generation;
+      const soldOut=stock.remaining===0 && stock.total>0;
+      if(!soldOut){
+        pending=false;
+        retry.hidden=true;
+        show(stock.total>0?'Monitor ativo · '+stock.remaining+' cupons restantes':'Lote de cupons inativo');
+      }else if(changed || previous?.remaining>0){
+        pending=true;
+        trigger();
+      }else if(!previous){
+        show('Lote já esgotado · aguardando novo lote');
+        retry.hidden=false;
+      }
+      previous=stock;
+    }
     async function checkStock(){
       if(request)return;
+      clearTimeout(timer);
       const current=new AbortController();
       request=current;
-      const timeout=setTimeout(()=>current.abort(),10000);
+      const timeout=setTimeout(()=>current.abort(),8000);
       try{
-        const response=await fetch('/live/api/activity',{cache:'no-store',signal:current.signal});
-        if(!response.ok)return;
+        const response=await fetch('/live/api/activity?dj=1',{cache:'no-store',signal:current.signal});
+        if(!response.ok)throw Error('saldo');
         const {stock}=await response.json();
-        if(current.signal.aborted||!Number.isInteger(stock?.remaining))return;
-        if(stock.remaining>0)armed=true;
-        else if(armed&&stock.remaining===0){
-          if(!stock.total){armed=false;return;}
-          if(endCue.audio.readyState<1||endCue.audio.error)return;
-          armed=false;
-          endCue.restart();
-        }
+        if(!current.signal.aborted)observe(stock);
       }catch{
-        // Uma falha na consulta não significa que os cupons acabaram.
+        if(request===current)show('Saldo indisponível · reconectando');
       }finally{
         clearTimeout(timeout);
         if(request===current){
           request=null;
-          timer=setTimeout(checkStock,3000);
+          timer=setTimeout(checkStock,1500);
         }
       }
     }
@@ -101,9 +140,10 @@
       clearTimeout(timer);
       request?.abort();
       request=null;
-      armed=false;
+      pending=false;
     });
     window.addEventListener('pageshow',event=>{if(event.persisted)checkStock();});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkStock();});
     checkStock();
   }
   window.addEventListener('pagehide',()=>tracks.forEach(track=>track.halt()));
