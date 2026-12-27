@@ -82,7 +82,8 @@ test('clearing each slot preserves the other winners and the next confirmation r
 test('public markup removes acai and hero purchase buttons and distributed files match source',()=>{
  const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
  const html=read('live/index.html');assert.ok(!html.includes('id="acai-pre-venda"'));assert.ok(!html.includes('class="hero-actions"'));assert.ok(!html.includes('class="button hero-link"'));
- for(const time of ['15h15','16h','16h40'])assert.ok(html.includes(time));
+ for(const slot of [1,2,3])assert.ok(html.includes(`class="winner-time">${slot}º sorteio</span>`));
+ assert.doesNotMatch(read('live/raffle-public.js'),/schedule/);
  for(const file of ['live/index.html','live/homepage-shell.js','live/admin.html','live/raffle.css','live/raffle-public.js','live/sorteio/index.html','live/sorteio/sorteio.css','live/sorteio/sorteio.js','painel/index.html'])assert.equal(read(file),read('dist/'+file));
  assert.match(read('live/raffle-public.js'),/name.textContent=text/);
  assert.match(read('painel/index.html'),/href="\/live\/sorteio\/"/);
@@ -134,9 +135,12 @@ test('raffle product photos require admin, validate images and publish independe
  db.sql.close();
 });
 
-test('schedule and product upload fields sit below the live winners',()=>{
+test('numbered draws have product photos below the winners and no schedule controls',()=>{
  const html=readFileSync('live/sorteio/index.html','utf8');
- assert(html.indexOf('id="schedule-form"')>html.indexOf('id="candidate"'));
- assert(html.indexOf('id="schedule-form"')>html.indexOf('class="result-grid"'));
- for(const slot of [1,2,3])for(const id of ['schedule-','product-photo-','product-preview-','photo-status-'])assert(html.includes('id="'+id+slot+'"'));
+ assert(html.indexOf('id="raffle-products"')>html.indexOf('id="candidate"'));
+ assert(html.indexOf('id="raffle-products"')>html.indexOf('class="result-grid"'));
+ assert.doesNotMatch(html,/type="time"|schedule-|Salvar horários/);
+ assert.doesNotMatch(readFileSync('live/sorteio/sorteio.js','utf8'),/schedule|displayTime/i);
+ for(const slot of [1,2,3])assert.ok(html.includes(`data-slot="${slot}"><p>${slot}º sorteio</p>`));
+ for(const slot of [1,2,3])for(const id of ['product-photo-','product-preview-','photo-status-'])assert(html.includes('id="'+id+slot+'"'));
 });

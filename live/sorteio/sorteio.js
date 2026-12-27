@@ -1,7 +1,7 @@
 (() => {
   const $=id=>document.getElementById(id);
   let state, busy=true, audio, animation;
-  const controls=['draw','clear-names','confirm','names','schedule-1','schedule-2','schedule-3','save-schedule','product-photo-1','product-photo-2','product-photo-3'];
+  const controls=['draw','clear-names','confirm','names','product-photo-1','product-photo-2','product-photo-3'];
   const feedback=(text,error=false)=>{ $('feedback').textContent=text; $('feedback').classList.toggle('error',error); };
   let inkKey=null,inkRevealed=false,lastInkPoint=null;
   let claimInterval=null,claimDeadline=0,claimKey=null;
@@ -83,8 +83,6 @@
   $('copy-name').addEventListener('click',copyName);
   $('start-claim').addEventListener('click',startClaimClock);
   window.addEventListener('resize',()=>{if(inkKey&&!inkRevealed){const key=inkKey;inkKey=null;coverName(key);}});
-  const defaultSchedule=['15:15','16:00','16:40'];
-  const displayTime=time=>time.replace(':','h').replace(/h00$/,'h');
   function render() {
     controls.forEach(id=>$(id).disabled=busy||!state);
     if(!state)return;
@@ -100,13 +98,12 @@
     $('confirm').disabled=busy||complete||!state.candidate||edited;
     $('clear-names').disabled=busy||(!$('names').value&&!state.participants.length&&!state.candidate);
     const nextSlot=[1,2,3].find(slot=>!state.winners.some(winner=>winner.slot===slot));
-    $('round-label').textContent=complete?'02 · SORTEIOS CONCLUÍDOS':`02 · ${nextSlot}º SORTEIO · ${displayTime((state.schedule||defaultSchedule)[nextSlot-1])}`;
+    $('round-label').textContent=complete?'02 · SORTEIOS CONCLUÍDOS':`02 · ${nextSlot}º SORTEIO`;
     $('candidate').textContent=complete?'Três ganhadores. Uma Manada em festa.':state.candidate&&!edited?state.candidate:'O próximo nome pode ser o seu.';
     $('candidate-note').textContent=state.candidate&&!edited?'Confira o nome e confirme para publicar na live.':'Sorteie um participante e confira o nome antes de confirmar.';
     coverName(!complete&&state.candidate&&!edited?state.revision+':'+state.candidate:null);
     document.querySelectorAll('[data-slot]').forEach(card=>{
       const winner=state.winners.find(item=>item.slot===Number(card.dataset.slot));
-      card.querySelector('p').textContent=card.dataset.slot+'º sorteio · às '+displayTime((state.schedule||defaultSchedule)[Number(card.dataset.slot)-1]);
       card.querySelector('h3').textContent=winner?.name||'Aguardando sorteio';
       card.querySelector('[data-clear-slot]').disabled=busy||!winner;
     });
@@ -120,7 +117,6 @@
   }
   async function load(preserveNames=false) {
     state=await request();
-    (state.schedule||defaultSchedule).forEach((time,index)=>$('schedule-'+(index+1)).value=time);
     if(!preserveNames)$('names').value=state.participants.join('\n');
   }
   const tracks={
@@ -247,8 +243,8 @@
         if(result.error)throw result.error;
         state=result.state;
       } else state=await request(body);
-      if(action!=='schedule')$('names').value=state.participants.join('\n');
-      feedback({'schedule':'Horários salvos. A live será atualizada automaticamente.','draw':'Nome sorteado. Confirme para publicar ou sorteie novamente.','confirm':'Ganhador confirmado! O nome já está disponível na live.','clear-participants':'Lista de participantes limpa.','clear-winner':`${extra.slot}º sorteado removido desta página e da live. Os outros resultados foram mantidos.`}[action]);
+      $('names').value=state.participants.join('\n');
+      feedback({'draw':'Nome sorteado. Confirme para publicar ou sorteie novamente.','confirm':'Ganhador confirmado! O nome já está disponível na live.','clear-participants':'Lista de participantes limpa.','clear-winner':`${extra.slot}º sorteado removido desta página e da live. Os outros resultados foram mantidos.`}[action]);
       if(action==='draw'){render();playSound('reveal');}
       if(action==='confirm')celebrate(state.winners.at(-1).name);
     } catch(error) {
@@ -282,7 +278,6 @@
       await load(true);status.textContent='Foto publicada na live.';
     }catch(error){status.textContent=error.message;}finally{busy=false;event.target.value='';render();}
   });
-  $('schedule-form').addEventListener('submit',event=>{event.preventDefault();act('schedule',{schedule:[1,2,3].map(slot=>$('schedule-'+slot).value)});});
   $('sound').addEventListener('change',()=>{if(!$('sound').checked){stopSound('countdown');stopSound('reveal');stopSound('celebration');stopSound('timeout');stopSound('waiting');}else {prepareSound();if(claimInterval)playSound('waiting');}});
   $('names').addEventListener('input',render);
   $('draw').addEventListener('click',()=>act('draw'));
