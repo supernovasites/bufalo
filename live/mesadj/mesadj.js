@@ -66,5 +66,45 @@
     const index=digit>=1?(event.shiftKey?musicCount+digit-1:digit<=musicCount?digit-1:-1):-1;
     const track=tracks.filter(track=>!track.shortcut)[index];if(track){event.preventDefault();track.restart();}
   });
+  // Observe o saldo oficial mesmo quando a mesa estiver em outra aba.
+  const endCue=tracks.find((_,i)=>cards[i].dataset.track==='chaves');
+  if(endCue){
+    let armed=false, timer, request;
+    async function checkStock(){
+      if(request)return;
+      const current=new AbortController();
+      request=current;
+      const timeout=setTimeout(()=>current.abort(),10000);
+      try{
+        const response=await fetch('/live/api/activity',{cache:'no-store',signal:current.signal});
+        if(!response.ok)return;
+        const {stock}=await response.json();
+        if(current.signal.aborted||!Number.isInteger(stock?.remaining))return;
+        if(stock.remaining>0)armed=true;
+        else if(armed&&stock.remaining===0){
+          if(!stock.total){armed=false;return;}
+          if(endCue.audio.readyState<1||endCue.audio.error)return;
+          armed=false;
+          endCue.restart();
+        }
+      }catch{
+        // Uma falha na consulta não significa que os cupons acabaram.
+      }finally{
+        clearTimeout(timeout);
+        if(request===current){
+          request=null;
+          timer=setTimeout(checkStock,3000);
+        }
+      }
+    }
+    window.addEventListener('pagehide',()=>{
+      clearTimeout(timer);
+      request?.abort();
+      request=null;
+      armed=false;
+    });
+    window.addEventListener('pageshow',event=>{if(event.persisted)checkStock();});
+    checkStock();
+  }
   window.addEventListener('pagehide',()=>tracks.forEach(track=>track.halt()));
 })();
