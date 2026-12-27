@@ -9,7 +9,6 @@
  ['{cliente}, sua Búfalo pode ter o seu nome!','Sua Búfalo, do seu jeito. Personalize!', 'https://wa.me/5591984973370?text=Quero%20personalizar%20minha%20B%C3%BAfalo'],
  ['{cliente}, precisa de ajuda? Chama no WhatsApp!','Podemos ajudar na escolha? Chama no WhatsApp!','https://wa.me/5591984973370'],
  ['Bom te ver por aqui, {cliente}!','Boas-vindas à manada! Encontre sua Búfalo.',store+'/'],
- ['{cliente}, aproveite a Black Búfalo: até 30% OFF!','A Black Búfalo começou! Até 30% OFF.',home+'/campanhas/black26/'],
  ['Olá, {cliente}! Confira nossos lançamentos.','Sua próxima aventura merece uma novidade.',home+'/#lancamentos'],
  ['Olá, {cliente}! Conte com a nossa equipe.','Ficou com alguma dúvida? Fale com a gente!','https://wa.me/5591984973370']
  ];
