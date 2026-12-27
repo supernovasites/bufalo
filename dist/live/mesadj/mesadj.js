@@ -5,12 +5,68 @@
   const message=(text,error=false)=>{feedback.textContent=text;feedback.classList.toggle('error',error);};
   const cards=[...document.querySelectorAll('[data-track]')];
   const musicCount=cards.filter(card=>!card.dataset?.shortcut&&card.closest('.sound-group').getAttribute('aria-labelledby')!=='effects-title').length;
+  // Distribui os disparos em janelas aleatórias, sem acumular atrasos do timer.
+  function cashSequence(start,render){
+    const count=100, span=2*60*60*1000, slot=span/count;
+    let timer, origin, pausedAt, played=0, running=false, version=0, offsets=[];
+    function stop(){
+      version++;
+      clearTimeout(timer);
+      running=false;
+      pausedAt=null;
+      played=0;
+    }
+    function pause(){
+      if(!running)return;
+      version++;
+      clearTimeout(timer);
+      running=false;
+      pausedAt=Date.now();
+    }
+    async function next(){
+      if(!running)return;
+      const elapsed=Date.now()-origin;
+      if(elapsed>=span){running=false;render();return;}
+      // Se o navegador suspender a aba, não reproduza sons atrasados em rajada.
+      const delay=Math.max(offsets[played]-elapsed,played?5000-(elapsed-last):0);
+      if(delay>0){timer=setTimeout(next,delay);return;}
+      const current=version;
+      last=elapsed;
+      const result=await start(true);
+      if(current!==version)return;
+      if(result!=='playing'){pause();render();return;}
+      played++;
+      if(played===count)running=false;
+      else next();
+      render();
+    }
+    let last=0;
+    function begin(){
+      stop();
+      offsets=Array.from({length:count},(_,i)=>i===0?0:Math.round((i+Math.random()*.9)*slot));
+      origin=Date.now();
+      running=true;
+      next();
+      render();
+    }
+    function resume(){
+      if(pausedAt==null)return begin();
+      origin+=Date.now()-pausedAt;
+      pausedAt=null;
+      running=true;
+      next();
+      render();
+    }
+    return {begin,resume,stop,pause,get active(){return running;},
+      get label(){return running||pausedAt!=null||played ? (running?'Ativa':pausedAt!=null?'Pausada':played===count?'Concluída':'Encerrada')+' · '+played+'/'+count : '';}}
+  }
   const tracks=cards.map((card,index)=>{
     const audio=card.querySelector('audio'),play=card.querySelector('.play'),restart=card.querySelector('.restart'),stop=card.querySelector('.stop'),seek=card.querySelector('.seek'),volume=card.querySelector('.volume'),loop=card.querySelector('.loop'),status=card.querySelector('.track-status'),name=card.querySelector('h2').textContent;
+    const sequence=card.dataset.track==='caixa-registradora'?cashSequence(fromStart=>start(fromStart),()=>render()):null;
     let starting=false,playbackVersion=0;
     const startAt=Math.max(0,Number(card.dataset?.startAt)||0);
     const loopEnd=Number(card.dataset?.loopEnd)||0;
-    const duration=()=>loop.checked&&loopEnd>0?Math.min(loopEnd,audio.duration):audio.duration;
+    const duration=()=>loop?.checked&&loopEnd>0?Math.min(loopEnd,audio.duration):audio.duration;
     const music=card.closest('.sound-group').getAttribute('aria-labelledby')!=='effects-title';
     const configuredMax=Number(card.dataset.maxVolume)||(music?2:20);
     const background=card.closest('.sound-group').getAttribute('aria-labelledby')==='background-title';
@@ -21,13 +77,14 @@
     const render=()=>{
       const failed=Boolean(audio.error),ready=audio.readyState>=1&&!failed;
       [play,restart,stop,seek].forEach(control=>control.disabled=!ready);
-      const playing=!audio.paused&&!audio.ended;
+      const playing=sequence?sequence.active:!audio.paused&&!audio.ended;
       card.classList.toggle('is-playing',playing);card.classList.toggle('has-error',failed);
       play.replaceChildren(document.createTextNode(playing?'Pausar ':'Tocar '));
       const shortcutIndex=cards.filter(card=>!card.dataset?.shortcut).indexOf(card);
       const key=document.createElement('kbd');key.textContent=card.dataset?.shortcut?card.dataset.shortcut.toUpperCase():music?String((shortcutIndex+1)%10):'Shift+'+String(shortcutIndex-musicCount+1);play.append(key);
       play.setAttribute('aria-label',(playing?'Pausar ':'Tocar ')+name);
       status.textContent=failed?'Áudio indisponível':!ready?'Carregando áudio…':playing?'Tocando agora':audio.currentTime>0&&!audio.ended?'Em pausa':'Pronto para tocar';
+      if(ready&&sequence?.label)status.textContent=sequence.label;
       updateTime();
     };
     const start=async(fromBeginning=false)=>{
@@ -35,25 +92,28 @@
 
       starting=true;
       const version=++playbackVersion;
-      try{if(fromBeginning||audio.ended||audio.currentTime<startAt||(loop.checked&&loopEnd>0&&audio.currentTime>=duration()))audio.currentTime=startAt;await audio.play();if(version!==playbackVersion)return;
+      try{if(fromBeginning||audio.ended||audio.currentTime<startAt||(loop?.checked&&loopEnd>0&&audio.currentTime>=duration()))audio.currentTime=startAt;await audio.play();if(version!==playbackVersion)return;
         if(music)tracks.forEach(track=>{if(track.music&&track.audio!==audio)track.pause();});
         message(name+' tocando.');
         return 'playing';}
       catch{if(version===playbackVersion){message('Não foi possível tocar '+name+'. Tente novamente pelo botão Tocar.',true);return 'blocked';}}
       finally{starting=false;render();}
     };
-    const halt=()=>{playbackVersion++;audio.pause();if(audio.readyState>=1)audio.currentTime=startAt;render();};
-    const pause=()=>{playbackVersion++;audio.pause();render();};
-    const toggle=()=>{if(!audio.paused){audio.pause();message(name+' pausado.');}else return start();};
-    play.addEventListener('click',toggle);restart.addEventListener('click',()=>start(true));stop.addEventListener('click',()=>{halt();message(name+' parado.');});
-    volume.addEventListener('input',updateVolume);loop.addEventListener('change',()=>{audio.loop=loop.checked;if(loop.checked&&loopEnd>0&&audio.currentTime>=duration())audio.currentTime=0;updateTime();});
+    const halt=()=>{sequence?.stop();playbackVersion++;audio.pause();if(audio.readyState>=1)audio.currentTime=startAt;render();};
+    const pause=()=>{sequence?.pause();playbackVersion++;audio.pause();render();};
+    const restartTrack=()=>sequence?sequence.begin():start(true);
+    const toggle=()=>{
+      if(sequence)return sequence.active?pause():sequence.resume();
+      if(!audio.paused){audio.pause();message(name+' pausado.');}else return start();};
+    play.addEventListener('click',toggle);restart.addEventListener('click',restartTrack);stop.addEventListener('click',()=>{halt();message(name+' parado.');});
+    volume.addEventListener('input',updateVolume);loop?.addEventListener('change',()=>{audio.loop=!!loop?.checked;if(loop?.checked&&loopEnd>0&&audio.currentTime>=duration())audio.currentTime=0;updateTime();});
     seek.addEventListener('input',()=>{const end=duration();if(Number.isFinite(end)&&end>0)audio.currentTime=Number(seek.value)/100*end;updateTime();});
     ['loadedmetadata','durationchange','play','pause','ended','emptied','canplay'].forEach(event=>audio.addEventListener(event,render));
     audio.addEventListener('loadedmetadata',()=>{if(startAt>0&&audio.currentTime<startAt)audio.currentTime=startAt;render();});
-    audio.addEventListener('timeupdate',()=>{if(startAt>0&&!audio.paused&&audio.currentTime<startAt)audio.currentTime=startAt;if(loop.checked&&loopEnd>0&&!audio.paused&&audio.currentTime>=duration())audio.currentTime=0;updateTime();});
+    audio.addEventListener('timeupdate',()=>{if(startAt>0&&!audio.paused&&audio.currentTime<startAt)audio.currentTime=startAt;if(loop?.checked&&loopEnd>0&&!audio.paused&&audio.currentTime>=duration())audio.currentTime=0;updateTime();});
     audio.addEventListener('error',()=>{render();message('Não foi possível carregar '+name+'. Atualize a página para tentar novamente.',true);});
-    audio.loop=loop.checked;updateVolume();render();
-    return {shortcut:card.dataset?.shortcut,halt,pause,toggle,restart:()=>start(true),updateVolume,music,audio};
+    audio.loop=loop?.checked;updateVolume();render();
+    return {shortcut:card.dataset?.shortcut,halt,pause,toggle,restart:restartTrack,updateVolume,music,audio};
   });
   master.addEventListener('input',()=>{document.getElementById('master-level').textContent=master.value+'%';tracks.forEach(track=>track.updateVolume());});
   const stopAll=()=>{tracks.forEach(track=>track.halt());message('Todos os sons foram parados.');};
