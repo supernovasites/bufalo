@@ -7,7 +7,7 @@
   <title>Administração da Live · Búfalo Growler</title>
   <link rel="stylesheet" href="admin.css?v=20261201-coupon-layout">
   <script src="admin.js?v=20261202-stock" defer></script>
-  <script src="puzzle-admin.js?v=20261118-mochila" defer></script>
+  <script src="puzzle-admin.js?v=20261229-festas" defer></script>
 <link rel="stylesheet" href="auction-admin.css?v=20261013-manada-offer"><script defer src="auction-admin.js?v=20261013-manada-offer"></script><script defer src="moment-admin.js?v=20261112-auto-photos"></script></head>
 <body>
   <header class="top">
@@ -89,51 +89,61 @@
         <form id="puzzle-form" class="content-form">
           <div class="challenge-fields">
             <div class="challenge-coupon-field">
-              <label for="puzzle-coupon-tote">Desafio 1 · Wine Tote 14L</label>
+              <label for="puzzle-coupon-boasfestas">Desafio 1 · Boas Festas — Tulipa branca</label>
+              <input id="puzzle-coupon-boasfestas" name="boasfestas" autocomplete="off" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" disabled>
+            </div>
+            <div class="challenge-discount-field">
+              <label for="puzzle-discount-boasfestas">Desconto (%)<span class="sr-only"> do desafio 1</span></label>
+              <input id="puzzle-discount-boasfestas" name="discount_boasfestas" type="number" inputmode="numeric" min="1" max="100" step="1" placeholder="%" disabled>
+            </div>
+          </div>
+          <div class="challenge-fields">
+            <div class="challenge-coupon-field">
+              <label for="puzzle-coupon-tote">Desafio 2 · Pandhar 20L</label>
               <input id="puzzle-coupon-tote" name="tote" autocomplete="off" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" required disabled>
             </div>
             <div class="challenge-discount-field">
-              <label for="puzzle-discount-tote">Desconto (%)<span class="sr-only"> do desafio 1</span></label>
+              <label for="puzzle-discount-tote">Desconto (%)<span class="sr-only"> do desafio 2</span></label>
               <input id="puzzle-discount-tote" name="discount_tote" type="number" inputmode="numeric" min="1" max="100" step="1" value="20" required disabled>
             </div>
           </div>
           <div class="challenge-fields">
             <div class="challenge-coupon-field">
-              <label for="puzzle-coupon-nag">Desafio 2 · Nag PRO 6</label>
+              <label for="puzzle-coupon-nag">Desafio 3 · Nag PRO 6</label>
               <input id="puzzle-coupon-nag" name="nag" autocomplete="off" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" required disabled>
             </div>
             <div class="challenge-discount-field">
-              <label for="puzzle-discount-nag">Desconto (%)<span class="sr-only"> do desafio 2</span></label>
+              <label for="puzzle-discount-nag">Desconto (%)<span class="sr-only"> do desafio 3</span></label>
               <input id="puzzle-discount-nag" name="discount_nag" type="number" inputmode="numeric" min="1" max="100" step="1" value="20" required disabled>
             </div>
           </div>
           <div class="challenge-fields">
             <div class="challenge-coupon-field">
-              <label for="puzzle-coupon-outdoor">Desafio 3 · Kit Cimo Trio de Força AX</label>
+              <label for="puzzle-coupon-outdoor">Desafio 4 · Kit Cimo Trio de Força AX</label>
               <input id="puzzle-coupon-outdoor" name="outdoor" autocomplete="off" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" required disabled>
             </div>
             <div class="challenge-discount-field">
-              <label for="puzzle-discount-outdoor">Desconto (%)<span class="sr-only"> do desafio 3</span></label>
+              <label for="puzzle-discount-outdoor">Desconto (%)<span class="sr-only"> do desafio 4</span></label>
               <input id="puzzle-discount-outdoor" name="discount_outdoor" type="number" inputmode="numeric" min="1" max="100" step="1" value="20" required disabled>
             </div>
           </div>
           <div class="challenge-fields">
             <div class="challenge-coupon-field">
-              <label for="puzzle-coupon-mestre">Desafio 4 · Kit Mestre Búfalo On TAP 7L</label>
+              <label for="puzzle-coupon-mestre">Desafio 5 · Kit Mestre Búfalo On TAP 7L</label>
               <input id="puzzle-coupon-mestre" name="mestre" autocomplete="off" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" required disabled>
             </div>
             <div class="challenge-discount-field">
-              <label for="puzzle-discount-mestre">Desconto (%)<span class="sr-only"> do desafio 4</span></label>
+              <label for="puzzle-discount-mestre">Desconto (%)<span class="sr-only"> do desafio 5</span></label>
               <input id="puzzle-discount-mestre" name="discount_mestre" type="number" inputmode="numeric" min="1" max="100" step="1" value="20" required disabled>
             </div>
           </div>
           <div class="challenge-fields">
             <div class="challenge-coupon-field">
-              <label for="puzzle-coupon-mochila">Desafio 5 · Mochila Marajó Dry 25L</label>
+              <label for="puzzle-coupon-mochila">Desafio 6 · Mochila Marajó Dry 25L</label>
               <input id="puzzle-coupon-mochila" name="mochila" autocomplete="off" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" required disabled>
             </div>
             <div class="challenge-discount-field">
-              <label for="puzzle-discount-mochila">Desconto (%)<span class="sr-only"> do desafio 5</span></label>
+              <label for="puzzle-discount-mochila">Desconto (%)<span class="sr-only"> do desafio 6</span></label>
               <input id="puzzle-discount-mochila" name="discount_mochila" type="number" inputmode="numeric" min="1" max="100" step="1" value="20" required disabled>
             </div>
           </div>
@@ -144,11 +154,12 @@
       </div>
       <div class="puzzle-preview-panel">
         <span class="preview-label">CUPONS REVELADOS APÓS A CONCLUSÃO</span>
-        <div class="puzzle-coupon-preview"><small>DESAFIO 1 · WINE TOTE</small><strong id="puzzle-coupon-preview-tote">—</strong><span id="puzzle-discount-preview-tote">20% OFF</span></div>
-        <div class="puzzle-coupon-preview"><small>DESAFIO 2 · NAG PRO 6</small><strong id="puzzle-coupon-preview-nag">—</strong><span id="puzzle-discount-preview-nag">20% OFF</span></div>
-        <div class="puzzle-coupon-preview"><small>DESAFIO 3 · KIT CIMO</small><strong id="puzzle-coupon-preview-outdoor">—</strong><span id="puzzle-discount-preview-outdoor">20% OFF</span></div>
-        <div class="puzzle-coupon-preview"><small>DESAFIO 4 · KIT MESTRE BÚFALO</small><strong id="puzzle-coupon-preview-mestre">—</strong><span id="puzzle-discount-preview-mestre">20% OFF</span></div>
-        <div class="puzzle-coupon-preview"><small>DESAFIO 5 · MOCHILA MARAJÓ DRY</small><strong id="puzzle-coupon-preview-mochila">—</strong><span id="puzzle-discount-preview-mochila">20% OFF</span></div>
+        <div class="puzzle-coupon-preview"><small>DESAFIO 1 · BOAS FESTAS</small><strong id="puzzle-coupon-preview-boasfestas">—</strong><span id="puzzle-discount-preview-boasfestas">—</span></div>
+        <div class="puzzle-coupon-preview"><small>DESAFIO 2 · PANDHAR 20L</small><strong id="puzzle-coupon-preview-tote">—</strong><span id="puzzle-discount-preview-tote">20% OFF</span></div>
+        <div class="puzzle-coupon-preview"><small>DESAFIO 3 · NAG PRO 6</small><strong id="puzzle-coupon-preview-nag">—</strong><span id="puzzle-discount-preview-nag">20% OFF</span></div>
+        <div class="puzzle-coupon-preview"><small>DESAFIO 4 · KIT CIMO</small><strong id="puzzle-coupon-preview-outdoor">—</strong><span id="puzzle-discount-preview-outdoor">20% OFF</span></div>
+        <div class="puzzle-coupon-preview"><small>DESAFIO 5 · KIT MESTRE BÚFALO</small><strong id="puzzle-coupon-preview-mestre">—</strong><span id="puzzle-discount-preview-mestre">20% OFF</span></div>
+        <div class="puzzle-coupon-preview"><small>DESAFIO 6 · MOCHILA MARAJÓ DRY</small><strong id="puzzle-coupon-preview-mochila">—</strong><span id="puzzle-discount-preview-mochila">20% OFF</span></div>
       </div>
     </section>
 

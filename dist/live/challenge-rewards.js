@@ -2,11 +2,12 @@
   const root = document.querySelector('.photo-gallery');
   if (!root) return;
   const challenges = [
-    {id:'tote',label:'Desafio 1',price:1100.0,name:'Pandhar 20L Soft Cooler Petróleo',photo:'desafio-tote-atalaia-20261027.png',scene:'Pandhar Soft Cooler em Atalaia do Sal, Pará',url:'https://loja.bufalogrowler.com.br/pandhar',productImage:'pandhar-20l-petroleo-product.png'},
-    {id:'nag',label:'Desafio 2',unavailable:true,price:2950.0,name:'Nag PRO 6 Cooler 42L com Rodinhas',photo:'desafio-nagpro6-tucurui-20261105.png',scene:'Nag PRO 6 em Tucuruí, Pará',url:'https://loja.bufalogrowler.com.br/nagpro',productImage:'nagpro6-product.png'},
-    {id:'outdoor',label:'Desafio 3',unavailable:true,photo:'desafio-cimo-ver-o-peso-20261027.png',scene:'Kit Cimo Búfalo no Ver-o-Peso, Belém, Pará',price:null,name:'Kit Cimo Trio de Força AX',url:'https://loja.bufalogrowler.com.br/cutelaria',productImage:'trio-cimo-product.png'},
-    {id:'mestre',label:'Desafio 4',photo:'desafio-mestre-docas-20261027.png',scene:'Mestre Búfalo na Estação das Docas, Belém, Pará',price:1830.0,name:'Kit Mestre Búfalo Growler On TAP 7L',url:'https://loja.bufalogrowler.com.br/chopeiras',productImage:'mestre-product.png'},
-    {id:'mochila',label:'Desafio 5',price:341,name:'Mochila Marajó Dry 25L · Verde',photo:'desafio-mochila-neblina.webp',scene:'Mochila Marajó Dry em cenário de neblina amazônica',url:'https://loja.bufalogrowler.com.br/mochilas',productImage:'mochila-marajo-verde.webp'}
+    {id:'boasfestas',label:'1 · Boas Festas',name:'Copo Tulipa Branco 600 ml',price:null,photo:'desafio-1-20261229.webp',scene:'Réveillon na orla de Belém',url:'https://loja.bufalogrowler.com.br/copos-bg',productImage:'tulipa-branca-600.webp'},
+    {id:'tote',label:'Desafio 2',price:1100.0,name:'Pandhar 20L Soft Cooler Petróleo',photo:'desafio-2-20261229.webp',scene:'Amanhecer em um barco amazônico',url:'https://loja.bufalogrowler.com.br/pandhar',productImage:'pandhar-20l-petroleo-product.png'},
+    {id:'nag',label:'Desafio 3',unavailable:true,price:2950.0,name:'Nag PRO 6 Cooler 42L com Rodinhas',photo:'desafio-3-20261229.webp',scene:'Marina em uma enseada tropical',url:'https://loja.bufalogrowler.com.br/nagpro',productImage:'nagpro6-product.png'},
+    {id:'outdoor',label:'Desafio 4',unavailable:true,photo:'desafio-4-20261229.webp',scene:'Acampamento na floresta',price:null,name:'Kit Cimo Trio de Força AX',url:'https://loja.bufalogrowler.com.br/cutelaria',productImage:'trio-cimo-product.png'},
+    {id:'mestre',label:'Desafio 5',photo:'desafio-5-20261229.webp',scene:'Réveillon na Baía de Guanabara',price:1830.0,name:'Kit Mestre Búfalo Growler On TAP 7L',url:'https://loja.bufalogrowler.com.br/chopeiras',productImage:'mestre-product.png'},
+    {id:'mochila',label:'Desafio 6',price:341,name:'Mochila Marajó Dry 25L · Verde',photo:'desafio-6-20261229.webp',scene:'Cachoeira na mata tropical',url:'https://loja.bufalogrowler.com.br/mochilas',productImage:'mochila-marajo-verde.webp'}
   ];
   root.classList.add('manada-challenge');
   root.innerHTML = '<div class="challenge-tabs" role="tablist" aria-label="Escolha seu desafio">'+challenges.map((c,i)=>'<button type="button" role="tab" id="tab-'+c.id+'" aria-controls="puzzle-'+c.id+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'">'+c.label+'</button>').join('')+'</div>'+challenges.map((c,i)=>'<div role="tabpanel" id="puzzle-'+c.id+'" aria-labelledby="tab-'+c.id+'"'+(i?' hidden':'')+'></div>').join('');
@@ -14,9 +15,7 @@
 
   const tablist = root.querySelector('.challenge-tabs');
   tablist.hidden = false;
-  tabs[1].disabled = false;
-  tabs[0].textContent = 'Desafio 1';
-  tabs[1].textContent = 'Desafio 2';
+  tablist.style.flexWrap = 'wrap';
   tabs[1].classList.add('challenge-next');
   const select=index=>{
 
@@ -28,7 +27,7 @@
   const liveCoupon = document.getElementById('code')?.textContent.trim();
   challenges.forEach(config=>{
     const configured = document.documentElement.getAttribute('data-challenge-'+config.id+'-coupon');
-    const coupon = /^[A-Za-z0-9_-]{3,24}$/.test(configured || '') ? configured : liveCoupon;
+    const coupon = /^[A-Za-z0-9_-]{3,24}$/.test(configured || '') ? configured : (config.id === 'boasfestas' ? '' : liveCoupon);
     const configuredDiscount = Number(document.documentElement.getAttribute('data-challenge-'+config.id+'-discount'));
     const discount = Number.isInteger(configuredDiscount) && configuredDiscount >= 1 && configuredDiscount <= 100 ? configuredDiscount : 0;
     mount(root.querySelector('#puzzle-'+config.id),{...config,coupon,discount});
@@ -48,7 +47,7 @@
   host.innerHTML = `
     <div class="challenge-heading">
       <span class="challenge-kicker">DESAFIO DA MANADA</span>
-      <h2>Descubra cupons nos desafios!</h2>
+      <h2>${config.id === 'boasfestas' ? 'Desafio Boas Festas' : 'Descubra cupons nos desafios!'}</h2>
 
     </div>
     <div class="puzzle-board" role="group" aria-label="${config.scene || 'Quebra-cabeça da Búfalo'}"></div>
@@ -68,7 +67,7 @@
         <div class="product-info">
           <h3>${config.name}</h3>
           ${discount && config.price != null ? `<p class="old"><s>${money(config.price)}</s></p>` : ''}
-          <p class="price">${offerPrice == null ? "Consulte disponibilidade na loja" : money(offerPrice)}</p>
+          <p class="price">${offerPrice == null ? (coupon ? "Use seu cupom na loja" : "Confira os copos na loja") : money(offerPrice)}</p>
           ${coupon ? `<div class="reward-coupon"><code>${coupon}</code><button type="button">Copiar cupom</button></div>` : ''}
           <a class="product-cta growler-cta reward-buy" href="${config.url}" target="_blank" rel="noopener noreferrer">Comprar agora</a>
         </div>

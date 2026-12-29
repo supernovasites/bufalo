@@ -1,5 +1,5 @@
 (() => {
-  const ids = ['tote', 'nag', 'outdoor', 'mestre', 'mochila'];
+  const ids = ['boasfestas', 'tote', 'nag', 'outdoor', 'mestre', 'mochila'];
   const form = document.getElementById('puzzle-form');
   if (!form) return;
   const feedback = document.getElementById('puzzle-feedback');
@@ -25,9 +25,9 @@
   }
   function render(data) {
     ids.forEach(id => {
-      input(id).value = data.challenge_coupons?.[id] || data.coupon || '';
+      input(id).value = data.challenge_coupons?.[id] || (id === 'boasfestas' ? '' : data.coupon) || '';
       input(id).disabled = false;
-      discountInput(id).value = data.challenge_discounts?.[id] ?? 20;
+      discountInput(id).value = data.challenge_discounts?.[id] ?? (id === 'boasfestas' ? '' : 20);
       discountInput(id).disabled = false;
       preview(id);
     });
@@ -41,6 +41,10 @@
     event.preventDefault();
     const coupons = Object.fromEntries(ids.map(id => [id, input(id).value.trim().toUpperCase()]));
     const discounts = Object.fromEntries(ids.map(id => [id, Number(discountInput(id).value)]));
+    if (!coupons.boasfestas && !discountInput('boasfestas').value) {
+      delete coupons.boasfestas;
+      delete discounts.boasfestas;
+    }
     if (Object.values(coupons).some(coupon => !/^[A-Z0-9_-]{3,24}$/.test(coupon))) {
       feedback.textContent = 'Informe os cupons com 3 a 24 letras, números, hífen ou sublinhado.';
       return;

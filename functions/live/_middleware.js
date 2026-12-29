@@ -1,6 +1,6 @@
 import {validCpf} from '../../lib/cpf.js';
 import {couponStock, ensureStock, claimCoupon, liveActivity} from '../../lib/live-activity.js';
-import {backpackOfferTable, editionTable, moment, momentTable} from '../../lib/live-content.js';
+import {holidayOfferTable, backpackOfferTable, editionTable, moment, momentTable} from '../../lib/live-content.js';
 import {manadacashEnabled, manadacashTable, content, gallery, validDate, photoResponse, savePhoto, readLimited, challengeIds, challengeTable, challengeDiscountTable} from '../../lib/live-content.js';
 import {handleAuction} from '../../lib/live-auction.js';
 import {handleRaffle} from '../../lib/live-raffle.js';
@@ -153,6 +153,12 @@ async function handle(context) {
       if(coupons.some(coupon => !/^[A-Z0-9_-]{3,24}$/.test(coupon)))return json({error:'Informe os cupons com 3 a 24 letras, números, hífen ou sublinhado.'},400);
       const hasDiscounts = body.discounts !== undefined;
       if(hasDiscounts && (!body.discounts || typeof body.discounts !== 'object' || Array.isArray(body.discounts) || challengeIds.some(id => !Number.isInteger(body.discounts[id]) || body.discounts[id] < 1 || body.discounts[id] > 100)))return json({error:'Informe um desconto inteiro de 1% a 100% para cada desafio.'},400);
+      const withHoliday = body.boasfestas !== undefined || body.discounts?.boasfestas !== undefined;
+      const holidayCoupon = typeof body.boasfestas === 'string' ? body.boasfestas.trim().toUpperCase() : '';
+      const holidayDiscount = body.discounts?.boasfestas;
+      if (withHoliday && (!/^[A-Z0-9_-]{3,24}$/.test(holidayCoupon) || !Number.isInteger(holidayDiscount) || holidayDiscount < 1 || holidayDiscount > 100)) {
+        return json({error:'Informe o cupom Boas Festas e um desconto inteiro de 1% a 100%.'},400);
+      }
       const withBackpack = body.mochila !== undefined || body.discounts?.mochila !== undefined;
       const backpackCoupon = typeof body.mochila === 'string' ? body.mochila.trim().toUpperCase() : '';
       const backpackDiscount = body.discounts?.mochila;
@@ -165,6 +171,10 @@ async function handle(context) {
         await db.prepare(challengeDiscountTable).run();
         const discountStatement = db.prepare('INSERT INTO live_challenge_discounts (id,tote,nag,outdoor,mestre) VALUES (1,?,?,?,?) ON CONFLICT(id) DO UPDATE SET tote=excluded.tote,nag=excluded.nag,outdoor=excluded.outdoor,mestre=excluded.mestre').bind(...challengeIds.map(id => body.discounts[id]));
         const writes = [couponStatement, discountStatement];
+        if (withHoliday) {
+          await db.prepare(holidayOfferTable).run();
+          writes.push(db.prepare('INSERT INTO live_holiday_offer (id,coupon,discount) VALUES (1,?,?) ON CONFLICT(id) DO UPDATE SET coupon=excluded.coupon,discount=excluded.discount').bind(holidayCoupon,holidayDiscount));
+        }
         if (withBackpack) {
           await db.prepare(backpackOfferTable).run();
           writes.push(db.prepare('INSERT INTO live_backpack_offer (id,coupon,discount) VALUES (1,?,?) ON CONFLICT(id) DO UPDATE SET coupon=excluded.coupon,discount=excluded.discount').bind(backpackCoupon,backpackDiscount));
@@ -236,11 +246,11 @@ async function handle(context) {
     if(!await manadacashEnabled(env.LIVE_DB)) html=html.replace(/<section\b[^>]*\bid="cadastro-live"[^>]*>[\s\S]*?<\/section>/, '');
     html=html.replaceAll('__LIVE_EDITION__', String(config.edition));
     html=html.replaceAll('__LIVE_COUPON__',config.coupon).replaceAll('__LIVE_DATE__',config.live_date).replaceAll('__LIVE_DATE_DOTTED__',config.live_date.replace('/','.'));
-    for(const id of [...challengeIds,'mochila']) {
-      const coupon = config.challenge_coupons[id] || config.coupon;
+    for(const id of [...challengeIds,'mochila','boasfestas']) {
+      const coupon = config.challenge_coupons[id] || (id === 'boasfestas' ? '' : config.coupon);
       const escaped = coupon.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll("'",'&#39;');
       html=html.replaceAll('__LIVE_CHALLENGE_'+id.toUpperCase()+'_COUPON__',escaped);
-      const discount = config.challenge_discounts[id] ?? 20;
+      const discount = config.challenge_discounts[id] ?? (id === 'boasfestas' ? 0 : 20);
       html=html.replaceAll('__LIVE_CHALLENGE_'+id.toUpperCase()+'_DISCOUNT__',String(discount));
     }
     const whatsapp=new URL('https://wa.me/'+config.whatsapp_number);

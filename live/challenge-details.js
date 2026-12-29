@@ -2,11 +2,12 @@
   const root = document.querySelector('.manada-challenge');
   if (!root) return;
   const places = {
-    tote: 'Atalaia do Sal · Pará',
-    nag: 'Tucuruí · Pará',
-    outdoor: 'Ver-o-Peso · Belém, Pará',
-    mestre: 'Estação das Docas · Belém, Pará',
-    mochila: 'Neblina amazônica · Pará'
+    boasfestas: 'Réveillon na orla de Belém',
+    tote: 'Amanhecer em um barco amazônico',
+    nag: 'Marina em uma enseada tropical',
+    outdoor: 'Acampamento na floresta',
+    mestre: 'Réveillon na Baía de Guanabara',
+    mochila: 'Cachoeira na mata tropical'
   };
   for (const panel of root.querySelectorAll('.challenge-panel')) {
     const id = panel.id.replace(/^puzzle-/, '');
