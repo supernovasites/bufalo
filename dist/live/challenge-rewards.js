@@ -2,7 +2,13 @@
   const root = document.querySelector('.photo-gallery');
   if (!root) return;
   const challenges = [
-    {id:'boasfestas',label:'1 · Boas Festas',name:'Copo Tulipa Branco 600 ml',price:null,photo:'desafio-1-20261229.webp',scene:'Réveillon na orla de Belém',url:'https://loja.bufalogrowler.com.br/copos-bg',productImage:'tulipa-branca-600.webp'},
+    {id:'boasfestas',label:'1 · Boas Festas',name:'Copos e canecas Búfalo',price:null,photo:'desafio-1-20261229.webp',scene:'Réveillon na orla de Belém',url:'https://loja.bufalogrowler.com.br/copos-bg',collection:[
+      {name:'Copo Ravi',src:'https://cdn.awsli.com.br/800x800/1237/1237589/produto/186946123/ravi-laranja-u5khx1zljw.png'},
+      {name:'Copo Tulipa Confraria',src:'https://cdn.awsli.com.br/800x800/1237/1237589/produto/404548346/-editar-tulipa-6f78af0b-64io327t6y.png'},
+      {name:'Copo Niliravi',src:'https://cdn.awsli.com.br/800x800/1237/1237589/produto/346610020/626e866faf82468789fff065cdc9f65b-iye753vb0j.jpeg'},
+      {name:'Caneca Banni',src:'https://cdn.awsli.com.br/800x800/1237/1237589/produto/343244491/caneca-banni-preto-qa6h6aabj1.png'},
+      {name:'Caneca Bhadawari',src:'https://cdn.awsli.com.br/800x800/1237/1237589/produto/153342503/5cfac809834948e8ae9cebbab0aff148-zk8yacgaqm.png'}
+    ]},
     {id:'tote',label:'Desafio 2',price:1100.0,name:'Pandhar 20L Soft Cooler Petróleo',photo:'desafio-2-20261229.webp',scene:'Amanhecer em um barco amazônico',url:'https://loja.bufalogrowler.com.br/pandhar',productImage:'pandhar-20l-petroleo-product.png'},
     {id:'nag',label:'Desafio 3',unavailable:true,price:2950.0,name:'Nag PRO 6 Cooler 42L com Rodinhas',photo:'desafio-3-20261229.webp',scene:'Marina em uma enseada tropical',url:'https://loja.bufalogrowler.com.br/nagpro',productImage:'nagpro6-product.png'},
     {id:'outdoor',label:'Desafio 4',unavailable:true,photo:'desafio-4-20261229.webp',scene:'Acampamento na floresta',price:null,name:'Kit Cimo Trio de Força AX',url:'https://loja.bufalogrowler.com.br/cutelaria',productImage:'trio-cimo-product.png'},
@@ -62,14 +68,16 @@
       ${config.unavailable ? `<div class="product-info"><p>Use o cupom nos produtos disponíveis desta categoria.</p>${coupon ? `<div class="reward-coupon"><code>${coupon}</code><button type="button">Copiar cupom</button></div>` : ''}<a class="product-cta growler-cta reward-buy" href="${config.url}" target="_blank" rel="noopener noreferrer">Ver produtos disponíveis</a></div>` : `
       <article class="product growler-card reward-product" data-discount="${discount}" data-base-price="${config.price ?? ''}" data-product-name="${config.name}">
         <a class="growler-photo-link" href="${config.url}" target="_blank" rel="noopener noreferrer">
-          <div class="product-image"><img src="${config.productImage}" alt="${config.name}" width="400" height="400" loading="lazy"></div>
+          ${config.collection ? `<div class="product-image cup-collection" role="img" aria-label="${config.collection.map(item=>item.name).join(', ')}">
+            ${config.collection.map(item=>`<img src="${item.src}" alt="" loading="lazy" width="400" height="400">`).join('')}
+          </div>` : `<div class="product-image"><img src="${config.productImage}" alt="${config.name}" width="400" height="400" loading="lazy"></div>`}
         </a>
         <div class="product-info">
           <h3>${config.name}</h3>
           ${discount && config.price != null ? `<p class="old"><s>${money(config.price)}</s></p>` : ''}
           <p class="price">${offerPrice == null ? (coupon ? "Use seu cupom na loja" : "Confira os copos na loja") : money(offerPrice)}</p>
           ${coupon ? `<div class="reward-coupon"><code>${coupon}</code><button type="button">Copiar cupom</button></div>` : ''}
-          <a class="product-cta growler-cta reward-buy" href="${config.url}" target="_blank" rel="noopener noreferrer">Comprar agora</a>
+          <a class="product-cta growler-cta reward-buy" href="${config.url}" target="_blank" rel="noopener noreferrer">${config.collection ? 'Ver copos na loja' : 'Comprar agora'}</a>
         </div>
       </article>
       `}

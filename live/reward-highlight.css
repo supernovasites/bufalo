@@ -43,3 +43,19 @@
 .challenge-panel .challenge-tabs button:disabled{opacity:.5}
 .challenge-panel .puzzle-board{border-radius:12px;border-top-width:4px}
 .challenge-panel .challenge-tabs{flex-wrap:wrap}
+
+/* Fotos da loja em duas fileiras, com os três copos altos ao fundo. */
+.reward-highlight .reward-product .product-image.cup-collection {
+  position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:auto!important; aspect-ratio:1.65; max-width:610px;
+  margin:auto; padding:0; background:#f8f7f4;
+}
+.reward-highlight .reward-product .product-image.cup-collection img {
+  position:absolute!important; inset:auto; width:38%!important; height:auto!important;
+  aspect-ratio:1; object-fit:contain; mix-blend-mode:multiply; transform:none!important;
+}
+.reward-highlight .reward-product .product-image.cup-collection img:nth-child(1){left:1%;top:12%}
+.reward-highlight .reward-product .product-image.cup-collection img:nth-child(2){left:30%;top:1%;width:40%!important}
+.reward-highlight .reward-product .product-image.cup-collection img:nth-child(3){right:1%;top:7%}
+.reward-highlight .reward-product .product-image.cup-collection img:nth-child(4){left:16%;bottom:0;width:32%!important}
+.reward-highlight .reward-product .product-image.cup-collection img:nth-child(5){right:16%;bottom:0;width:32%!important}
