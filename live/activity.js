@@ -12,6 +12,12 @@
   stockHost?.append(stockLabel);
   function render(data) {
     latest=data;
+    if(data.completions) document.querySelectorAll('[data-puzzle-count]').forEach(badge=>{
+      const count=data.completions[badge.dataset.puzzleCount] ?? 0;
+      const label=count.toLocaleString('pt-BR')+(count===1?' conclusão hoje':' conclusões hoje');
+      if(badge.textContent!==label) badge.textContent=label;
+      badge.hidden=false;
+    });
     if(Number.isInteger(data.stock?.remaining)) stockLabel.textContent=data.stock.remaining.toLocaleString('pt-BR')+' cupons restantes';
     else stockHost?.classList.remove('show-stock');
     const views=document.querySelector('.live-view-count');
@@ -44,6 +50,7 @@
       if(success && pending) { pending=false;refresh(true); }
     }
   }
+  document.addEventListener('live:puzzle-complete',()=>refresh());
   const copySelector='#copy-daily-live-coupon,.selection .with-coupon,.reward-coupon button';
   function record(event) {
     const target=event.target.closest?.(copySelector);

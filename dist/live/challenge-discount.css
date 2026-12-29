@@ -7,3 +7,7 @@
 
 /* Let the puzzle fill its own challenge frame. */
 .live-luxe .manada-challenge{padding:20px 16px!important;align-items:stretch;justify-content:flex-start}.live-luxe .manada-challenge .challenge-panel{width:100%;max-width:none;min-width:0}.live-luxe .manada-challenge .puzzle-board{width:100%;max-width:none;box-sizing:border-box;margin-left:0;margin-right:0}.live-luxe .manada-challenge .challenge-heading{margin-bottom:12px}@media(max-width:740px){.live-luxe .manada-challenge{padding:16px 10px!important}}
+
+.live-luxe .puzzle-title-row{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+.live-luxe .challenge-heading .puzzle-title-row h2{margin:0;flex:1 1 145px;min-width:0;text-wrap:balance}
+.live-luxe .puzzle-total:not([hidden]){display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:6px 9px;background:#e2ebdc;border:1px solid #bdcdb9;border-radius:18px;color:#18392e;font:700 clamp(11px,1vw,13px)/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}

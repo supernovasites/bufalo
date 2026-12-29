@@ -1,5 +1,5 @@
 import {validCpf} from '../../lib/cpf.js';
-import {couponStock, ensureStock, claimCoupon, liveActivity} from '../../lib/live-activity.js';
+import {couponStock, ensureStock, claimCoupon, liveActivity, validCompletion, recordCompletion} from '../../lib/live-activity.js';
 import {holidayOfferTable, backpackOfferTable, editionTable, moment, momentTable} from '../../lib/live-content.js';
 import {manadacashEnabled, manadacashTable, content, gallery, validDate, photoResponse, savePhoto, readLimited, challengeIds, challengeTable, challengeDiscountTable} from '../../lib/live-content.js';
 import {handleAuction} from '../../lib/live-auction.js';
@@ -95,6 +95,11 @@ async function handle(context) {
       let raw; try{raw=new TextDecoder().decode(await readLimited(request,2048));}catch{return json({error:'Pedido muito grande.'},413);}
       try { body = JSON.parse(raw); } catch { return json({error:'Pedido inválido.'},400); }
       if(!body||typeof body!=='object'||Array.isArray(body))return json({error:'Pedido inválido.'},400);
+    }
+    if(path==='/live/api/completions' && request.method==='POST') {
+      if(!validCompletion(body))return json({error:'Partida inválida.'},400);
+      await recordCompletion(db,body);
+      return json({ok:true});
     }
     if(path==='/live/api/activity' && request.method==='POST') {
       if(typeof body.visitor!=='string'||! /^[a-f0-9-]{36}$/.test(body.visitor)) return json({error:'Visitante inválido.'},400);

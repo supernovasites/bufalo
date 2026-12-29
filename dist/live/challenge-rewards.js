@@ -39,6 +39,17 @@
     mount(root.querySelector('#puzzle-'+config.id),{...config,coupon,discount});
   });
   select(0);
+  async function submitCompletion(body, retry=true) {
+    try {
+      const response=await fetch('/live/api/completions',{
+        method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:true
+      });
+      if(response.ok) document.dispatchEvent(new Event('live:puzzle-complete'));
+      else if(response.status>=500) throw Error('Falha ao registrar partida');
+    } catch {
+      if(retry) setTimeout(()=>submitCompletion(body,false),1500);
+    }
+  }
   function mount(host,config){
   const coupon = /^[A-Z0-9_-]{3,24}$/.test(config.coupon || '') ? config.coupon : '';
   const discount = coupon ? config.discount : 0;
@@ -48,12 +59,15 @@
   let selectedIndex = null;
   let moves = 0;
   let solved = false;
+  let initial, swaps;
 
   host.classList.add('challenge-panel');
   host.innerHTML = `
     <div class="challenge-heading">
       <span class="challenge-kicker">DESAFIO DA MANADA</span>
-      <h2>${config.id === 'boasfestas' ? 'Desafio Boas Festas' : 'Descubra cupons nos desafios!'}</h2>
+      <div class="puzzle-title-row"><h2>${config.id === 'boasfestas' ? 'Desafio Boas Festas' : 'Descubra cupons nos desafios!'}</h2>
+        <span class="puzzle-total" data-puzzle-count="${config.id}" hidden></span>
+      </div>
 
     </div>
     <div class="puzzle-board" role="group" aria-label="${config.scene || 'Quebra-cabeça da Búfalo'}"></div>
@@ -130,6 +144,7 @@
       return;
     }
 
+    swaps.push([selectedIndex,index]);
     [order[selectedIndex], order[index]] = [order[index], order[selectedIndex]];
     selectedIndex = null;
     moves += 1;
@@ -145,6 +160,9 @@
       board.classList.add('is-solved');
       status.textContent = 'Imagem completa em ' + moves + (moves === 1 ? ' movimento. ' : ' movimentos. ') + (config.rewardPending ? 'Desafio concluído!' : 'Sua recompensa foi desbloqueada.');
       reward.hidden = false;
+      if (window.crypto?.randomUUID) {
+        submitCompletion(JSON.stringify({challenge:config.id,run:crypto.randomUUID(),initial,swaps}));
+      }
       render();
       return;
     }
@@ -161,6 +179,8 @@
         [order[index], order[target]] = [order[target], order[index]];
       }
     } while (isSolved());
+    initial=order.slice();
+    swaps=[];
 
     selectedIndex = null;
     moves = 0;
